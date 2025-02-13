@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\BankpgImport;
+use App\Imports\BankpgMultipleChoiceImport;
+use App\Imports\BankBenarSalahImport;
 use App\Models\DetailbankessayModel;
 
 class BanksoalController extends Controller
@@ -393,7 +395,7 @@ class BanksoalController extends Controller
      */
     public function destroy(BanksoalModel $bank_soal)
     {
-        if ($bank_soal->jenis == 0) {
+        if (in_array($bank_soal->jenis, [0, 11, 12, 13])) {
             DetailbankpgModel::where('kode', $bank_soal->kode)
                 ->delete();
             BanksoalModel::destroy($bank_soal->id);
@@ -409,6 +411,541 @@ class BanksoalController extends Controller
                 swal({
                     title: 'Success!',
                     text: 'Bank Soal di hapus!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+
+    // pg_multiple_choice
+    // ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    public function bank_soal_pg_multiple_choice()
+    {
+        return view('guru.bank-soal.create_pg_multiple_choice', [
+            'title' => 'Tambah Bank Soal Pilihan Ganda Multiple Choice',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id'))
+        ]);
+    }
+
+    public function bank_soal_pg_multiple_choice_(Request $request)
+    {
+        $kode = Str::random(30);
+
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->soal;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $kode,
+                'soal' => $soal,
+                'pg_1' => 'A. ' . $request->pg_1[$index],
+                'pg_2' => 'B. ' . $request->pg_2[$index],
+                'pg_3' => 'C. ' . $request->pg_3[$index],
+                'pg_4' => 'D. ' . $request->pg_4[$index],
+                'pg_5' => 'E. ' . $request->pg_5[$index],
+                'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+            ]);
+
+            $index++;
+        }
+
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->nama,
+            'jenis' => 11,
+            'total_soal' => $index
+        ];
+
+        BanksoalModel::create($bank_soal);
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function show_pg_multiple_choice(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.show_pg_multiple_choice', [
+            'title' => 'Detail Bank Soal Pilihan Ganda Multiple Choice',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function bank_pg_multiple_choice_excel(Request $request) {
+        $kode = Str::random(30);
+        $detail_bank_soal = Excel::toArray(new BankpgMultipleChoiceImport($kode), $request->excel);
+        
+        if (count($detail_bank_soal) < 0) {
+            return redirect('/guru/bank_soal/create')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Info!',
+                        text: 'tidak ada data di dalam file yang di upload',
+                        type: 'info',
+                        padding: '2em'
+                    })
+                </script>
+            ");
+        }
+        
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->e_nama,
+            'jenis' => 11,
+            'total_soal' => count($detail_bank_soal[0])
+        ];
+
+        BanksoalModel::create($bank_soal);
+        Excel::import(new BankpgMultipleChoiceImport($kode), $request->excel);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function edit_pg_multiple_choice(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.edit_pg_multiple_choice', [
+            'title' => 'Edit Bank Soal Pilihan Ganda Multiple Choice',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function update_pg_multiple_choice(Request $request, BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->soal;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $bank_soal->kode,
+                'soal' => $soal,
+                'pg_1' => 'A. ' . $request->pg_1[$index],
+                'pg_2' => 'B. ' . $request->pg_2[$index],
+                'pg_3' => 'C. ' . $request->pg_3[$index],
+                'pg_4' => 'D. ' . $request->pg_4[$index],
+                'pg_5' => 'E. ' . $request->pg_5[$index],
+                'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+            ]);
+
+            $index++;
+        }
+
+        $data_bank_soal = [
+            'nama' => $request->nama,
+            'total_soal' => $index
+        ];
+
+        DetailbankpgModel::where('kode', $bank_soal->kode)
+                        ->delete();
+
+        BanksoalModel::where('kode', $bank_soal->kode)
+                    ->update($data_bank_soal);
+
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di edit!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+
+
+    // benar_salah
+    // ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    public function bank_soal_benar_salah()
+    {
+        return view('guru.bank-soal.create_benar_salah', [
+            'title' => 'Tambah Bank Soal Benar Salah',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id'))
+        ]);
+    }
+
+    public function bank_soal_benar_salah_(Request $request)
+    {
+        $kode = Str::random(30);
+
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->soal;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $kode,
+                'soal' => $soal,
+                'pg_1' => 'B. Benar',
+                'pg_2' => 'S. Salah',
+                'pg_3' => '',
+                'pg_4' => '',
+                'pg_5' => '',
+                'jawaban' => strtoupper(preg_replace('/[^B-BS-Sb-bs-s]/', '', $request->jawaban[$index]))
+            ]);
+
+            $index++;
+        }
+
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->nama,
+            'jenis' => 12,
+            'total_soal' => $index
+        ];
+
+        BanksoalModel::create($bank_soal);
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function show_benar_salah(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.show_benar_salah', [
+            'title' => 'Detail Bank Soal Benar Salah',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function bank_benar_salah_excel(Request $request) {
+        $kode = Str::random(30);
+        $detail_bank_soal = Excel::toArray(new BankBenarSalahImport($kode), $request->excel);
+        
+        if (count($detail_bank_soal) < 0) {
+            return redirect('/guru/bank_soal/create')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Info!',
+                        text: 'tidak ada data di dalam file yang di upload',
+                        type: 'info',
+                        padding: '2em'
+                    })
+                </script>
+            ");
+        }
+        
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->e_nama,
+            'jenis' => 12,
+            'total_soal' => count($detail_bank_soal[0])
+        ];
+
+        BanksoalModel::create($bank_soal);
+        Excel::import(new BankBenarSalahImport($kode), $request->excel);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function edit_benar_salah(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.edit_benar_salah', [
+            'title' => 'Edit Bank Soal Benar Salah',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function update_benar_salah(Request $request, BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->soal;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $bank_soal->kode,
+                'soal' => $soal,
+                'pg_1' => 'B. Benar',
+                'pg_2' => 'S. Salah',
+                'pg_3' => '',
+                'pg_4' => '',
+                'pg_5' => '',
+                'jawaban' => strtoupper(preg_replace('/[^B-BS-Sb-bs-s]/', '', $request->jawaban[$index]))
+            ]);
+
+            $index++;
+        }
+
+        $data_bank_soal = [
+            'nama' => $request->nama,
+            'total_soal' => $index
+        ];
+
+        DetailbankpgModel::where('kode', $bank_soal->kode)
+                        ->delete();
+
+        BanksoalModel::where('kode', $bank_soal->kode)
+                    ->update($data_bank_soal);
+
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di edit!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+
+
+    // mencocokan_pernyataan
+    // ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    public function bank_soal_mencocokan_pernyataan()
+    {
+        return view('guru.bank-soal.create_mencocokan_pernyataan', [
+            'title' => 'Tambah Bank Soal Mencocokan Pernyataan',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id'))
+        ]);
+    }
+
+    public function bank_soal_mencocokan_pernyataan_(Request $request)
+    {
+        $kode = Str::random(30);
+
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->pg_1;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $kode,
+                'soal' => "Cocokanlah pernyataan di bawah ini:",
+                'pg_1' => 'A. ' . $request->pg_1[$index] . '' . 'A. ' . $request->pg_1_answer[$index],
+                'pg_2' => 'B. ' . $request->pg_2[$index] . '' . 'B. ' . $request->pg_2_answer[$index],
+                'pg_3' => 'C. ' . $request->pg_3[$index] . '' . 'C. ' . $request->pg_3_answer[$index],
+                'pg_4' => 'D. ' . $request->pg_4[$index] . '' . 'D. ' . $request->pg_4_answer[$index],
+                'pg_5' => 'E. ' . $request->pg_5[$index] . '' . 'E. ' . $request->pg_5_answer[$index],
+                'jawaban' => ''
+            ]);
+
+            $index++;
+        }
+
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->nama,
+            'jenis' => 13,
+            'total_soal' => $index
+        ];
+
+        BanksoalModel::create($bank_soal);
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function show_mencocokan_pernyataan(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.show_mencocokan_pernyataan', [
+            'title' => 'Detail Bank Soal Mencocokan Pernyataan',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function edit_mencocokan_pernyataan(BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
+        return view('guru.bank-soal.edit_mencocokan_pernyataan', [
+            'title' => 'Edit Bank Soal Mencocokan Pernyataan',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'bank_soal',
+                'expanded' => 'bank_soal'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'bank_soal' => $bank_soal,
+            'detail_bank_soal' => $detail_bank_soal
+        ]);
+    }
+
+    public function update_mencocokan_pernyataan(Request $request, BanksoalModel $bank_soal)
+    {
+        $detail_bank_soal = [];
+        $index = 0;
+        $nama_soal =  $request->pg_1;
+        foreach ($nama_soal as $soal) {
+            array_push($detail_bank_soal, [
+                'kode' => $bank_soal->kode,
+                'soal' => "Cocokanlah pernyataan di bawah ini:",
+                'pg_1' => 'A. ' . $request->pg_1[$index] . '' . 'A. ' . $request->pg_1_answer[$index],
+                'pg_2' => 'B. ' . $request->pg_2[$index] . '' . 'B. ' . $request->pg_2_answer[$index],
+                'pg_3' => 'C. ' . $request->pg_3[$index] . '' . 'C. ' . $request->pg_3_answer[$index],
+                'pg_4' => 'D. ' . $request->pg_4[$index] . '' . 'D. ' . $request->pg_4_answer[$index],
+                'pg_5' => 'E. ' . $request->pg_5[$index] . '' . 'E. ' . $request->pg_5_answer[$index],
+                'jawaban' => ''
+            ]);
+
+            $index++;
+        }
+
+        $data_bank_soal = [
+            'nama' => $request->nama,
+            'total_soal' => $index
+        ];
+
+        DetailbankpgModel::where('kode', $bank_soal->kode)
+                        ->delete();
+
+        BanksoalModel::where('kode', $bank_soal->kode)
+                    ->update($data_bank_soal);
+
+        DetailbankpgModel::insert($detail_bank_soal);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di edit!',
                     type: 'success',
                     padding: '2em'
                 })

@@ -17,3 +17,9 @@
     box-shadow: none;
     opacity: .65;
 }
+
+.pernyataan1 { background-color: #ffe0b2 !important; }
+.pernyataan2 { background-color: #ffb347 !important; }
+.pernyataan3 { background-color: #ffd700 !important; }
+.pernyataan4 { background-color: #ccff00 !important; }
+.pernyataan5 { background-color: #00ffff !important; }

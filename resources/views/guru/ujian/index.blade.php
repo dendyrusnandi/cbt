@@ -43,6 +43,25 @@
                                                                 <span data-feather="eye"></span>
                                                             </a>
                                                         @endif
+
+                                                        @if ($u->jenis == 11)
+                                                            <a href="{{ url('/guru/ujian_pg_multiple_choice/' . $u->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                        @endif
+
+                                                        @if ($u->jenis == 12)
+                                                            <a href="{{ url('/guru/ujian_benar_salah/' . $u->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                        @endif
+
+                                                        @if ($u->jenis == 13)
+                                                            <a href="{{ url('/guru/ujian_mencocokan_pernyataan/' . $u->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                        @endif
+
                                                         <form action="{{ url('/guru/ujian/' . $u->kode) }}" method="post" class="d-inline" id="formHapus">
                                                             @csrf
                                                             @method('DELETE')
@@ -73,7 +92,7 @@
 
     <div class="modal fade" id="tambah_ujian" tabindex="-1" role="dialog" aria-labelledby="tambah_ujianLabel"
         aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-dialog modal-md" role="document">
             <form action="" method="POST" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -83,8 +102,11 @@
                         </button>
                     </div>
                     <div class="modal-body text-center">
-                        <a href="{{ url('/guru/ujian/create') }}" class="btn btn-primary">Pilihan Ganda</a>
-                        <a href="{{ url('/guru/ujian_essay') }}" class="btn btn-primary ml-2">Essay</a>
+                        <a href="{{ url('/guru/ujian/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a>
+                        <a href="{{ url('/guru/ujian_essay') }}" class="btn btn-primary mb-2 ml-2">Essay</a>
+                        <a href="{{ url('/guru/ujian_pg_multiple_choice') }}" class="btn btn-primary mb-2 ml-2">Pilihan Ganda Multiple Choice</a>
+                        <a href="{{ url('/guru/ujian_benar_salah') }}" class="btn btn-primary mb-2 ml-2">Benar Salah</a>
+                        <a href="{{ url('/guru/ujian_mencocokan_pernyataan') }}" class="btn btn-primary mb-2 ml-2">Mencocokan Pernyataan</a>
                     </div>
                     <div class="modal-footer">
                         <button type="reset" value="reset" class="btn" data-dismiss="modal"><i

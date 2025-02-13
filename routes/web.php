@@ -143,6 +143,79 @@ Route::get('/guru/ujian_reset/{kode}', [UjianGuruController::class, 'ujian_reset
 Route::post('/guru/pg_bank_soal', [UjianGuruController::class, 'store_bank_pg'])->middleware('is_guru');
 Route::post('/guru/essay_bank_soal', [UjianGuruController::class, 'store_bank_essay'])->middleware('is_guru');
 
+// pg_multiple_choice
+Route::get('/guru/ujian_pg_multiple_choice', [UjianGuruController::class, 'create_pg_multiple_choice'])->middleware('is_guru');
+Route::post('/guru/ujian_pg_multiple_choice', [UjianGuruController::class, 'store_pg_multiple_choice'])->middleware('is_guru');
+Route::get('/guru/ujian_pg_multiple_choice/{ujian:kode}', [UjianGuruController::class, 'show_pg_multiple_choice'])->middleware('is_guru');
+Route::get('/guru/ujian_pg_multiple_choice/{kode}/{siswa_id}', [UjianGuruController::class, 'pg_multiple_choice_siswa'])->middleware('is_guru');
+Route::get('/guru/pg_multiple_choice_cetak/{kode}', [UjianGuruController::class, 'pg_multiple_choice_cetak'])->middleware('is_guru');
+Route::get('/guru/pg_multiple_choice_ekspor/{kode}', [UjianGuruController::class, 'pg_multiple_choice_ekspor'])->middleware('is_guru');
+Route::post('/guru/pg_multiple_choice_bank_soal', [UjianGuruController::class, 'store_bank_pg_multiple_choice'])->middleware('is_guru');
+Route::post('/guru/pg_multiple_choice_excel', [UjianGuruController::class, 'pg_multiple_choice_excel'])->middleware('is_guru');
+
+Route::get('/siswa/ujian_pg_multiple_choice/{ujian:kode}', [UjianSiswaController::class, 'pg_multiple_choice'])->middleware('is_siswa');
+Route::post('/siswa/ujian_pg_multiple_choice', [UjianSiswaController::class, 'store_pg_multiple_choice'])->middleware('is_siswa');
+
+Route::post('/siswa/simpan_pg_multiple_choice', [UjianSiswaController::class, 'simpan_pg_multiple_choice'])->middleware('is_siswa');
+Route::post('/siswa/ragu_pg_multiple_choice', [UjianSiswaController::class, 'ragu_pg_multiple_choice'])->middleware('is_siswa');
+
+Route::get('/guru/bank_soal_pg_multiple_choice', [BanksoalController::class, 'bank_soal_pg_multiple_choice'])->middleware('is_guru');
+Route::post('/guru/bank_soal_pg_multiple_choice', [BanksoalController::class, 'bank_soal_pg_multiple_choice_'])->middleware('is_guru');
+Route::get('/guru/bank_soal_pg_multiple_choice/{bank_soal:kode}/edit', [BanksoalController::class, 'edit_pg_multiple_choice'])->middleware('is_guru');
+Route::put('/guru/bank_soal_pg_multiple_choice/{bank_soal:kode}', [BanksoalController::class, 'update_pg_multiple_choice'])->middleware('is_guru');
+Route::get('/guru/bank_soal_pg_multiple_choice/{bank_soal:kode}', [BanksoalController::class, 'show_pg_multiple_choice'])->middleware('is_guru');
+Route::post('/guru/bank_pg_multiple_choice_excel', [BankSOalController::class, 'bank_pg_multiple_choice_excel'])->middleware('is_guru');
+
+
+// benar_salah
+Route::get('/guru/ujian_benar_salah', [UjianGuruController::class, 'create_benar_salah'])->middleware('is_guru');
+Route::post('/guru/ujian_benar_salah', [UjianGuruController::class, 'store_benar_salah'])->middleware('is_guru');
+Route::get('/guru/ujian_benar_salah/{ujian:kode}', [UjianGuruController::class, 'show_benar_salah'])->middleware('is_guru');
+Route::get('/guru/ujian_benar_salah/{kode}/{siswa_id}', [UjianGuruController::class, 'benar_salah_siswa'])->middleware('is_guru');
+Route::get('/guru/benar_salah_cetak/{kode}', [UjianGuruController::class, 'benar_salah_cetak'])->middleware('is_guru');
+Route::get('/guru/benar_salah_ekspor/{kode}', [UjianGuruController::class, 'benar_salah_ekspor'])->middleware('is_guru');
+Route::post('/guru/benar_salah_bank_soal', [UjianGuruController::class, 'store_bank_benar_salah'])->middleware('is_guru');
+Route::post('/guru/benar_salah_excel', [UjianGuruController::class, 'benar_salah_excel'])->middleware('is_guru');
+
+Route::get('/siswa/ujian_benar_salah/{ujian:kode}', [UjianSiswaController::class, 'benar_salah'])->middleware('is_siswa');
+Route::post('/siswa/ujian_benar_salah', [UjianSiswaController::class, 'store_benar_salah'])->middleware('is_siswa');
+
+Route::post('/siswa/simpan_benar_salah', [UjianSiswaController::class, 'simpan_benar_salah'])->middleware('is_siswa');
+Route::post('/siswa/ragu_benar_salah', [UjianSiswaController::class, 'ragu_benar_salah'])->middleware('is_siswa');
+
+Route::get('/guru/bank_soal_benar_salah', [BanksoalController::class, 'bank_soal_benar_salah'])->middleware('is_guru');
+Route::post('/guru/bank_soal_benar_salah', [BanksoalController::class, 'bank_soal_benar_salah_'])->middleware('is_guru');
+Route::get('/guru/bank_soal_benar_salah/{bank_soal:kode}/edit', [BanksoalController::class, 'edit_benar_salah'])->middleware('is_guru');
+Route::put('/guru/bank_soal_benar_salah/{bank_soal:kode}', [BanksoalController::class, 'update_benar_salah'])->middleware('is_guru');
+Route::get('/guru/bank_soal_benar_salah/{bank_soal:kode}', [BanksoalController::class, 'show_benar_salah'])->middleware('is_guru');
+Route::post('/guru/bank_benar_salah_excel', [BankSOalController::class, 'bank_benar_salah_excel'])->middleware('is_guru');
+
+
+// mencocokan_pernyataan
+Route::get('/guru/ujian_mencocokan_pernyataan', [UjianGuruController::class, 'create_mencocokan_pernyataan'])->middleware('is_guru');
+Route::post('/guru/ujian_mencocokan_pernyataan', [UjianGuruController::class, 'store_mencocokan_pernyataan'])->middleware('is_guru');
+Route::get('/guru/ujian_mencocokan_pernyataan/{ujian:kode}', [UjianGuruController::class, 'show_mencocokan_pernyataan'])->middleware('is_guru');
+Route::get('/guru/ujian_mencocokan_pernyataan/{kode}/{siswa_id}', [UjianGuruController::class, 'mencocokan_pernyataan_siswa'])->middleware('is_guru');
+Route::get('/guru/mencocokan_pernyataan_cetak/{kode}', [UjianGuruController::class, 'mencocokan_pernyataan_cetak'])->middleware('is_guru');
+Route::get('/guru/mencocokan_pernyataan_ekspor/{kode}', [UjianGuruController::class, 'mencocokan_pernyataan_ekspor'])->middleware('is_guru');
+Route::post('/guru/mencocokan_pernyataan_bank_soal', [UjianGuruController::class, 'store_bank_mencocokan_pernyataan'])->middleware('is_guru');
+// Route::post('/guru/mencocokan_pernyataan_excel', [UjianGuruController::class, 'mencocokan_pernyataan_excel'])->middleware('is_guru');
+
+Route::get('/siswa/ujian_mencocokan_pernyataan/{ujian:kode}', [UjianSiswaController::class, 'mencocokan_pernyataan'])->middleware('is_siswa');
+Route::post('/siswa/ujian_mencocokan_pernyataan', [UjianSiswaController::class, 'store_mencocokan_pernyataan'])->middleware('is_siswa');
+
+Route::post('/siswa/simpan_mencocokan_pernyataan', [UjianSiswaController::class, 'simpan_mencocokan_pernyataan'])->middleware('is_siswa');
+Route::post('/siswa/ragu_mencocokan_pernyataan', [UjianSiswaController::class, 'ragu_mencocokan_pernyataan'])->middleware('is_siswa');
+
+Route::get('/guru/bank_soal_mencocokan_pernyataan', [BanksoalController::class, 'bank_soal_mencocokan_pernyataan'])->middleware('is_guru');
+Route::post('/guru/bank_soal_mencocokan_pernyataan', [BanksoalController::class, 'bank_soal_mencocokan_pernyataan_'])->middleware('is_guru');
+Route::get('/guru/bank_soal_mencocokan_pernyataan/{bank_soal:kode}/edit', [BanksoalController::class, 'edit_mencocokan_pernyataan'])->middleware('is_guru');
+Route::put('/guru/bank_soal_mencocokan_pernyataan/{bank_soal:kode}', [BanksoalController::class, 'update_mencocokan_pernyataan'])->middleware('is_guru');
+Route::get('/guru/bank_soal_mencocokan_pernyataan/{bank_soal:kode}', [BanksoalController::class, 'show_mencocokan_pernyataan'])->middleware('is_guru');
+// Route::post('/guru/bank_mencocokan_pernyataan_excel', [BankSOalController::class, 'bank_mencocokan_pernyataan_excel'])->middleware('is_guru');
+
+
+
 //  ==> BANK SOAL
 
 

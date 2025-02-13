@@ -48,7 +48,54 @@
                                                                 @endif
                                                                 
                                                             </a>
-                                                        @else
+                                                        @elseif ($u->ujian->jenis == 11)
+                                                            <a href="{{ url('siswa/ujian_pg_multiple_choice/' . $u->kode) }}" class="btn btn-primary btn-sm @if($u->waktu_berakhir === null) btn-kerjakan @endif">
+
+                                                                @if ($u->waktu_berakhir == NULL)
+                                                                    <span data-feather="edit-3"></span> kerjakan
+                                                                @endif
+
+                                                                @if ($u->waktu_berakhir)
+
+                                                                    @if ($u->selesai == NULL)
+                                                                        <span data-feather="edit-3"></span> lanjut kerjakan    
+                                                                    @else
+                                                                        <span data-feather="eye"></span>  lihat
+                                                                    @endif
+
+                                                                @endif
+                                                                
+                                                            </a>
+                                                            @elseif ($u->ujian->jenis == 12)
+                                                            <a href="{{ url('siswa/ujian_benar_salah/' . $u->kode) }}" class="btn btn-primary btn-sm @if($u->waktu_berakhir === null) btn-kerjakan @endif">
+
+                                                                @if ($u->waktu_berakhir == NULL)
+                                                                    <span data-feather="edit-3"></span> kerjakan
+                                                                @endif
+
+                                                                @if ($u->waktu_berakhir)
+                                                                    @if ($u->selesai == NULL)
+                                                                        <span data-feather="edit-3"></span> lanjut kerjakan    
+                                                                    @else
+                                                                        <span data-feather="eye"></span>  lihat
+                                                                    @endif
+                                                                @endif
+                                                            </a>
+                                                            @elseif ($u->ujian->jenis == 13)
+                                                            <a href="{{ url('siswa/ujian_mencocokan_pernyataan/' . $u->kode) }}" class="btn btn-primary btn-sm @if($u->waktu_berakhir === null) btn-kerjakan @endif">
+
+                                                                @if ($u->waktu_berakhir == NULL)
+                                                                    <span data-feather="edit-3"></span> kerjakan
+                                                                @endif
+
+                                                                @if ($u->waktu_berakhir)
+                                                                    @if ($u->selesai == NULL)
+                                                                        <span data-feather="edit-3"></span> lanjut kerjakan    
+                                                                    @else
+                                                                        <span data-feather="eye"></span>  lihat
+                                                                    @endif
+                                                                @endif
+                                                            </a>                                              @else
                                                             <a href="{{ url('siswa/ujian_essay/' . $u->kode) }}" class="btn btn-primary btn-sm @if($u->waktu_berakhir === null) btn-kerjakan @endif">
 
                                                                 @if ($u->waktu_berakhir == NULL)

@@ -29,7 +29,21 @@
                                             @foreach ($bank_soal as $bs)
                                                 <tr>
                                                     <td>{{ $bs->nama }}</td>
-                                                    <td>{{ ($bs->jenis == 0) ? 'Pilihan Ganda' : 'Essay'; }}</td>
+                                                    <td>
+                                                        @if($bs->jenis == 0)
+                                                            Pilihan Ganda
+                                                        @elseif($bs->jenis == 1)
+                                                            Essay
+                                                        @elseif($bs->jenis == 11)
+                                                            Pilihan Ganda Multiple
+                                                        @elseif($bs->jenis == 12)
+                                                            Benar Salah
+                                                        @elseif($bs->jenis == 13)
+                                                            Mencocokan Pernyataan
+                                                        @else
+                                                            -
+                                                        @endif
+                                                    </td>
                                                     <td>{{ $bs->total_soal }} soal</td>
                                                     <td>
                                                         @if ($bs->jenis == 0)
@@ -49,6 +63,35 @@
                                                                 <span data-feather="edit"></span>
                                                             </a>
                                                         @endif
+
+                                                        @if ($bs->jenis == 11)
+                                                            <a href="{{ url('/guru/bank_soal_pg_multiple_choice/' . $bs->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                            <a href="{{ url('/guru/bank_soal_pg_multiple_choice/' . $bs->kode) . '/edit' }}" class="btn btn-success btn-sm">
+                                                                <span data-feather="edit"></span>
+                                                            </a>
+                                                        @endif
+
+                                                        @if ($bs->jenis == 12)
+                                                            <a href="{{ url('/guru/bank_soal_benar_salah/' . $bs->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                            <a href="{{ url('/guru/bank_soal_benar_salah/' . $bs->kode) . '/edit' }}" class="btn btn-success btn-sm">
+                                                                <span data-feather="edit"></span>
+                                                            </a>
+                                                        @endif
+
+                                                        @if ($bs->jenis == 13)
+                                                            <a href="{{ url('/guru/bank_soal_mencocokan_pernyataan/' . $bs->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                            <a href="{{ url('/guru/bank_soal_mencocokan_pernyataan/' . $bs->kode) . '/edit' }}" class="btn btn-success btn-sm">
+                                                                <span data-feather="edit"></span>
+                                                            </a>
+                                                        @endif
+
+
                                                         <form action="{{ url('/guru/bank_soal/' . $bs->kode) }}" method="post" class="d-inline" id="formHapus">
                                                             @csrf
                                                             @method('DELETE')
@@ -79,7 +122,7 @@
 
     <div class="modal fade" id="tambah_bank" tabindex="-1" role="dialog" aria-labelledby="tambah_bankLabel"
         aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-dialog modal-md" role="document">
             <form action="" method="POST" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -89,8 +132,11 @@
                         </button>
                     </div>
                     <div class="modal-body text-center">
-                        <a href="{{ url('/guru/bank_soal/create') }}" class="btn btn-primary">Pilihan Ganda</a>
-                        <a href="{{ url('/guru/bank_soal_essay') }}" class="btn btn-primary ml-2">Essay</a>
+                        <a href="{{ url('/guru/bank_soal/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a>
+                        <a href="{{ url('/guru/bank_soal_essay') }}" class="btn btn-primary mb-2 ml-2">Essay</a>
+                        <a href="{{ url('/guru/bank_soal_pg_multiple_choice') }}" class="btn btn-primary mb-2">Pilihan Ganda Multiple Choice</a>
+                        <a href="{{ url('/guru/bank_soal_benar_salah') }}" class="btn btn-primary mb-2">Benar Salah</a>
+                        <a href="{{ url('/guru/bank_soal_mencocokan_pernyataan') }}" class="btn btn-primary mb-2">Mencocokan Pernyataan</a>
                     </div>
                     <div class="modal-footer">
                         <button type="reset" value="reset" class="btn" data-dismiss="modal"><i class="flaticon-cancel-12"></i> Cancel</button>

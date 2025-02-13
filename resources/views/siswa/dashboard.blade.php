@@ -151,6 +151,60 @@
                                             </div>
                                         </div>
                                     </a>
+                               @elseif ($nu->ujian->jenis === 11)
+                                    <a href="{{ url('/siswa/ujian_pg_multiple_choice/' . $nu->kode) }}" class="@if($nu->waktu_berakhir == null) btn-kerjakan @endif">
+                                        <div class="transactions-list mt-1">
+                                            <div class="t-item">
+                                                <div class="t-company-name">
+                                                    <div class="t-icon">
+                                                        <div class="icon">
+                                                            <span data-feather="cast"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="t-name">
+                                                        <h4>{{ $nu->ujian->nama }}</h4>
+                                                        <p class="meta-date">{{ $nu->ujian->mapel->nama_mapel }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    @elseif ($nu->ujian->jenis === 12)
+                                    <a href="{{ url('/siswa/ujian_benar_salah/' . $nu->kode) }}" class="@if($nu->waktu_berakhir == null) btn-kerjakan @endif">
+                                        <div class="transactions-list mt-1">
+                                            <div class="t-item">
+                                                <div class="t-company-name">
+                                                    <div class="t-icon">
+                                                        <div class="icon">
+                                                            <span data-feather="cast"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="t-name">
+                                                        <h4>{{ $nu->ujian->nama }}</h4>
+                                                        <p class="meta-date">{{ $nu->ujian->mapel->nama_mapel }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    @elseif ($nu->ujian->jenis === 13)
+                                    <a href="{{ url('/siswa/ujian_mencocokan_pernyataan/' . $nu->kode) }}" class="@if($nu->waktu_berakhir == null) btn-kerjakan @endif">
+                                        <div class="transactions-list mt-1">
+                                            <div class="t-item">
+                                                <div class="t-company-name">
+                                                    <div class="t-icon">
+                                                        <div class="icon">
+                                                            <span data-feather="cast"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="t-name">
+                                                        <h4>{{ $nu->ujian->nama }}</h4>
+                                                        <p class="meta-date">{{ $nu->ujian->mapel->nama_mapel }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
                                 @else
                                     <a href="{{ url('/siswa/ujian_essay/' . $nu->kode) }}">
                                         <div class="transactions-list mt-1">
