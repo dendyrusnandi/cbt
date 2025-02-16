@@ -29,7 +29,7 @@
     <!--  BEGIN CONTENT AREA  -->
     <div id="content" class="main-content">
         <a href="javascript:void(0);" class="btn btn-primary tambah-soal" style="position: fixed; right: -10px; top: 50%; z-index: 9999;">Tambah Soal</a>
-        <div class="dropdown-menu tambah-soal-menu" style="position: fixed; right: 10px; left: auto; top: 55%; z-index: 9999;">
+        <div class="dropdown-menu tambah-soal-menu" style="position: fixed; right: 10px; left: auto; top: calc(50% + 30px); z-index: 9999;">
             <a href="#" class="dropdown-item tambah-pg">Pilihan Ganda</a>
             <a href="#" class="dropdown-item tambah-pg_multiple_choice">Pilihan Ganda Multiple Choice</a>
             <a href="#" class="dropdown-item tambah-benar_salah">Benar Salah</a>
