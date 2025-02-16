@@ -215,6 +215,29 @@ Route::get('/guru/bank_soal_mencocokan_pernyataan/{bank_soal:kode}', [BanksoalCo
 // Route::post('/guru/bank_mencocokan_pernyataan_excel', [BankSOalController::class, 'bank_mencocokan_pernyataan_excel'])->middleware('is_guru');
 
 
+// campuran
+Route::get('/guru/ujian_campuran', [UjianGuruController::class, 'create_campuran'])->middleware('is_guru');
+Route::post('/guru/ujian_campuran', [UjianGuruController::class, 'store_campuran'])->middleware('is_guru');
+Route::get('/guru/ujian_campuran/{ujian:kode}', [UjianGuruController::class, 'show_campuran'])->middleware('is_guru');
+Route::get('/guru/ujian_campuran/{kode}/{siswa_id}', [UjianGuruController::class, 'campuran_siswa'])->middleware('is_guru');
+Route::get('/guru/campuran_cetak/{kode}', [UjianGuruController::class, 'campuran_cetak'])->middleware('is_guru');
+Route::get('/guru/campuran_ekspor/{kode}', [UjianGuruController::class, 'campuran_ekspor'])->middleware('is_guru');
+Route::post('/guru/campuran_bank_soal', [UjianGuruController::class, 'store_bank_campuran'])->middleware('is_guru');
+Route::post('/guru/campuran_excel', [UjianGuruController::class, 'campuran_excel'])->middleware('is_guru');
+
+Route::get('/siswa/ujian_campuran/{ujian:kode}', [UjianSiswaController::class, 'campuran'])->middleware('is_siswa');
+Route::post('/siswa/ujian_campuran', [UjianSiswaController::class, 'store_campuran'])->middleware('is_siswa');
+
+Route::post('/siswa/simpan_campuran', [UjianSiswaController::class, 'simpan_campuran'])->middleware('is_siswa');
+Route::post('/siswa/ragu_campuran', [UjianSiswaController::class, 'ragu_campuran'])->middleware('is_siswa');
+
+Route::get('/guru/bank_soal_campuran', [BanksoalController::class, 'bank_soal_campuran'])->middleware('is_guru');
+Route::post('/guru/bank_soal_campuran', [BanksoalController::class, 'bank_soal_campuran_'])->middleware('is_guru');
+Route::get('/guru/bank_soal_campuran/{bank_soal:kode}/edit', [BanksoalController::class, 'edit_campuran'])->middleware('is_guru');
+Route::put('/guru/bank_soal_campuran/{bank_soal:kode}', [BanksoalController::class, 'update_campuran'])->middleware('is_guru');
+Route::get('/guru/bank_soal_campuran/{bank_soal:kode}', [BanksoalController::class, 'show_campuran'])->middleware('is_guru');
+Route::post('/guru/bank_campuran_excel', [BankSOalController::class, 'bank_campuran_excel'])->middleware('is_guru');
+
 
 //  ==> BANK SOAL
 

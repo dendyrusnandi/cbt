@@ -62,6 +62,13 @@
                                                             </a>
                                                         @endif
 
+                                                        @if ($u->jenis == 14)
+                                                            <a href="{{ url('/guru/ujian_campuran/' . $u->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                        @endif
+
+
                                                         <form action="{{ url('/guru/ujian/' . $u->kode) }}" method="post" class="d-inline" id="formHapus">
                                                             @csrf
                                                             @method('DELETE')
@@ -104,9 +111,10 @@
                     <div class="modal-body text-center">
                         <a href="{{ url('/guru/ujian/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a>
                         <a href="{{ url('/guru/ujian_essay') }}" class="btn btn-primary mb-2 ml-2">Essay</a>
-                        <a href="{{ url('/guru/ujian_pg_multiple_choice') }}" class="btn btn-primary mb-2 ml-2">Pilihan Ganda Multiple Choice</a>
-                        <a href="{{ url('/guru/ujian_benar_salah') }}" class="btn btn-primary mb-2 ml-2">Benar Salah</a>
-                        <a href="{{ url('/guru/ujian_mencocokan_pernyataan') }}" class="btn btn-primary mb-2 ml-2">Mencocokan Pernyataan</a>
+                        {{-- <a href="{{ url('/guru/ujian_pg_multiple_choice') }}" class="btn btn-primary mb-2 ml-2">Pilihan Ganda Multiple Choice</a> --}}
+                        {{-- <a href="{{ url('/guru/ujian_benar_salah') }}" class="btn btn-primary mb-2 ml-2">Benar Salah</a> --}}
+                        {{-- <a href="{{ url('/guru/ujian_mencocokan_pernyataan') }}" class="btn btn-primary mb-2 ml-2">Mencocokan Pernyataan</a> --}}
+                        <a href="{{ url('/guru/ujian_campuran') }}" class="btn btn-primary mb-2 ml-2">Soal Campuran</a>
                     </div>
                     <div class="modal-footer">
                         <button type="reset" value="reset" class="btn" data-dismiss="modal"><i

@@ -716,7 +716,7 @@ class UjianSiswaController extends Controller
         // loop
         $cek_benar = 0;
         for ($i = 0; $i < count($jawaban_siswa); $i++) {
-            if(substr($jawaban_siswa[$i], 5,1) == substr($jawaban_siswa[$i], 16,1)) {
+            if(substr($jawaban_siswa[$i], 5,1) == substr($jawaban_siswa[$i], 16,1) && !empty($jawaban_siswa[$i])) {
                 $cek_benar++;
             }
             $jawaban_final_siswa .= substr($jawaban_siswa[$i], 5,1) . substr($jawaban_siswa[$i], 16,1);
@@ -725,12 +725,13 @@ class UjianSiswaController extends Controller
         }
 
 
-        if ($cek_benar >= 5) {
-            $benar = 1;
-        } else {    
-            $benar = 0;
-        }
+        // if ($cek_benar >= 5) {
+            $benar = $cek_benar;
+        // } else {    
+            // $benar = 0;
+        // }
 
+        $jawaban_final_siswa = !empty($jawaban_final_siswa) ? $jawaban_final_siswa : null;
         $data = [
             'jawaban' => $jawaban_final_siswa,
             'benar' => $benar
@@ -739,7 +740,7 @@ class UjianSiswaController extends Controller
         try {
             PgSiswa::where('id', $id_pg)
                 ->update($data);
-            echo "jawaban dikirim $jawaban_final_siswa";
+            echo "jawaban dikirim";
         } catch (\Exception $exeption) {
             echo $exeption->getMessage();
         }
@@ -751,4 +752,131 @@ class UjianSiswaController extends Controller
             ->update(['ragu' => $request->ragu]);
         echo 'checked ragu';
     }
+
+    // campuran
+    // ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    public function campuran(Ujian $ujian)
+    {
+        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
+            ->where('date_send', null)
+            ->get();
+        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
+            ->where('selesai', null)
+            ->get();
+
+        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+            ->where('siswa_id', session()->get('id'))
+            ->get();
+        if ($pg_siswa->count() == 0) {
+            $data_pg_siswa = [];
+            foreach ($ujian->detailujian as $soal) {
+                array_push($data_pg_siswa, [
+                    'detail_ujian_id' => $soal->id,
+                    'kode' => $soal->kode,
+                    'siswa_id' => session()->get('id')
+                ]);
+            }
+
+            if ($ujian->acak == 1) {
+                $randomize = collect($data_pg_siswa)->shuffle();
+                $soal_pg_siswa = $randomize->toArray();
+            } else {
+                $soal_pg_siswa = $data_pg_siswa;
+            }
+
+
+            $timestamp = strtotime(date('Y-m-d H:i', time()));
+            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+
+            $data_waktu_ujian = [
+                'waktu_berakhir' => $waktu_berakhir
+            ];
+            WaktuUjian::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->update($data_waktu_ujian);
+
+            PgSiswa::insert($soal_pg_siswa);
+        }
+
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
+            ->where('siswa_id', session()->get('id'))
+            ->first();
+        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+            ->where('siswa_id', session()->get('id'))
+            ->get();
+
+        return view('siswa.ujian.show_campuran', [
+            'title' => 'Ujian Soal Campuran',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian'
+            ],
+            'siswa' => Siswa::firstWhere('id', session()->get('id')),
+            'notif_tugas' => $notif_tugas,
+            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
+            'notif_ujian' => $notif_ujian,
+            'ujian' => $ujian,
+            'pg_siswa' => $pg_siswa,
+            'waktu_ujian' => $waktu_ujian
+        ]);
+    }
+
+    public function store_campuran(Request $request)
+    {
+        WaktuUjian::where('kode', $request->kode)
+            ->where('siswa_id', session()->get('id'))
+            ->update(['selesai' => 1]);
+
+        return redirect('/siswa/ujian_campuran/' . $request->kode)->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'ujian sudah dikerjakan!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function simpan_campuran(Request $request)
+    {
+        $id_detail_ujian = $request->idDetail;
+        $id_pg = $request->id_pg;
+        $jawaban = $request->jawaban;
+
+        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+
+        $detail_ujian_jawaban = str_split($detail_ujian->jawaban);
+        $jawaban_siswa = str_split($jawaban);
+
+        sort($detail_ujian_jawaban);
+        sort($jawaban_siswa);
+
+        if (implode("", $detail_ujian_jawaban) == implode("", $jawaban_siswa)) {
+            $benar = 1;
+        } else {    
+            $benar = 0;
+        }
+
+        $data = [
+            'jawaban' => $jawaban,
+            'benar' => $benar
+        ];
+
+        try {
+            PgSiswa::where('id', $id_pg)
+                ->update($data);
+            if($jawaban == "") echo $id_detail_ujian;
+            else echo 'jawaban dikirim';
+        } catch (\Exception $exeption) {
+            echo $exeption->getMessage();
+        }
+    }
+
 }

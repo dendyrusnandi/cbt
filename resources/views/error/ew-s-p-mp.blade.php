@@ -62,9 +62,9 @@
                     stateA_position[no_soal] = 'soal-kanan';
                 }
                 // console.log('set stateA',[no_soal])
-            } else if((radioInput.hasClass('soal-kiri') && stateA_position == 'soal-kiri') || (radioInput.hasClass('soal-kanan') && stateA_position == 'soal-kanan')) {
-                stateA = val;
-                stateA_id = id;
+            } else if((radioInput.hasClass('soal-kiri') && stateA_position[no_soal] == 'soal-kiri') || (radioInput.hasClass('soal-kanan') && stateA_position[no_soal] == 'soal-kanan')) {
+                stateA[no_soal] = val;
+                stateA_id[no_soal] = id;
                 // console.log('update stateA',[no_soal])
             } else {
                 var stateB = val;

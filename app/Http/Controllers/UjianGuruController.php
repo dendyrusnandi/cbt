@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\PgMultipleChoiceImport;
 use App\Imports\BenarSalahImport;
+use App\Imports\CampuranImport;
+use App\Exports\CampuranExport;
 
 class UjianGuruController extends Controller
 {
@@ -656,7 +658,7 @@ class UjianGuruController extends Controller
         WaktuUjian::where('kode', $ujian->kode)
             ->delete();
 
-        if (in_array($ujian->jenis, [0, 1, 11, 12, 13])) {
+        if (in_array($ujian->jenis, [0, 1, 11, 12, 13, 14])) {
             DetailUjian::where('kode', $ujian->kode)
                 ->delete();
 
@@ -761,7 +763,7 @@ class UjianGuruController extends Controller
                 </script>
             ");
         }
-        if (in_array($ujian->jenis, [11, 12, 13])) {
+        if (in_array($ujian->jenis, [11, 12, 13, 14])) {
             // ujian reset
             $waktu_ujian = [
                 'waktu_berakhir' => null, 
@@ -781,6 +783,8 @@ class UjianGuruController extends Controller
                 $redirect_url = "_benar_salah";
             } else if($ujian->jenis == 13) {
                 $redirect_url = "_mencocokan_pernyataan";
+            } else if($ujian->jenis == 14) {
+                $redirect_url = "_campuran";
             }
             
             return redirect('/guru/ujian' . $redirect_url . '/' . $kode)->with('pesan', "
@@ -842,7 +846,7 @@ class UjianGuruController extends Controller
                 </script>
             ");
         }
-        if (in_array($ujian->jenis, [11, 12, 13])) {
+        if (in_array($ujian->jenis, [11, 12, 13, 14])) {
             // ujian pg multiple choice
             $waktu_ujian = [
                 'waktu_berakhir' => null, 
@@ -1892,6 +1896,407 @@ class UjianGuruController extends Controller
         $ujian =  Ujian::firstWhere('kode', $kode);
         $nama_kelas = $ujian->kelas->nama_kelas;
         return Excel::download(new PgExport($ujian), "nilai-mencocokan-jawaban-kelas-$nama_kelas.xlsx");
+    }
+
+
+
+
+    // campuran
+    // ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    public function create_campuran()
+    {
+        return view('guru.ujian.create_campuran', [
+            'title' => 'Tambah Ujian Soal Campuran',
+            'plugin' => '
+                <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
+                <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+                <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+                <link rel="stylesheet" type="text/css" href="' . url("/assets/cbt-malela") . '/plugins/table/datatable/datatables.css">
+                <link rel="stylesheet" type="text/css" href="' . url("/assets/cbt-malela") . '/plugins/table/datatable/dt-global_style.css">
+                <script src="' . url("/assets/cbt-malela") . '/plugins/table/datatable/datatables.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'guru_kelas' => Gurukelas::where('guru_id', session()->get('id'))->get(),
+            'guru_mapel' => Gurumapel::where('guru_id', session()->get('id'))->get(),
+            'bank_soal' => BanksoalModel::where('guru_id', session()->get('id'))->get(),
+        ]);
+    }
+
+    public function store_campuran(Request $request)
+    {
+        $siswa = Siswa::where('kelas_id', $request->kelas)->get();
+        if ($siswa->count() == 0) {
+            return redirect('/guru/ujian/create_campuran')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Error!',
+                        text: 'belum ada siswa di kelas tersebut!',
+                        type: 'error',
+                        padding: '2em'
+                    })
+                </script>
+            ")->withInput();
+        }
+
+        $kode = Str::random(30);
+        $ujian = [
+            'kode' => $kode,
+            'nama' => $request->nama,
+            'jenis' => 14,
+            'guru_id' => session()->get('id'),
+            'kelas_id' => $request->kelas,
+            'mapel_id' => $request->mapel,
+            'jam' => $request->jam,
+            'menit' => $request->menit,
+            'acak' => $request->acak,
+        ];
+
+        $detail_ujian = [];
+        $index = 0;
+        $index_13 = 0;
+        $nama_soal =  $request->soal;
+        foreach ($nama_soal as $soal) {
+            if($request->tipe_soal[$index] == '1') {
+                array_push($detail_ujian, [
+                    'kode' => $kode,
+                    'soal' => $soal,
+                    'tipe_soal' => $request->tipe_soal[$index],
+                    'pg_1' => 'A. ' . $request->pg_1[$index],
+                    'pg_2' => 'B. ' . $request->pg_2[$index],
+                    'pg_3' => 'C. ' . $request->pg_3[$index],
+                    'pg_4' => 'D. ' . $request->pg_4[$index],
+                    'pg_5' => 'E. ' . $request->pg_5[$index],
+                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+                ]);                
+            } else if($request->tipe_soal[$index] == '11') {
+                array_push($detail_ujian, [
+                    'kode' => $kode,
+                    'soal' => $soal,
+                    'tipe_soal' => $request->tipe_soal[$index],
+                    'pg_1' => 'A. ' . $request->pg_1[$index],
+                    'pg_2' => 'B. ' . $request->pg_2[$index],
+                    'pg_3' => 'C. ' . $request->pg_3[$index],
+                    'pg_4' => 'D. ' . $request->pg_4[$index],
+                    'pg_5' => 'E. ' . $request->pg_5[$index],
+                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+                ]);
+            } else if($request->tipe_soal[$index] == '12') {
+                array_push($detail_ujian, [
+                    'kode' => $kode,
+                    'soal' => $soal,
+                    'tipe_soal' => $request->tipe_soal[$index],
+                    'pg_1' => 'B. Benar',
+                    'pg_2' => 'S. Salah',
+                    'pg_3' => '',
+                    'pg_4' => '',
+                    'pg_5' => '',
+                    'jawaban' => strtoupper(preg_replace('/[^B-BS-Sb-bs-s]/', '', $request->jawaban[$index]))
+                ]);
+            } else if($request->tipe_soal[$index] == '13') {
+                $el = $request->no_soal_13[$index_13];
+                $pernyataan = "";
+                $pengecoh = "";
+                $abcd = range('A', 'Z');
+                $bobot = 0;
+                foreach ($request->{'pg_1_' . $el} as $key => $value) {
+                    $bobot++;
+                    $pernyataan .= $abcd[$key] . ". " . $value . "" . $abcd[$key] . ". " . $request->{"pg_1_".$el."_answer"}[$key] . "\n";
+                }
+
+                $pengecoh = explode("\n", trim($request->{'pg_1_'.$el.'_pengecoh'}));
+                $pengecoh = array_map(function($value, $index) {
+                    $value = trim($value);
+                    return $index < 10 && !empty($value) ? $index . '. ' . $value : null;
+                }, $pengecoh, array_keys($pengecoh));
+                $pengecoh = array_filter($pengecoh);
+                $pengecoh = implode("\n", $pengecoh);
+
+                array_push($detail_ujian, [
+                    'kode' => $kode,
+                    'soal' => $soal,
+                    'tipe_soal' => $request->tipe_soal[$index],
+                    'pg_1' => $pernyataan,
+                    'pg_2' => $pengecoh,
+                    'pg_3' => '',
+                    'pg_4' => '',
+                    'pg_5' => '',
+                    'jawaban' => '',
+                    'bobot' => $bobot
+                ]);
+                $index_13++;
+            }
+
+
+            $index++;
+        }
+
+        $email_siswa = '';
+        $waktu_ujian = [];
+        foreach ($siswa as $s) {
+            $email_siswa .= $s->email . ',';
+
+            array_push($waktu_ujian, [
+                'kode' => $kode,
+                'siswa_id' => $s->id
+            ]);
+        }
+
+        $email_siswa = Str::replaceLast(',', '', $email_siswa);
+        $email_siswa = explode(',', $email_siswa);
+
+        $email_settings = EmailSettings::first();
+        if ($email_settings->notif_ujian == '1') {
+            $details = [
+                'nama_guru' => session()->get('nama_guru'),
+                'nama_ujian' => $request->nama,
+                'jam' => $request->jam,
+                'menit' => $request->menit,
+            ];
+            Mail::to($email_siswa)->send(new NotifUjian($details));
+        }
+
+
+        Ujian::insert($ujian);
+        DetailUjian::insert($detail_ujian);
+        WaktuUjian::insert($waktu_ujian);
+
+        return redirect('/guru/ujian')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'ujian sudah di posting!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+    public function campuran_excel(Request $request)
+    {
+        $siswa = Siswa::where('kelas_id', $request->e_kelas)->get();
+        if ($siswa->count() == 0) {
+            return redirect('/guru/ujian/create')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Error!',
+                        text: 'belum ada siswa di kelas tersebut!',
+                        type: 'error',
+                        padding: '2em'
+                    })
+                </script>
+            ")->withInput();
+        }
+
+        $kode = Str::random(30);
+        $ujian = [
+            'kode' => $kode,
+            'nama' => $request->e_nama_ujian,
+            'jenis' => 14,
+            'guru_id' => session()->get('id'),
+            'kelas_id' => $request->e_kelas,
+            'mapel_id' => $request->e_mapel,
+            'jam' => $request->e_jam,
+            'menit' => $request->e_menit,
+            'acak' => $request->e_acak,
+        ];
+
+        $email_siswa = '';
+        $waktu_ujian = [];
+        foreach ($siswa as $s) {
+            $email_siswa .= $s->email . ',';
+
+            array_push($waktu_ujian, [
+                'kode' => $kode,
+                'siswa_id' => $s->id
+            ]);
+        }
+
+        $email_siswa = Str::replaceLast(',', '', $email_siswa);
+        $email_siswa = explode(',', $email_siswa);
+
+        $email_settings = EmailSettings::first();
+        if ($email_settings->notif_ujian == '1') {
+            $details = [
+                'nama_guru' => session()->get('nama_guru'),
+                'nama_ujian' => $request->e_nama_ujian,
+                'jam' => $request->e_jam,
+                'menit' => $request->e_menit,
+            ];
+            Mail::to($email_siswa)->send(new NotifUjian($details));
+        }
+
+        Ujian::insert($ujian);
+        Excel::import(new CampuranImport($kode), $request->excel);
+        WaktuUjian::insert($waktu_ujian);
+
+        return redirect('/guru/ujian')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'ujian sudah di posting!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+    public function store_bank_campuran(Request $request)
+    {
+        $siswa = Siswa::where('kelas_id', $request->b_kelas)->get();
+        if ($siswa->count() == 0) {
+            return redirect('/guru/ujian/create')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Error!',
+                        text: 'belum ada siswa di kelas tersebut!',
+                        type: 'error',
+                        padding: '2em'
+                    })
+                </script>
+            ")->withInput();
+        }
+
+        $detail_bank_soal = DetailbankpgModel::where('kode', $request->kode_bank)->get();
+
+        if ($detail_bank_soal->count() == 0) {
+            return redirect('/guru/ujian/create')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Error!',
+                        text: 'Data Bank soal tidak ditemukan!',
+                        type: 'error',
+                        padding: '2em'
+                    })
+                </script>
+            ")->withInput();
+        }
+
+        $kode = Str::random(30);
+        $ujian = [
+            'kode' => $kode,
+            'nama' => $request->b_nama_ujian,
+            'jenis' => 14,
+            'guru_id' => session()->get('id'),
+            'kelas_id' => $request->b_kelas,
+            'mapel_id' => $request->b_mapel,
+            'jam' => $request->b_jam,
+            'menit' => $request->b_menit,
+            'acak' => $request->b_acak,
+        ];
+
+        $detail_ujian = [];
+        $index = 0;
+        foreach ($detail_bank_soal as $soal) {
+            array_push($detail_ujian, [
+                'kode' => $kode,
+                'soal' => $soal->soal,
+                'pg_1' => $soal->pg_1,
+                'pg_2' => $soal->pg_2,
+                'pg_3' => $soal->pg_3,
+                'pg_4' => $soal->pg_4,
+                'pg_5' => $soal->pg_5,
+                'jawaban' => $soal->jawaban
+            ]);
+
+            $index++;
+        }
+
+        $email_siswa = '';
+        $waktu_ujian = [];
+        foreach ($siswa as $s) {
+            $email_siswa .= $s->email . ',';
+
+            array_push($waktu_ujian, [
+                'kode' => $kode,
+                'siswa_id' => $s->id
+            ]);
+        }
+
+        $email_siswa = Str::replaceLast(',', '', $email_siswa);
+        $email_siswa = explode(',', $email_siswa);
+
+        $email_settings = EmailSettings::first();
+        if ($email_settings->notif_ujian == '1') {
+            $details = [
+                'nama_guru' => session()->get('nama_guru'),
+                'nama_ujian' => $request->b_nama_ujian,
+                'jam' => $request->b_jam,
+                'menit' => $request->b_menit,
+            ];
+            Mail::to($email_siswa)->send(new NotifUjian($details));
+        }
+
+
+        Ujian::insert($ujian);
+        DetailUjian::insert($detail_ujian);
+        WaktuUjian::insert($waktu_ujian);
+
+        return redirect('/guru/ujian')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'ujian sudah di posting!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+    public function show_campuran(Ujian $ujian)
+    {
+        return view('guru.ujian.show_campuran', [
+            'title' => 'Detail Ujian Soal Campuran',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'ujian' => $ujian,
+        ]);
+    }
+    public function campuran_siswa($kode, $siswa_id)
+    {
+        $ujian_siswa = PgSiswa::where('kode', $kode)
+            ->where('siswa_id', $siswa_id)
+            ->get();
+        return view('guru.ujian.show-siswa-campuran', [
+            'title' => 'Detail Ujian Siswa',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian'
+            ],
+            'guru' => Guru::firstWhere('id', session()->get('id')),
+            'ujian_siswa' => $ujian_siswa,
+            'ujian' => Ujian::firstWhere('kode', $kode),
+            'siswa' => Siswa::firstWhere('id', $siswa_id)
+        ]);
+    }
+
+    public function campuran_cetak($kode)
+    {
+        return view('guru.ujian.cetak-campuran', [
+            'ujian' => Ujian::firstWhere('kode', $kode)
+        ]);
+    }
+    public function campuran_ekspor($kode)
+    {
+        $ujian =  Ujian::firstWhere('kode', $kode);
+        $nama_kelas = $ujian->kelas->nama_kelas;
+        return Excel::download(new CampuranExport($ujian), "nilai-campuran-kelas-$nama_kelas.xlsx");
     }
 
 }

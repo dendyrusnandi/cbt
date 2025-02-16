@@ -163,7 +163,7 @@
                                                         </span>
                                                     </div>
                                                     <input type="text" name="jawaban[]" class="form-control"
-                                                        placeholder="Contoh : ABC" autocomplete="off" required pattern="^[A-E]+$">
+                                                        placeholder="Contoh : ABC" autocomplete="off" required pattern="^[A-Ea-e]+$">
                                                 </div>
                                             </div>
                                         </div>
@@ -455,7 +455,7 @@
                                                 </svg>
                                             </span>
                                         </div>
-                                        <input type="text" name="jawaban[]" class="form-control" placeholder="Contoh : ABC" autocomplete="off" required pattern="^[A-E]+$">
+                                        <input type="text" name="jawaban[]" class="form-control" placeholder="Contoh : ABC" autocomplete="off" required pattern="^[A-Ea-e]+$">
                                     </div>
                                 </div>
                             </div>
