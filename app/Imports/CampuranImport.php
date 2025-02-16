@@ -68,7 +68,7 @@ class CampuranImport implements ToModel, WithHeadingRow, SkipsEmptyRows, WithVal
                 'jawaban' => strtoupper(trim($row['jawaban'])),
             ]);
         } else if(trim($row['tipe_soal']) == 'BENARSALAH') {
-            if(trim($row['jawaban'])) {
+            if(!trim($row['jawaban'])) {
                 return null;
             }
             return new DetailUjian([
