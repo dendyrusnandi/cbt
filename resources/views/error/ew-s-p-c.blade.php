@@ -192,7 +192,11 @@
             } else {
                 var stateB = val;
                 var stateB_id = id;
-                stateJawaban[no_soal] = stateJawaban[no_soal] + stateA[no_soal] + '|' + stateB + ';';
+                if(stateA_position[no_soal] == 'soal-kiri') {
+                    stateJawaban[no_soal] = stateJawaban[no_soal] + stateA[no_soal] + '|' + stateB + ';';
+                } else {
+                    stateJawaban[no_soal] = stateJawaban[no_soal] + stateB + '|' + stateA[no_soal] + ';';
+                }
                 // console.log('cocokan ', stateA[no_soal] , '=', stateB);
                 $('#' + stateA_id[no_soal]).prop('checked', false).attr('disabled', true).parent().addClass('pernyataan'+stateA_index[no_soal]).addClass('pernyataan-dijawab');
                 $('#' + stateB_id).prop('checked', false).attr('disabled', true).parent().addClass('pernyataan'+stateA_index[no_soal]).addClass('pernyataan-dijawab');

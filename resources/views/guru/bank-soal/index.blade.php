@@ -40,6 +40,8 @@
                                                             Benar Salah
                                                         @elseif($bs->jenis == 13)
                                                             Mencocokan Pernyataan
+                                                        @elseif($bs->jenis == 14)
+                                                            Campuran
                                                         @else
                                                             -
                                                         @endif
@@ -91,6 +93,14 @@
                                                             </a>
                                                         @endif
 
+                                                        @if ($bs->jenis == 14)
+                                                            <a href="{{ url('/guru/bank_soal_campuran/' . $bs->kode) }}" class="btn btn-primary btn-sm">
+                                                                <span data-feather="eye"></span>
+                                                            </a>
+                                                            <a href="{{ url('/guru/bank_soal_campuran/' . $bs->kode) . '/edit' }}" class="btn btn-success btn-sm">
+                                                                <span data-feather="edit"></span>
+                                                            </a>
+                                                        @endif
 
                                                         <form action="{{ url('/guru/bank_soal/' . $bs->kode) }}" method="post" class="d-inline" id="formHapus">
                                                             @csrf
@@ -134,9 +144,10 @@
                     <div class="modal-body text-center">
                         <a href="{{ url('/guru/bank_soal/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a>
                         <a href="{{ url('/guru/bank_soal_essay') }}" class="btn btn-primary mb-2 ml-2">Essay</a>
-                        <a href="{{ url('/guru/bank_soal_pg_multiple_choice') }}" class="btn btn-primary mb-2">Pilihan Ganda Multiple Choice</a>
-                        <a href="{{ url('/guru/bank_soal_benar_salah') }}" class="btn btn-primary mb-2">Benar Salah</a>
-                        <a href="{{ url('/guru/bank_soal_mencocokan_pernyataan') }}" class="btn btn-primary mb-2">Mencocokan Pernyataan</a>
+                        {{-- <a href="{{ url('/guru/bank_soal_pg_multiple_choice') }}" class="btn btn-primary mb-2">Pilihan Ganda Multiple Choice</a> --}}
+                        {{-- <a href="{{ url('/guru/bank_soal_benar_salah') }}" class="btn btn-primary mb-2">Benar Salah</a> --}}
+                        {{-- <a href="{{ url('/guru/bank_soal_mencocokan_pernyataan') }}" class="btn btn-primary mb-2">Mencocokan Pernyataan</a> --}}
+                        <a href="{{ url('/guru/bank_soal_campuran') }}" class="btn btn-primary mb-2">Soal Campuran</a>
                     </div>
                     <div class="modal-footer">
                         <button type="reset" value="reset" class="btn" data-dismiss="modal"><i class="flaticon-cancel-12"></i> Cancel</button>

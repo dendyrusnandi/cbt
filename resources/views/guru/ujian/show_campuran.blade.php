@@ -63,6 +63,7 @@
                                                                 <div class="">
                                                                     <h6 class="" style="font-weight: bold">Soal No. <span
                                                                             class="badge badge-primary no-soal">{{ $no }}</span>
+                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Ganda</span>
                                                                     </h6>
                                                                 </div>
                                                             </div>
@@ -126,6 +127,7 @@
                                                                 <div class="">
                                                                     <h6 class="" style="font-weight: bold">Soal No. <span
                                                                             class="badge badge-primary no-soal">{{ $no }}</span>
+                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Ganda Multiple Choice</span>
                                                                     </h6>
                                                                 </div>
                                                             </div>
@@ -189,6 +191,7 @@
                                                                 <div class="">
                                                                     <h6 class="" style="font-weight: bold">Soal No. <span
                                                                             class="badge badge-primary no-soal">{{ $no }}</span>
+                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Benar Salah</span>
                                                                     </h6>
                                                                 </div>
                                                             </div>
@@ -254,9 +257,10 @@
                                                             data-question="{{ $no }}">
                                                             <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
                                                                 <div class="">
-                                                                    <h6 class="" style="font-weight: bold">Soal No. <span
+                                                                    <h6 class="" style="font-weight: bold">Soal No.<span
                                                                             class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                            &nbsp; ({{$soal->bobot}} soal)
+                                                                        <span class="badge badge-primary ml-2">Soal Mencocokan Pernyataan</span>
+                                                                        <span class="badge badge-primary ml-2">{{$soal->bobot}} soal</span>
                                                                     </h6>
                                                                 </div>
                                                             </div>

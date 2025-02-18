@@ -5,3 +5,6 @@ ALTER TABLE `detail_ujian`
   ADD `tipe_soal` INT DEFAULT NULL,
   ADD `bobot` INT DEFAULT NULL;
 
+ALTER TABLE `detail_ujian` 
+  ADD `tipe_soal` INT DEFAULT NULL,
+  ADD `bobot` INT DEFAULT NULL;

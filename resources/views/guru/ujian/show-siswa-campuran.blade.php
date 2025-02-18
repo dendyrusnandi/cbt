@@ -57,10 +57,14 @@
                                                                 if(trim($line) == '') continue;
                                                                 $parts = explode("", $line);
                                                                 $pg_1_answer[substr($parts[1], 0, 1)] = substr($parts[1], 3);
-                                                                // echo substr($parts[1], 0, 1) . ' -> ' . substr($parts[1], 3). "<br>";
                                                             }
                                                             $pg_1_answer['0'] = 'TIDAK DIJAWAB';
 
+                                                            $pg_2_lines = explode("\n", trim($us->detailujian->pg_2));
+                                                            foreach ($pg_2_lines as $line) {
+                                                                if(trim($line) == '') continue;
+                                                                $pg_1_answer[substr($line, 0, 1)] = substr($line, 3);
+                                                            }
 
                                                             if(!empty($us->jawaban)){
                                                                 $j = 1;

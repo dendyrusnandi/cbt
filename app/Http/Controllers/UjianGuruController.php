@@ -1971,7 +1971,8 @@ class UjianGuruController extends Controller
                     'pg_3' => 'C. ' . $request->pg_3[$index],
                     'pg_4' => 'D. ' . $request->pg_4[$index],
                     'pg_5' => 'E. ' . $request->pg_5[$index],
-                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index])),
+                    'bobot' => null,
                 ]);                
             } else if($request->tipe_soal[$index] == '11') {
                 array_push($detail_ujian, [
@@ -1983,7 +1984,8 @@ class UjianGuruController extends Controller
                     'pg_3' => 'C. ' . $request->pg_3[$index],
                     'pg_4' => 'D. ' . $request->pg_4[$index],
                     'pg_5' => 'E. ' . $request->pg_5[$index],
-                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index]))
+                    'jawaban' => strtoupper(preg_replace('/[^A-Ea-e]/', '', $request->jawaban[$index])),
+                    'bobot' => null,
                 ]);
             } else if($request->tipe_soal[$index] == '12') {
                 array_push($detail_ujian, [
@@ -1995,7 +1997,8 @@ class UjianGuruController extends Controller
                     'pg_3' => '',
                     'pg_4' => '',
                     'pg_5' => '',
-                    'jawaban' => strtoupper(preg_replace('/[^B-BS-Sb-bs-s]/', '', $request->jawaban[$index]))
+                    'jawaban' => strtoupper(preg_replace('/[^B-BS-Sb-bs-s]/', '', $request->jawaban[$index])),
+                    'bobot' => null,
                 ]);
             } else if($request->tipe_soal[$index] == '13') {
                 $el = $request->no_soal_13[$index_13];
@@ -2026,7 +2029,7 @@ class UjianGuruController extends Controller
                     'pg_4' => '',
                     'pg_5' => '',
                     'jawaban' => '',
-                    'bobot' => $bobot
+                    'bobot' => $bobot,
                 ]);
                 $index_13++;
             }
@@ -2200,7 +2203,9 @@ class UjianGuruController extends Controller
                 'pg_3' => $soal->pg_3,
                 'pg_4' => $soal->pg_4,
                 'pg_5' => $soal->pg_5,
-                'jawaban' => $soal->jawaban
+                'jawaban' => $soal->jawaban,
+                'tipe_soal' => $soal->tipe_soal,
+                'bobot' => $soal->bobot,
             ]);
 
             $index++;

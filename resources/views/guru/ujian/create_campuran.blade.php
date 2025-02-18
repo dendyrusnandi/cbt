@@ -217,7 +217,7 @@
     <div class="modal fade" id="bank_soal" tabindex="-1" role="dialog" aria-labelledby="bank_soalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
-            <form action="{{ url('/guru/pg_bank_soal') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ url('/guru/campuran_bank_soal') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-content">
                     <div class="modal-header">
@@ -290,7 +290,7 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($bank_soal as $bs)
-                                                @if ($bs->jenis == 0)
+                                                @if ($bs->jenis == 14)
                                                     <tr>
                                                         <td>{{ $bs->nama }}</td>
                                                         <td>{{ $bs->total_soal }}</td>
@@ -570,6 +570,11 @@
                     <div class="isi_soal">
                         <input type="hidden" name="tipe_soal[]" value="13" hidden>
                         <input type="hidden" name="no_soal_13[]" value="${no_soal}" hidden>
+                        <input type="hidden" name="pg_1[]" value="" hidden>
+                        <input type="hidden" name="pg_2[]" value="" hidden>
+                        <input type="hidden" name="pg_3[]" value="" hidden>
+                        <input type="hidden" name="pg_4[]" value="" hidden>
+                        <input type="hidden" name="pg_5[]" value="" hidden>
                         <hr>
                         <div class="form-group">
                             <label for="">Soal No . ${no_soal}</label>
@@ -608,9 +613,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row row-pernyataan">
                                 <div class="col-lg-6">
-                                    <div class="form-group row-pernyataan">
+                                    <div class="form-group">
                                         <div class="input-group">
                                             <div class="input-group-prepend"><span class="input-group-text pernyataan2"></span></div>
                                             <input type="text" name="pg_1_${no_soal}[]" class="form-control" required>
@@ -669,7 +674,7 @@
                         <div class="col-lg-6">
                             <div class="form-group">
                                 <div class="input-group">
-                                    <div class="input-group-prepend"><span class="input-group-text pernyataan${$(element).data('index_warna')}" onclick="hapusPilihan(this)" style="border-radius: 0px 5px 5px 0px; padding: 0px 8px;"><span style="font-size: 14px; font-weight: bold; cursor: pointer">X</span></div>
+                                    <div class="input-group-prepend"><span class="input-group-text pernyataan${$(element).data('index_warna')}" onclick="hapusPilihan(this)" style="border-radius: 0px 5px 5px 0px; padding: 0px 8px;"><span style="font-size: 14px; font-weight: bold; cursor: pointer">X</span></span></div>
                                     <input type="text" name="${leftName}" class="form-control" required>
                                 </div>
                             </div>
@@ -684,7 +689,6 @@
                         </div>
                     </div>`;
                 parent.find('.isi_jawaban').append(rowHtml);
-                console.log(parent)
             } else {
                 Swal.fire({
                     title: 'Maksimal 10 pilihan',
