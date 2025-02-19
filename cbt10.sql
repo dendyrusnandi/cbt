@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 19, 2025 at 08:21 AM
+-- Generation Time: Feb 19, 2025 at 05:13 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -161,7 +161,17 @@ INSERT INTO `detail_essay` (`id`, `kode`, `soal`, `created_at`, `updated_at`) VA
 (12, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm. Hitunglah luas segitiga tersebut.', NULL, NULL),
 (13, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'Berikut adalah data nilai ulangan matematika siswa: 70, 80, 90, 60, 75. Hitunglah rata-rata nilai ulangan matematika siswa.', NULL, NULL),
 (14, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'Sebuah tangga bersandar pada dinding dengan sudut 60 derajat. Jika panjang tangga adalah 5 meter, berapa tinggi dinding yang dicapai tangga?', NULL, NULL),
-(15, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'Tentukan turunan dari fungsi f(x) = 2x^2 + 3x - 1.', NULL, NULL);
+(15, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'Tentukan turunan dari fungsi f(x) = 2x^2 + 3x - 1.', NULL, NULL),
+(16, 'lyhxD4niVFauI3HsMhaRXZTTuAW9Je', 'Sebuah toko menjual dua jenis barang, A dan B. Harga barang A adalah Rp 10.000 dan harga barang B adalah Rp 15.000. Jika seseorang membeli 3 barang A dan 2 barang B, berapa total yang harus dibayarkan?', NULL, NULL),
+(17, 'lyhxD4niVFauI3HsMhaRXZTTuAW9Je', 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm. Hitunglah luas segitiga tersebut.', NULL, NULL),
+(18, 'lyhxD4niVFauI3HsMhaRXZTTuAW9Je', 'Berikut adalah data nilai ulangan matematika siswa: 70, 80, 90, 60, 75. Hitunglah rata-rata nilai ulangan matematika siswa.', NULL, NULL),
+(19, 'lyhxD4niVFauI3HsMhaRXZTTuAW9Je', 'Sebuah tangga bersandar pada dinding dengan sudut 60 derajat. Jika panjang tangga adalah 5 meter, berapa tinggi dinding yang dicapai tangga?', NULL, NULL),
+(20, 'lyhxD4niVFauI3HsMhaRXZTTuAW9Je', 'Tentukan turunan dari fungsi f(x) = 2x^2 + 3x - 1.', NULL, NULL),
+(21, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Sebuah toko menjual dua jenis barang, A dan B. Harga barang A adalah Rp 10.000 dan harga barang B adalah Rp 15.000. Jika seseorang membeli 3 barang A dan 2 barang B, berapa total yang harus dibayarkan?', NULL, NULL),
+(22, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm. Hitunglah luas segitiga tersebut.', NULL, NULL),
+(23, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Berikut adalah data nilai ulangan matematika siswa: 70, 80, 90, 60, 75. Hitunglah rata-rata nilai ulangan matematika siswa.', NULL, NULL),
+(24, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Sebuah tangga bersandar pada dinding dengan sudut 60 derajat. Jika panjang tangga adalah 5 meter, berapa tinggi dinding yang dicapai tangga?', NULL, NULL),
+(25, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Tentukan turunan dari fungsi f(x) = 2x^2 + 3x - 1.', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -190,14 +200,14 @@ CREATE TABLE `detail_ujian` (
 --
 
 INSERT INTO `detail_ujian` (`id`, `kode`, `soal`, `pg_1`, `pg_2`, `pg_3`, `pg_4`, `pg_5`, `jawaban`, `created_at`, `updated_at`, `tipe_soal`, `bobot`) VALUES
-(29, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Berapakah hasil dari 5 x 5', 'A. 50', 'B. 60', 'C. 70', 'D. 75', 'E. 25', 'E', NULL, NULL, 1, NULL),
-(30, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Berapakah hasil dari 7 x 7', 'A. 48', 'B. 49', 'C. 47', 'D. 21', 'E. 24', 'B', NULL, NULL, 1, NULL),
-(31, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Bilangan berikut yang merupakan bilangan genap adalah ....', 'A. 20', 'B. 26', 'C. 32', 'D. 13', 'E. 11', 'ABC', NULL, NULL, 11, NULL),
-(32, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Bilangan berikut yang merupakan bilangan ganjil adalah ....', 'A. 11', 'B. 12', 'C. 13', 'D. 44', 'E. 46', 'AC', NULL, NULL, 11, NULL),
-(33, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', '125 + 25 = 150', 'B. Benar', 'S. Salah', '', '', '', 'B', NULL, NULL, 12, NULL),
-(34, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Bentuk bangun datar segitiga memiliki 4 sisi.', 'B. Benar', 'S. Salah', '', '', '', 'S', NULL, NULL, 12, NULL),
-(35, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Cocokanlah pernyataan perkalian dibawah ini :', 'A. 1 x 1 = ?A. 1\nB. 2 x 2 = ?B. 4\nC. 3 x 3 = ?C. 9\nD. 4 x 4 = ?D. 16\nE. 5 x 5 = ?E. 25\nF. 6 x 6 = ?F. 36\nG. 7 x 7 = ?G. 49\nH. 8 x 8 = ?H. 64\nI. 9 x 9 = ?I. 81\n', '0. 11\n1. 24\n2. 33', '', '', '', '', NULL, NULL, 13, 9),
-(36, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'Cocokanlah pernyataan rumus dibawah ini :', 'A. Keliling persegiA. 4 x sisi\nB. Luas persegiB. sisi x sisi\nC. Keliling segitigaC. 3 x sisi\nD. Luas segitigaD. 1/2 x alas x tinggi\nE. Keliling persegi panjangE. 2 x (panjang + lebar)\nF. Luas persegi panjangF. panjang x lebar\n', '0. 5 x sisi\n1. 1/4 x alas x tinggi\n2. panjang + lebar', '', '', '', '', NULL, NULL, 13, 6);
+(45, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Berapakah hasil dari 5 x 5', 'A. 50', 'B. 60', 'C. 70', 'D. 75', 'E. 25', 'E', NULL, NULL, 1, NULL),
+(46, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Berapakah hasil dari 7 x 7', 'A. 48', 'B. 49', 'C. 47', 'D. 21', 'E. 24', 'B', NULL, NULL, 1, NULL),
+(47, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Bilangan berikut yang merupakan bilangan genap adalah ....', 'A. 20', 'B. 26', 'C. 32', 'D. 13', 'E. 11', 'ABC', NULL, NULL, 11, NULL),
+(48, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Bilangan berikut yang merupakan bilangan ganjil adalah ....', 'A. 11', 'B. 12', 'C. 13', 'D. 44', 'E. 46', 'AC', NULL, NULL, 11, NULL),
+(49, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', '125 + 25 = 150', 'B. Benar', 'S. Salah', '', '', '', 'B', NULL, NULL, 12, NULL),
+(50, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Bentuk bangun datar segitiga memiliki 4 sisi.', 'B. Benar', 'S. Salah', '', '', '', 'S', NULL, NULL, 12, NULL),
+(51, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Cocokanlah pernyataan perkalian dibawah ini :', 'A. 1 x 1 = ?A. 1\nB. 2 x 2 = ?B. 4\nC. 3 x 3 = ?C. 9\nD. 4 x 4 = ?D. 16\nE. 5 x 5 = ?E. 25\nF. 6 x 6 = ?F. 36\nG. 7 x 7 = ?G. 49\nH. 8 x 8 = ?H. 64\nI. 9 x 9 = ?I. 81\n', '0. 11\n1. 24\n2. 33', '', '', '', '', NULL, NULL, 13, 9),
+(52, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Cocokanlah pernyataan rumus dibawah ini :', 'A. Keliling persegiA. 4 x sisi\nB. Luas persegiB. sisi x sisi\nC. Keliling segitigaC. 3 x sisi\nD. Luas segitigaD. 1/2 x alas x tinggi\nE. Keliling persegi panjangE. 2 x (panjang + lebar)\nF. Luas persegi panjangF. panjang x lebar\n', '0. 5 x sisi\n1. 1/4 x alas x tinggi\n2. panjang + lebar', '', '', '', '', NULL, NULL, 13, 6);
 
 -- --------------------------------------------------------
 
@@ -397,7 +407,10 @@ CREATE TABLE `kelas` (
 INSERT INTO `kelas` (`id`, `nama_kelas`, `created_at`, `updated_at`) VALUES
 (1, 'IPS1', NULL, NULL),
 (2, 'IPS2', NULL, NULL),
-(3, 'IPS3', NULL, NULL);
+(3, 'IPS3', NULL, NULL),
+(4, 'KELAS VII A', NULL, NULL),
+(5, 'KELAS VII B', NULL, NULL),
+(6, 'KELAS VII C', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -481,20 +494,6 @@ CREATE TABLE `pg_siswa` (
   `ragu` tinyint(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `pg_siswa`
---
-
-INSERT INTO `pg_siswa` (`id`, `detail_ujian_id`, `kode`, `siswa_id`, `jawaban`, `benar`, `ragu`) VALUES
-(13, 29, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'E', 1, NULL),
-(14, 30, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'B', 1, NULL),
-(15, 31, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'CDE', 0, NULL),
-(16, 32, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'BD', 0, NULL),
-(17, 33, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'S', 0, NULL),
-(18, 34, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'B', 0, NULL),
-(19, 35, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'AABBCCDDEEF2GIH1IH', 5, NULL),
-(20, 36, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, 'A2CDD1ECFBBE', 0, NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -521,7 +520,9 @@ CREATE TABLE `siswa` (
 --
 
 INSERT INTO `siswa` (`id`, `nis`, `nama_siswa`, `gender`, `kelas_id`, `email`, `password`, `avatar`, `role`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, '00001', 'system', 'Laki - Laki', 1, 'systemparanoid003@gmail.com', '$2y$12$wlJCo6GJt2A9sFC5FLQM9eJ5vt42r9ZeFLEfIqskCiPdya5xUWcgK', 'default.png', 3, 1, '2025-02-19 03:37:47', '2025-02-19 03:39:31');
+(1, '00001', 'system', 'Laki - Laki', 1, 'systemparanoid003@gmail.com', '$2y$12$wlJCo6GJt2A9sFC5FLQM9eJ5vt42r9ZeFLEfIqskCiPdya5xUWcgK', 'default.png', 3, 1, '2025-02-19 03:37:47', '2025-02-19 03:39:31'),
+(2, '00002', 'syska', 'Laki - Laki', 1, 'siskababbysmile@gmail.com', '$2y$12$w21QDT/NiXNaVeEQJWgmW.Hhz8A1THERJuWJ0E1ZhHwZb2ij8Eyk6', 'default.png', 3, 1, '2025-02-19 07:27:08', '2025-02-19 07:27:08'),
+(3, '134', 'rizalqf', 'Laki - Laki', 1, 'rizalqf@gmail.com', '$2y$12$3mlnP7Bp19Qq77NBFYgtj.OuVzlhEmjuzxvhofsfqdI5ByjOUQzN2', 'default.png', 3, 1, '2025-02-19 16:06:57', NULL);
 
 -- --------------------------------------------------------
 
@@ -538,6 +539,14 @@ CREATE TABLE `tokens` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tokens`
+--
+
+INSERT INTO `tokens` (`id`, `token`, `email`, `key`, `role`, `created_at`, `updated_at`) VALUES
+(3, 'KbxMdBliMtn6Nu9lSzJjmfoIPPCgs42M5vzMt6Yd', 'siskababbysmile@gmail.com', 'aktivasi', 3, '2025-02-19 07:27:08', '2025-02-19 07:27:08'),
+(4, 'z0eH2V8IvJeXxelCHKNvCsfocakSFH9NmqBogFk4', 'siskababbysmile@gmail.com', 'password', 3, '2025-02-19 07:33:06', '2025-02-19 07:33:06');
 
 -- --------------------------------------------------------
 
@@ -604,8 +613,8 @@ CREATE TABLE `ujian` (
 --
 
 INSERT INTO `ujian` (`id`, `kode`, `nama`, `jenis`, `guru_id`, `kelas_id`, `mapel_id`, `jam`, `menit`, `acak`, `created_at`, `updated_at`) VALUES
-(6, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 'UTS Matematika IPS1', 14, 6, 1, 1, 1, 0, NULL, NULL, NULL),
-(8, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 'UTS Matematika IPS1 Essai', 1, 6, 1, 1, 1, 0, NULL, NULL, NULL);
+(11, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 'Ujian Matematika IPS1', 14, 6, 1, 1, 1, 0, NULL, NULL, NULL),
+(12, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 'Ujian Matematika IPS1 Essai', 1, 6, 1, 1, 1, 0, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -641,8 +650,12 @@ CREATE TABLE `waktu_ujian` (
 --
 
 INSERT INTO `waktu_ujian` (`id`, `kode`, `siswa_id`, `waktu_berakhir`, `selesai`) VALUES
-(6, 'MQY1tIaTLAPy1TSrPkxFHbYt6rZs8c', 1, '2025-02-19 14:23', 1),
-(8, '1d2LTuDshVBaTwq2K7iDjXt6eusQ0x', 1, '2025-02-19 14:25', 1);
+(13, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 1, NULL, NULL),
+(14, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 2, NULL, NULL),
+(15, 'AWaxDqjmV4UAXNB5qa2aDZRNlPql3T', 3, NULL, NULL),
+(16, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 1, NULL, NULL),
+(17, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 2, NULL, NULL),
+(18, 'GJivXVDdm2xWcCqSRCMpKk8DPGqnxq', 3, NULL, NULL);
 
 --
 -- Indexes for dumped tables
@@ -849,13 +862,13 @@ ALTER TABLE `detail_bank_pg`
 -- AUTO_INCREMENT for table `detail_essay`
 --
 ALTER TABLE `detail_essay`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `detail_ujian`
 --
 ALTER TABLE `detail_ujian`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT for table `email_settings`
@@ -909,7 +922,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `kelas`
 --
 ALTER TABLE `kelas`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `mapel`
@@ -939,19 +952,19 @@ ALTER TABLE `notifications`
 -- AUTO_INCREMENT for table `pg_siswa`
 --
 ALTER TABLE `pg_siswa`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `siswa`
 --
 ALTER TABLE `siswa`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tokens`
 --
 ALTER TABLE `tokens`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tugas`
@@ -969,7 +982,7 @@ ALTER TABLE `tugas_siswa`
 -- AUTO_INCREMENT for table `ujian`
 --
 ALTER TABLE `ujian`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `userchat`
@@ -981,7 +994,7 @@ ALTER TABLE `userchat`
 -- AUTO_INCREMENT for table `waktu_ujian`
 --
 ALTER TABLE `waktu_ujian`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
