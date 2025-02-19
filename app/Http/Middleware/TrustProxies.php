@@ -12,8 +12,8 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
-
+   // protected $proxies;
+   protected $proxies = '*'; // Biarkan semua proxy diterima
     /**
      * The headers that should be used to detect proxies.
      *

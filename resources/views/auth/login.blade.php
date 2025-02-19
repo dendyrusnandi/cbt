@@ -163,7 +163,7 @@
             <div class="form-form-wrap">
                 <div class="form-container">
                     <div class="form-content">
-                        <h1 class="">Log In to <a href=""><span class="brand-name">CBT</span></a></h1>
+                    <h1 class="">Login to <br /><span class="brand-name">CBT SMPIT Insan Sejahtera</span></h1>
                         @if (count($admin) == 0)
                             <p class="signup-link">Admin belum ada. <a href="{{ url('/install') }}">Buat akun Admin
                                     dulu</a></p>
@@ -214,7 +214,7 @@
                         <p class="signup-link">
                             Lupa Password? <a href="{{ url('/recovery') }}">Klik Disini</a>
                         </p>
-                        <p class="terms-conditions" style="margin-top: 30px;">© 2022 CBT All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
+                        <p class="terms-conditions" style="margin-top: 30px;">© 2025 CBT All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
 
                     </div>
                 </div>

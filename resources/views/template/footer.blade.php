@@ -1,8 +1,8 @@
 <div class="footer-wrapper">
     <div class="footer-section f-section-1">
-        <p class="">Copyright © 2022 Laravel10 by <a target="_blank" href="http://bit.ly/demo-abdul">Abduloh</a>, All rights reserved.</p>
+        <p class="">Copyright © 2025 All rights reserved.</p>
     </div>
     <div class="footer-section f-section-2">
-        <p class="">CBT-Malela</p>
+        <p class="">CBT Project</p>
     </div>
 </div>

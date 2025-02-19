@@ -199,7 +199,7 @@
                                         class="img-fluid mr-2 bg-white" alt="avatar">
                                     <div class="media-body">
                                         <h5>{{ $guru->nama_guru }}</h5>
-                                        <p>GURU CBT MALELA</p>
+                                        <p>GURU </p>
                                     </div>
                                     @php
                                         $link_profile = '/guru/profile';
@@ -210,7 +210,7 @@
                                         class="img-fluid mr-2 bg-white" alt="avatar">
                                     <div class="media-body">
                                         <h5>{{ $siswa->nama_siswa }}</h5>
-                                        <p>SISWA CBT MALELA</p>
+                                        <p>SISWA </p>
                                     </div>
                                     @php
                                         $link_profile = '/siswa/profile';
