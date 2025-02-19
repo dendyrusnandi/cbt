@@ -27,7 +27,7 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($ujian as $u)
-                                                <tr>
+                                                <tr  style="text-align: left;">
                                                     <td>{{ $u->nama }}</td>
                                                     <td>{{ $u->mapel->nama_mapel }}</td>
                                                     <td>{{ $u->kelas->nama_kelas }}</td>

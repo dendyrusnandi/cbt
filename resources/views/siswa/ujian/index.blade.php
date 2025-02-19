@@ -25,7 +25,7 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($ujian->sortBy('id') as $u)
-                                                <tr>
+                                                <tr  style="text-align: left;">
                                                     <td>{{ $u->ujian->nama }}</td>
                                                     <td>{{ $u->ujian->mapel->nama_mapel }}</td>
                                                     <td>{{ $u->ujian->kelas->nama_kelas }}</td>
