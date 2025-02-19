@@ -109,12 +109,19 @@
                         </button>
                     </div>
                     <div class="modal-body text-center">
-                        <a href="{{ url('/guru/ujian/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a>
-                        <a href="{{ url('/guru/ujian_essay') }}" class="btn btn-primary mb-2 ml-2">Essay</a>
+                        {{-- <a href="{{ url('/guru/ujian/create') }}" class="btn btn-primary mb-2">Pilihan Ganda</a> --}}
                         {{-- <a href="{{ url('/guru/ujian_pg_multiple_choice') }}" class="btn btn-primary mb-2 ml-2">Pilihan Ganda Multiple Choice</a> --}}
                         {{-- <a href="{{ url('/guru/ujian_benar_salah') }}" class="btn btn-primary mb-2 ml-2">Benar Salah</a> --}}
                         {{-- <a href="{{ url('/guru/ujian_mencocokan_pernyataan') }}" class="btn btn-primary mb-2 ml-2">Mencocokan Pernyataan</a> --}}
-                        <a href="{{ url('/guru/ujian_campuran') }}" class="btn btn-primary mb-2 ml-2">Soal Campuran</a>
+                        <a href="{{ url('/guru/ujian_campuran') }}" class="btn btn-primary mb-2 ml-2">Soal Objektif</a>
+                        <a href="{{ url('/guru/ujian_essay') }}" class="btn btn-primary mb-2 ml-2">Soal Subjektif</a>
+                        <div class="row mt-5" style="text-align: left;">
+                            <div class="col-lg-12">
+                                Keterangan :<br>
+                                - Soal Objektif (PG, PG Multichoice, Mencocokan, Benar Salah)<br>
+                                - Soal Subjektif (Essay)
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="reset" value="reset" class="btn" data-dismiss="modal"><i

@@ -13,6 +13,7 @@ use App\Imports\BankpgMultipleChoiceImport;
 use App\Imports\BankBenarSalahImport;
 use App\Models\DetailbankessayModel;
 use App\Imports\BankCampuranImport;
+use App\Imports\BankessayImport;
 
 class BanksoalController extends Controller
 {
@@ -65,7 +66,7 @@ class BanksoalController extends Controller
     public function bank_soal_essay()
     {
         return view('guru.bank-soal.create-essay', [
-            'title' => 'Tambah Bank Soal Essay',
+            'title' => 'Tambah Bank Soal Subjektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -236,7 +237,7 @@ class BanksoalController extends Controller
     {
         $detail_bank_soal = DetailbankessayModel::where('kode', $bank_soal->kode)->get();
         return view('guru.bank-soal.show-essay', [
-            'title' => 'Detail Bank Soal Essay',
+            'title' => 'Detail Bank Soal Subjektif',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -281,7 +282,7 @@ class BanksoalController extends Controller
     {
         $detail_bank_soal = DetailbankessayModel::where('kode', $bank_soal->kode)->get();
         return view('guru.bank-soal.edit-essay', [
-            'title' => 'Edit Bank Soal Essay',
+            'title' => 'Edit Bank Soal Subjektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -960,7 +961,7 @@ class BanksoalController extends Controller
     public function bank_soal_campuran()
     {
         return view('guru.bank-soal.create_campuran', [
-            'title' => 'Tambah Bank Soal Campuran',
+            'title' => 'Tambah Bank Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -1087,7 +1088,7 @@ class BanksoalController extends Controller
     {
         $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
         return view('guru.bank-soal.show_campuran', [
-            'title' => 'Detail Bank Soal Campuran',
+            'title' => 'Detail Bank Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -1146,7 +1147,7 @@ class BanksoalController extends Controller
     {
         $detail_bank_soal = DetailbankpgModel::where('kode', $bank_soal->kode)->get();
         return view('guru.bank-soal.edit_campuran', [
-            'title' => 'Edit Bank Soal Campuran',
+            'title' => 'Edit Bank Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -1264,6 +1265,49 @@ class BanksoalController extends Controller
                 swal({
                     title: 'Success!',
                     text: 'Bank Soal di edit!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+
+
+
+    public function bank_essay_excel(Request $request) {
+        $kode = Str::random(30);
+        $detail_bank_soal = Excel::toArray(new BankessayImport($kode), $request->excel);
+        
+        if (count($detail_bank_soal) < 0) {
+            return redirect('/guru/bank_soal/bank_soal_essay')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Info!',
+                        text: 'tidak ada data di dalam file yang di upload',
+                        type: 'info',
+                        padding: '2em'
+                    })
+                </script>
+            ");
+        }
+
+        
+        $bank_soal = [
+            'kode' => $kode,
+            'guru_id' => session()->get('id'),
+            'nama' => $request->e_nama,
+            'jenis' => 1,
+            'total_soal' => count($detail_bank_soal[0])
+        ];
+
+        BanksoalModel::create($bank_soal);
+        Excel::import(new BankessayImport($kode), $request->excel);
+
+        return redirect('/guru/bank_soal')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'Bank Soal di simpan!',
                     type: 'success',
                     padding: '2em'
                 })

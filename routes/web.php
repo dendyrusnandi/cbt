@@ -239,6 +239,10 @@ Route::get('/guru/bank_soal_campuran/{bank_soal:kode}', [BanksoalController::cla
 Route::post('/guru/bank_campuran_excel', [BankSOalController::class, 'bank_campuran_excel'])->middleware('is_guru');
 
 
+Route::post('/guru/essay_excel', [UjianGuruController::class, 'essay_excel'])->middleware('is_guru');
+Route::post('/guru/bank_essay_excel', [BankSOalController::class, 'bank_essay_excel'])->middleware('is_guru');
+
+
 //  ==> BANK SOAL
 
 

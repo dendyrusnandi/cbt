@@ -13,7 +13,7 @@
                             <table class="mt-2">
                                 <tr>
                                     <th>Jenis Ujian</th>
-                                    <th>: {{ ($bank_soal->jenis == 0) ? 'Pilihan Ganda' : 'Essay'; }}</th>
+                                    <th>: {{ ($bank_soal->jenis == 14) ? 'Soal Objektif' : 'Soal Subjektif'; }}</th>
                                 </tr>
                                 <tr>
                                     <th>Total Soal</th>

@@ -13,7 +13,7 @@
     <table cellpadding="3">
         <tr>
             <td>Ujian</td>
-            <td> : {{ $ujian->nama }} | {{ ($ujian->jenis == 0) ? 'Pilihan Ganda' : 'Essay' }}</td>
+            <td> : {{ $ujian->nama }} | {{ ($ujian->jenis == 14) ? 'Soal Objektif' : 'Soal Subjektif' }}</td>
         </tr>
         <tr>
             <td>Mapel</td>

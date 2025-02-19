@@ -14,7 +14,7 @@
                     <div class="col-lg-12 layout-spacing">
                         <div class="widget shadow p-3">
                             <div class="widget-heading">
-                                <h5 class="">Edit Bank Soal Ujian Essay</h5>
+                                <h5 class="">Edit Bank Soal Ujian Subjektif</h5>
                                 <div class="row mt-2">
                                     <div class="col-lg-4">
                                         <div class="form-group">

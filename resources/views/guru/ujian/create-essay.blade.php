@@ -14,7 +14,8 @@
                     <div class="col-lg-12 layout-spacing">
                         <div class="widget shadow p-3">
                             <div class="widget-heading">
-                                <h5 class="">Ujian Essay</h5>
+                                <h5 class="">Ujian Subjektif</h5>
+                                <a href="javascript:void(0);" class="btn btn-primary my-2" data-toggle="modal" data-target="#excel_ujian">Import Excel</a>
                                 <a href="javascript:void(0);" class="btn btn-success my-2" data-toggle="modal" data-target="#bank_soal">Bank Soal</a>
                                 <div class="row mt-2">
                                     <div class="col-lg-4">
@@ -89,6 +90,95 @@
             </form>
         </div>
         @include('template.footer')
+    </div>
+
+    <!-- MODAL -->
+    <!-- Modal Tambah -->
+    <div class="modal fade" id="excel_ujian" tabindex="-1" role="dialog" aria-labelledby="excel_ujianLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <form action="{{ url('/guru/essay_excel') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="excel_ujianLabel">Import Soal via Excel</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            x
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mt-2">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="">Nama Ujian / Quiz</label>
+                                    <input type="text" name="e_nama_ujian" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="">Mapel</label>
+                                    <select class="form-control" name="e_mapel" id="e_mapel" required>
+                                        <option value="">Pilih</option>
+                                        @foreach ($guru_mapel as $gm)
+                                            <option value="{{ $gm->mapel->id }}">{{ $gm->mapel->nama_mapel }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="">Kelas</label>
+                                    <select class="form-control" name="e_kelas" id="e_kelas" required>
+                                        <option value="">Pilih</option>
+                                        @foreach ($guru_kelas as $gk)
+                                            <option value="{{ $gk->kelas->id }}">{{ $gk->kelas->nama_kelas }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="">Waktu Jam</label>
+                                    <input type="number" name="e_jam" class="form-control" value="0" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="">Waktu Menit</label>
+                                    <input type="number" name="e_menit" class="form-control" value="0" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-lg-12">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="acak" name="e_acak" value="1">
+                                    <label class="custom-control-label" for="acak">Acak Soal Siswa</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="">File Excel</label><br>
+                                    <input type="file" name="excel" accept=".xls, .xlsx" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="">Template</label><br>
+                                <a href="{{ url('/summernote/unduh') }}/template-soal-subjektif-excel.xlsx" class="btn btn-success"
+                                    target="_blank">Download Template</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="reset" value="reset" class="btn" data-dismiss="modal"><i
+                                class="flaticon-cancel-12"></i> Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 
     <div class="modal fade" id="bank_soal" tabindex="-1" role="dialog" aria-labelledby="bank_soalLabel"

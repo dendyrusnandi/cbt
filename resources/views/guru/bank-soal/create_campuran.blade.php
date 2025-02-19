@@ -42,7 +42,7 @@
                     <div class="col-lg-12 layout-spacing">
                         <div class="widget shadow p-3">
                             <div class="widget-heading">
-                                <h5 class="">Bank Soal Ujian Pilihan Ganda</h5>
+                                <h5 class="">Bank Soal Ujian Objektif</h5>
                                 <a href="javascript:void(0);" class="btn btn-primary my-2" data-toggle="modal"
                                     data-target="#excel_ujian">Import Excel</a>
                                 <div class="row mt-2">
@@ -111,7 +111,7 @@
                             </div>
                             <div class="col-lg-6">
                                 <label for="">Template</label><br>
-                                <a href="{{ url('/summernote/unduh') }}/template-bank_soal-campuran-excel.xlsx" class="btn btn-success"
+                                <a href="{{ url('/summernote/unduh') }}/template-bank_soal-soal-objektif-excel.xlsx" class="btn btn-success"
                                     target="_blank">Download Template</a>
                             </div>
                         </div>

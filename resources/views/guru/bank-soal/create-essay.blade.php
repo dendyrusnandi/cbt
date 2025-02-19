@@ -14,7 +14,9 @@
                     <div class="col-lg-12 layout-spacing">
                         <div class="widget shadow p-3">
                             <div class="widget-heading">
-                                <h5 class="">Bank Soal Ujian Essay</h5>
+                                <h5 class="">Bank Soal Ujian Subjektif</h5>
+                                <a href="javascript:void(0);" class="btn btn-primary my-2" data-toggle="modal"
+                                    data-target="#excel_ujian">Import Excel</a>
                                 <div class="row mt-2">
                                     <div class="col-lg-4">
                                         <div class="form-group">
@@ -51,6 +53,55 @@
         </div>
         @include('template.footer')
     </div>
+
+   <!-- MODAL -->
+    <!-- Modal Tambah -->
+    <div class="modal fade" id="excel_ujian" tabindex="-1" role="dialog" aria-labelledby="excel_ujianLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <form action="{{ url('/guru/bank_essay_excel') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="excel_ujianLabel">Import Soal via Excel</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            x
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mt-2">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="">Nama Ujian / Quiz</label>
+                                    <input type="text" name="e_nama" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="">File Excel</label><br>
+                                    <input type="file" name="excel" accept=".xls, .xlsx" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="">Template</label><br>
+                                <a href="{{ url('/summernote/unduh') }}/template-bank_soal-soal-subjektif-excel.xlsx" class="btn btn-success"
+                                    target="_blank">Download Template</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="reset" value="reset" class="btn" data-dismiss="modal"><i
+                                class="flaticon-cancel-12"></i> Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
     <!--  END CONTENT AREA  -->
     <script>
         $(document).ready(function() {

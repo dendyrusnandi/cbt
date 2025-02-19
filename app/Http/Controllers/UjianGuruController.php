@@ -29,6 +29,7 @@ use App\Imports\PgMultipleChoiceImport;
 use App\Imports\BenarSalahImport;
 use App\Imports\CampuranImport;
 use App\Exports\CampuranExport;
+use App\Imports\Essayimport;
 
 class UjianGuruController extends Controller
 {
@@ -87,7 +88,7 @@ class UjianGuruController extends Controller
     public function create_essay()
     {
         return view('guru.ujian.create-essay', [
-            'title' => 'Tambah Ujian Essay',
+            'title' => 'Tambah Ujian Subjektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -582,7 +583,7 @@ class UjianGuruController extends Controller
     public function show_essay(Ujian $ujian)
     {
         return view('guru.ujian.show-essay', [
-            'title' => 'Detail Ujian Essay',
+            'title' => 'Detail SubjektifEssay',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -601,7 +602,7 @@ class UjianGuruController extends Controller
             ->where('siswa_id', $siswa_id)
             ->get();
         return view('guru.ujian.show-essay-siswa', [
-            'title' => 'Detail Ujian Essay Siswa',
+            'title' => 'Detail Ujian Subjektif Siswa',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -710,7 +711,7 @@ class UjianGuruController extends Controller
     {
         $ujian =  Ujian::firstWhere('kode', $kode);
         $nama_kelas = $ujian->kelas->nama_kelas;
-        return Excel::download(new EssayExport($ujian), "nilai-essay-kelas-$nama_kelas.xlsx");
+        return Excel::download(new EssayExport($ujian), "nilai-soal-subjektif-kelas-$nama_kelas.xlsx");
     }
 
     public function ujian_reset($kode, $siswa_id) {
@@ -1906,7 +1907,7 @@ class UjianGuruController extends Controller
     public function create_campuran()
     {
         return view('guru.ujian.create_campuran', [
-            'title' => 'Tambah Ujian Soal Campuran',
+            'title' => 'Tambah Ujian Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets/cbt-malela") . '/plugins/file-upload/file-upload-with-preview.min.js"></script>
@@ -2256,7 +2257,7 @@ class UjianGuruController extends Controller
     public function show_campuran(Ujian $ujian)
     {
         return view('guru.ujian.show_campuran', [
-            'title' => 'Detail Ujian Soal Campuran',
+            'title' => 'Detail Ujian Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -2301,7 +2302,80 @@ class UjianGuruController extends Controller
     {
         $ujian =  Ujian::firstWhere('kode', $kode);
         $nama_kelas = $ujian->kelas->nama_kelas;
-        return Excel::download(new CampuranExport($ujian), "nilai-campuran-kelas-$nama_kelas.xlsx");
+        return Excel::download(new CampuranExport($ujian), "nilai-soal-objektif-kelas-$nama_kelas.xlsx");
+    }
+
+
+
+
+    public function essay_excel(Request $request)
+    {
+        $siswa = Siswa::where('kelas_id', $request->e_kelas)->get();
+        if ($siswa->count() == 0) {
+            return redirect('/guru/ujian/create_essay')->with('pesan', "
+                <script>
+                    swal({
+                        title: 'Error!',
+                        text: 'belum ada siswa di kelas tersebut!',
+                        type: 'error',
+                        padding: '2em'
+                    })
+                </script>
+            ")->withInput();
+        }
+
+        $kode = Str::random(30);
+        $ujian = [
+            'kode' => $kode,
+            'nama' => $request->e_nama_ujian,
+            'jenis' => 1,
+            'guru_id' => session()->get('id'),
+            'kelas_id' => $request->e_kelas,
+            'mapel_id' => $request->e_mapel,
+            'jam' => $request->e_jam,
+            'menit' => $request->e_menit,
+            'acak' => $request->e_acak,
+        ];
+
+        $email_siswa = '';
+        $waktu_ujian = [];
+        foreach ($siswa as $s) {
+            $email_siswa .= $s->email . ',';
+
+            array_push($waktu_ujian, [
+                'kode' => $kode,
+                'siswa_id' => $s->id
+            ]);
+        }
+
+        $email_siswa = Str::replaceLast(',', '', $email_siswa);
+        $email_siswa = explode(',', $email_siswa);
+
+        $email_settings = EmailSettings::first();
+        if ($email_settings->notif_ujian == '1') {
+            $details = [
+                'nama_guru' => session()->get('nama_guru'),
+                'nama_ujian' => $request->e_nama_ujian,
+                'jam' => $request->e_jam,
+                'menit' => $request->e_menit,
+            ];
+            Mail::to($email_siswa)->send(new NotifUjian($details));
+        }
+
+        Ujian::insert($ujian);
+        Excel::import(new Essayimport($kode), $request->excel);
+        WaktuUjian::insert($waktu_ujian);
+
+        return redirect('/guru/ujian')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Success!',
+                    text: 'ujian sudah di posting!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
     }
 
 }

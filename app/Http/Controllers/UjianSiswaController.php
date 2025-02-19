@@ -226,7 +226,7 @@ class UjianSiswaController extends Controller
             ->get();
 
         return view('siswa.ujian.show-essay', [
-            'title' => 'Ujian Essay',
+            'title' => 'Ujian Subjektif',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
@@ -806,7 +806,7 @@ class UjianSiswaController extends Controller
             ->get();
 
         return view('siswa.ujian.show_campuran', [
-            'title' => 'Ujian Soal Campuran',
+            'title' => 'Ujian Soal Objektif',
             'plugin' => '
                 <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
                 <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
