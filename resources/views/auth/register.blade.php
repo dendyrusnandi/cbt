@@ -241,7 +241,7 @@
 
                             </div>
                         </form>
-                        <p class="terms-conditions" style="margin-top: 30px;">© 2025 All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
+                        <p class="terms-conditions" style="margin-top: 30px;">© 2025 All Rights Reserved.</p>
                     </div>
                 </div>
             </div>

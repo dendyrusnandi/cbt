@@ -202,7 +202,7 @@
 
                             </div>
                         </form>
-                        <p class="terms-conditions">© 2022 CBT-MALELA Laravel9 by <a href="http://bit.ly/demo-abdul" target="_blank">Abduloh</a> All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
+                        <p class="terms-conditions">© 2025 CBT Projects All Rights Reserved.</p>
 
                     </div>
                 </div>
