@@ -145,7 +145,7 @@
             <div class="form-form-wrap">
                 <div class="form-container">
                     <div class="form-content">
-                        <h1 class="">Daftar Akun<br /><span class="brand-name">CBT Malela</span></h1>
+                        <h1 class="">Daftar Akun<br /><span class="brand-name">CBT SMPIT Insan Sejahtera</span></h1>
                         <p class="signup-link">Sudah punya akun? <a href="{{ url("/") }}">Log in</a></p>
                         <form action="{{ url("/register") }}" method="POST" class="text-left" id="myform">
                             @csrf
@@ -241,7 +241,7 @@
 
                             </div>
                         </form>
-                        <p class="terms-conditions" style="margin-top: 30px;">© 2022 CBT-MALELA Laravel10 by <a href="https://www.youtube.com/channel/UCvteoPo7Th3Q2Mdi9c8CT1w" target="_blank">ABDULOH</a> All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
+                        <p class="terms-conditions" style="margin-top: 30px;">© 2022 All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
                     </div>
                 </div>
             </div>

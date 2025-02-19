@@ -214,7 +214,7 @@
                         <p class="signup-link">
                             Lupa Password? <a href="{{ url('/recovery') }}">Klik Disini</a>
                         </p>
-                        <p class="terms-conditions" style="margin-top: 30px;">© 2022 CBT-MALELA laravel10 by <a href="https://www.youtube.com/channel/UCvteoPo7Th3Q2Mdi9c8CT1w" target="_blank">ABDULOH</a> All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
+                        <p class="terms-conditions" style="margin-top: 30px;">© 2022 CBT All Rights Reserved. <a href="https://www.freepik.com/" target="_blank">Illustration by Freepik</a></p>
 
                     </div>
                 </div>
