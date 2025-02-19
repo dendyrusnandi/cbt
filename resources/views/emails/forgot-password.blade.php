@@ -11,9 +11,9 @@
 <body>
     <div style="padding: 10px;">
         <div style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; font-size: 20px; color: #1C3FAA; font-weight: bold;">
-            CBT Malela
+            CBT Project
         </div>
-        <small style="color: #000;">cbtmalela laravel-8 | by Abduloh</small>
+        <small style="color: #000;">cbt project </small>
         <p style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; color: #000;">
             Silahkan klik tombol dibawah ini untuk melanjutkan. copy url di bawah ini jika tombol tidak bisa di klik
         </p>

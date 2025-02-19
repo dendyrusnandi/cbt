@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
-    <title>CBT MALELA | {{ $title }}</title>
+    <title>CBT project | {{ $title }}</title>
     <link rel="icon" type="image/x-icon" href="{{ url('/assets/img') }}/cbt-malela.png" />
     <link href="{{ url('/assets/cbt-malela') }}/assets/css/loader.css" rel="stylesheet" type="text/css" />
     <script src="{{ url('/assets/cbt-malela') }}/assets/js/loader.js"></script>
@@ -68,13 +68,13 @@
     <div class="header-container fixed-top">
         <header class="header navbar navbar-expand-sm">
             <ul class="navbar-nav theme-brand flex-row  text-center">
-                <li class="nav-item theme-logo">
+                <!-- <li class="nav-item theme-logo">
                     <a href="">
                         <img src="{{ url('/assets/img') }}/cbt-malela.png" class="navbar-logo" alt="logo">
                     </a>
-                </li>
+                </li> -->
                 <li class="nav-item theme-text">
-                    <a href="" class="nav-link"> CBT </a>
+                    <a href="" class="nav-link"> CBT  </a>
                 </li>
                 <li class="nav-item toggle-sidebar">
                     <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom">
