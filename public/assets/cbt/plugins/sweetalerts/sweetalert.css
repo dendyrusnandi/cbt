@@ -452,7 +452,7 @@ body.swal2-iosfix {
 }
 .swal2-icon.swal2-info {
     font-family: 'Open Sans', sans-serif;
-    color: #1b55e2!important;
+    color: #1e8feb!important;
     border: 5px solid #f1f2f3!important;
     box-shadow: 0px 3px 25px 0px rgba(113, 106, 202, 0.2);
     font-size: 60px;
@@ -568,7 +568,7 @@ body.swal2-iosfix {
     position: relative; 
 }
 .swal2-progresssteps .swal2-progresscircle {
-    background: #1b55e2;
+    background: #1e8feb;
     border-radius: 2em;
     color: #fff;
     height: 2em;
@@ -593,7 +593,7 @@ body.swal2-iosfix {
     background: #ebedf2!important; 
 }
 .swal2-progresssteps .swal2-progressline {
-    background: #1b55e2;
+    background: #1e8feb;
     height: .4em;
     margin: 0 -1px;
     z-index: 10; 

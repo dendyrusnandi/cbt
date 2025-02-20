@@ -5,7 +5,7 @@
     <style>
         .custom-file-label::after{
             background-color: rgba(27, 85, 226, 0.23921568627450981);
-            color: #1b55e2;
+            color: #1e8feb;
         }
         .progress{
             display: none;

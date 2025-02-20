@@ -552,20 +552,20 @@
 }
 .ql-snow .ql-stroke {
   fill: none;
-  stroke: #1b55e2;
+  stroke: #1e8feb;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
 }
 .ql-snow .ql-stroke-miter {
   fill: none;
-  stroke: #1b55e2;
+  stroke: #1e8feb;
   stroke-miterlimit: 10;
   stroke-width: 2;
 }
 .ql-snow .ql-fill,
 .ql-snow .ql-stroke.ql-fill {
-  fill: #1b55e2;
+  fill: #1e8feb;
 }
 .ql-snow .ql-empty {
   fill: none;
@@ -837,7 +837,7 @@
 }
 .ql-toolbar.ql-snow .ql-picker-label {
     border: 1px solid transparent;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .ql-toolbar.ql-snow .ql-picker-options {
   border: 1px solid transparent;

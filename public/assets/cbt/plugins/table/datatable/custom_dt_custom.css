@@ -15,7 +15,7 @@ table.dataTable {
     border-left: none!important;
 }
 .table-hover:not(.table-dark) tbody tr:hover .new-control.new-checkbox .new-control-indicator {
-    border: 2px solid #1b55e2;
+    border: 2px solid #1e8feb;
 }
 
 /*Style. 1*/
@@ -59,8 +59,8 @@ table.dataTable {
     transform: none;
 }
 .style-2 .badge-primary {
-    color: #1b55e2;
-    border: 2px dashed #1b55e2;
+    color: #1e8feb;
+    border: 2px dashed #1e8feb;
 }
 .style-2 .badge-warning {
     color: #e2a03f;
@@ -93,8 +93,8 @@ table.dataTable {
     transform: none;
 }
 .style-3 .badge-primary {
-    color: #1b55e2;
-    border: 2px dashed #1b55e2;
+    color: #1e8feb;
+    border: 2px dashed #1e8feb;
 }
 .style-3 .badge-warning {
     color: #e2a03f;
@@ -124,5 +124,5 @@ table.dataTable {
     fill: rgba(231, 81, 90, 0.2196078431372549);
 }
 .style-3.table-hover:not(.table-dark) tbody tr:hover td:first-child {
-    color: #1b55e2!important;
+    color: #1e8feb!important;
 }

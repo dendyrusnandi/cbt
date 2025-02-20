@@ -323,7 +323,7 @@ try {
       yaxis: {
         min: 0
       },
-      colors: ['#1b55e2'],
+      colors: ['#1e8feb'],
       tooltip: {
         x: {
           show: false,
