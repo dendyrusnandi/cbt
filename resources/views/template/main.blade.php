@@ -6,43 +6,43 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     <title>CBT project | {{ $title }}</title>
-    <link rel="icon" type="image/x-icon" href="{{ url('/assets/img') }}/cbt-malela.png" />
-    <link href="{{ url('/assets/cbt-malela') }}/assets/css/loader.css" rel="stylesheet" type="text/css" />
-    <script src="{{ url('/assets/cbt-malela') }}/assets/js/loader.js"></script>
+    <link rel="icon" type="image/x-icon" href="{{ url('/assets/img') }}/cbt.png" />
+    <link href="{{ url('/assets/cbt') }}/assets/css/loader.css" rel="stylesheet" type="text/css" />
+    <script src="{{ url('/assets/cbt') }}/assets/js/loader.js"></script>
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
     <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,600,700&amp;display=swap" rel="stylesheet">
-    <link href="{{ url('/assets/cbt-malela') }}/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="{{ url('/assets/cbt-malela') }}/assets/css/plugins.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url('/assets/cbt') }}/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url('/assets/cbt') }}/assets/css/plugins.css" rel="stylesheet" type="text/css" />
     <!-- END GLOBAL MANDATORY STYLES -->
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
     {{-- PLUGIN --}}
-    <link href="{{ url('/assets/cbt-malela') }}/plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
-    <link href="{{ url('/assets/cbt-malela') }}/assets/css/components/custom-sweetalert.css" rel="stylesheet"
+    <link href="{{ url('/assets/cbt') }}/plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url('/assets/cbt') }}/assets/css/components/custom-sweetalert.css" rel="stylesheet"
         type="text/css" />
-    <link href="{{ url('/assets/cbt-malela') }}/assets/css/scrollspyNav.css" rel="stylesheet" type="text/css" />
-    <script src="{{ url('/assets/cbt-malela') }}/assets/js/libs/jquery-3.1.1.min.js"></script>
+    <link href="{{ url('/assets/cbt') }}/assets/css/scrollspyNav.css" rel="stylesheet" type="text/css" />
+    <script src="{{ url('/assets/cbt') }}/assets/js/libs/jquery-3.1.1.min.js"></script>
     {!! $plugin !!}
     <!-- END PAGE LEVEL PLUGINS/CUSTOM STYLES -->
 
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
-    <script src="{{ url('/assets/cbt-malela') }}/plugins/sweetalerts/sweetalert2.min.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/plugins/sweetalerts/custom-sweetalert.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/bootstrap/js/popper.min.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/bootstrap/js/bootstrap.min.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/plugins/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/assets/js/app.js"></script>
-    <script src="{{ url('/assets/cbt-malela') }}/plugins/font-icons/feather/feather.min.js"></script>
+    <script src="{{ url('/assets/cbt') }}/plugins/sweetalerts/sweetalert2.min.js"></script>
+    <script src="{{ url('/assets/cbt') }}/plugins/sweetalerts/custom-sweetalert.js"></script>
+    <script src="{{ url('/assets/cbt') }}/bootstrap/js/popper.min.js"></script>
+    <script src="{{ url('/assets/cbt') }}/bootstrap/js/bootstrap.min.js"></script>
+    <script src="{{ url('/assets/cbt') }}/plugins/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="{{ url('/assets/cbt') }}/assets/js/app.js"></script>
+    <script src="{{ url('/assets/cbt') }}/plugins/font-icons/feather/feather.min.js"></script>
     <script>
         $(document).ready(function() {
             App.init();
         });
     </script>
-    <script src="{{ url('/assets/cbt-malela') }}/assets/js/custom.js"></script>
+    <script src="{{ url('/assets/cbt') }}/assets/js/custom.js"></script>
     <!-- END GLOBAL MANDATORY SCRIPTS -->
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
-    <script src="{{ url('/assets/cbt-malela') }}/assets/js/scrollspyNav.js"></script>
+    <script src="{{ url('/assets/cbt') }}/assets/js/scrollspyNav.js"></script>
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
 
     <style>
@@ -70,7 +70,7 @@
             <ul class="navbar-nav theme-brand flex-row  text-center">
                 <!-- <li class="nav-item theme-logo">
                     <a href="">
-                        <img src="{{ url('/assets/img') }}/cbt-malela.png" class="navbar-logo" alt="logo">
+                        <img src="{{ url('/assets/img') }}/cbt.png" class="navbar-logo" alt="logo">
                     </a>
                 </li> -->
                 <li class="nav-item theme-text">

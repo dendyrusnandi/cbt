@@ -26,10 +26,10 @@ class SiswaController extends Controller
         return view('siswa.dashboard', [
             'title' => 'Dashboard Siswa',
             'plugin' => '
-                <link href="' . url("/assets/cbt-malela") . '/assets/css/dashboard/dash_1.css" rel="stylesheet" type="text/css" />
-                <link href="' . url("/assets/cbt-malela") . '/assets/css/dashboard/dash_2.css" rel="stylesheet" type="text/css" />
-                <link href="' . url("/assets/cbt-malela") . '/assets/css/elements/infobox.css" rel="stylesheet" type="text/css" />
-                <script src="' . url("/assets/cbt-malela") . '/assets/js/dashboard/dash_1.js"></script>
+                <link href="' . url("/assets/cbt") . '/assets/css/dashboard/dash_1.css" rel="stylesheet" type="text/css" />
+                <link href="' . url("/assets/cbt") . '/assets/css/dashboard/dash_2.css" rel="stylesheet" type="text/css" />
+                <link href="' . url("/assets/cbt") . '/assets/css/elements/infobox.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets/cbt") . '/assets/js/dashboard/dash_1.js"></script>
             ',
             'menu' => [
                 'menu' => 'dashboard',
@@ -55,7 +55,7 @@ class SiswaController extends Controller
         return view('siswa.profile', [
             'title' => 'My Profile',
             'plugin' => '
-                <link href="' . url("assets/cbt-malela") . '/assets/css/users/user-profile.css" rel="stylesheet" type="text/css" />
+                <link href="' . url("assets/cbt") . '/assets/css/users/user-profile.css" rel="stylesheet" type="text/css" />
             ',
             'menu' => [
                 'menu' => 'profile',

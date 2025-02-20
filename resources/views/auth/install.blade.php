@@ -6,20 +6,20 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     <title>CBT Installasi Form</title>
-    <link rel="icon" type="image/x-icon" href="{{ url("/assets/img") }}/cbt-malela.png" />
+    <link rel="icon" type="image/x-icon" href="{{ url("/assets/img") }}/cbt.png" />
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
     <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,600,700&amp;display=swap" rel="stylesheet">
-    <link href="{{ url("/assets/cbt-malela") }}/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="{{ url("/assets/cbt-malela") }}/assets/css/plugins.css" rel="stylesheet" type="text/css" />
-    <link href="{{ url("/assets/cbt-malela") }}/assets/css/authentication/form-1.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url("/assets/cbt") }}/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url("/assets/cbt") }}/assets/css/plugins.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url("/assets/cbt") }}/assets/css/authentication/form-1.css" rel="stylesheet" type="text/css" />
     <!-- END GLOBAL MANDATORY STYLES -->
-    <link rel="stylesheet" type="text/css" href="{{ url("/assets/cbt-malela") }}/assets/css/forms/theme-checkbox-radio.css">
-    <link rel="stylesheet" type="text/css" href="{{ url("/assets/cbt-malela") }}/assets/css/forms/switches.css">
-    <link href="{{ url("/assets/cbt-malela") }}/plugins/sweetalerts/sweetalert2.min.css" rel="stylesheet" type="text/css" />
-    <link href="{{ url("/assets/cbt-malela") }}/plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
-    <script src="{{ url("/assets/cbt-malela") }}/assets/js/libs/jquery-3.1.1.min.js"></script>
-    <script src="{{ url("/assets/cbt-malela") }}/plugins/sweetalerts/sweetalert2.min.js"></script>
-    <script src="{{ url("/assets/cbt-malela") }}/plugins/sweetalerts/custom-sweetalert.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url("/assets/cbt") }}/assets/css/forms/theme-checkbox-radio.css">
+    <link rel="stylesheet" type="text/css" href="{{ url("/assets/cbt") }}/assets/css/forms/switches.css">
+    <link href="{{ url("/assets/cbt") }}/plugins/sweetalerts/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="{{ url("/assets/cbt") }}/plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
+    <script src="{{ url("/assets/cbt") }}/assets/js/libs/jquery-3.1.1.min.js"></script>
+    <script src="{{ url("/assets/cbt") }}/plugins/sweetalerts/sweetalert2.min.js"></script>
+    <script src="{{ url("/assets/cbt") }}/plugins/sweetalerts/custom-sweetalert.js"></script>
     <style>
         svg#freepik_stories-mobile-login:not(.animated) .animable {
             opacity: 0;
@@ -411,11 +411,11 @@
 
 
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
-    <script src="{{ url("/assets/cbt-malela") }}/bootstrap/js/popper.min.js"></script>
-    <script src="{{ url("/assets/cbt-malela") }}/bootstrap/js/bootstrap.min.js"></script>
+    <script src="{{ url("/assets/cbt") }}/bootstrap/js/popper.min.js"></script>
+    <script src="{{ url("/assets/cbt") }}/bootstrap/js/bootstrap.min.js"></script>
 
     <!-- END GLOBAL MANDATORY SCRIPTS -->
-    <script src="{{ url("/assets/cbt-malela") }}/assets/js/authentication/form-1.js"></script>
+    <script src="{{ url("/assets/cbt") }}/assets/js/authentication/form-1.js"></script>
 </body>
 
 
