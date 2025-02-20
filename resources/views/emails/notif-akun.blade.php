@@ -13,7 +13,7 @@
         </div>
         <small style="color: #000;">Computer Base Test | by itparanoid Project </small>
         <p style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; color: #000;">
-            Halo {{ $details['nama'] }}, Admin telah menambahkan kamu kedalam aplikasi CBT MALELA, berikut merupakan informasi akunmu :
+            Halo {{ $details['nama'] }}, Admin telah menambahkan kamu kedalam aplikasi CBT Project, berikut merupakan informasi akunmu :
         </p>
         <table style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; color: #000;">
             <tr>
