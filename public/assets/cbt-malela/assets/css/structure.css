@@ -12,11 +12,11 @@ body {
 h1, h2, h3, h4, h5, h6 { color: #3b3f5c; }
 :focus { outline: none; }
 ::-moz-selection { /* Code for Firefox */
-  color: #1b55e2;
+  color: #1e8feb;
   background: transparent;
 }
 ::selection {
-  color: #1b55e2;
+  color: #1e8feb;
   background: transparent;
 }
 p { margin-top: 0; margin-bottom: 0.625rem; color: #515365 }
@@ -421,7 +421,7 @@ code { color: #e7515a; }
 }
 .navbar .language-dropdown .custom-dropdown-icon .dropdown-menu a:hover {
     background-color: #ebedf2;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .navbar .language-dropdown .custom-dropdown-icon .dropdown-menu img {
     width: 17px;

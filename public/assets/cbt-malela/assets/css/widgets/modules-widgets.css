@@ -209,7 +209,7 @@
 .widget.widget-activity-three .timeline-line .item-timeline .t-dot { position: relative; }
 
 .widget.widget-activity-three .timeline-line .item-timeline .t-dot div {
-    background: #1b55e2;
+    background: #1e8feb;
     border-radius: 50%;
     padding: 5px;
     margin-right: 11px;
@@ -219,8 +219,8 @@
     width: 36px;
 }
 .widget.widget-activity-three .timeline-line .item-timeline .t-dot div.t-primary {
-    background-color: #1b55e2;
-    box-shadow: 0 10px 20px -10px #1b55e2;
+    background-color: #1e8feb;
+    box-shadow: 0 10px 20px -10px #1e8feb;
 }
 .widget.widget-activity-three .timeline-line .item-timeline .t-dot div.t-success {
     background-color: #009688;
@@ -282,7 +282,7 @@
 }
 .widget.widget-activity-three .timeline-line .item-timeline .t-content div.tags .badge-primary {
     background-color: #c2d5ff;
-    color: #1b55e2;
+    color: #1e8feb;
     
 }
 
@@ -390,7 +390,7 @@
     border-radius: 0;
 }
 .widget-activity-two .timeline-line .item-timeline.timeline-new .t-dot:before {
-    background: #1b55e2;
+    background: #1e8feb;
     border-color: #c2d5ff;
 }
 .widget-activity-two .timeline-line .item-timeline:last-child .t-dot:after { display: none; }
@@ -433,7 +433,7 @@
     font-size: 15px;
     padding: 0;
     background: transparent;
-    color: #1b55e2;
+    color: #1e8feb;
     border: none;
 }
 
@@ -474,8 +474,8 @@
     background: #c2d5ff;
 }
 .widget-one_hybrid.widget-followers .widget-heading .w-icon {
-    color: #1b55e2;
-    border: 1px solid #1b55e2;
+    color: #1e8feb;
+    border: 1px solid #1e8feb;
 }
 .widget-one_hybrid.widget-referral {
     background: #ffe1e2;
@@ -601,7 +601,7 @@
     padding: 0 20px;
 }
 .widget-card-one .widget-content .w-action svg {
-    color: #1b55e2;
+    color: #1e8feb;
     fill: #c2d5ff;
 }
 .widget-card-one .widget-content .w-action span {
@@ -668,7 +668,7 @@
     background: #ffeccb ;
 }
 .widget-four .widget-content .browser-list:nth-child(1) .w-icon svg {
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .widget-four .widget-content .browser-list:nth-child(2) .w-icon svg {
     color: #e7515a;
@@ -777,7 +777,7 @@
 .widget-card-two .card-bottom-section a {
     display: block;
     margin-top: 18px;
-    background: #1b55e2;
+    background: #1e8feb;
     color: #fff;
     padding: 10px 10px;
     transform: none;
@@ -789,7 +789,7 @@
 }
 .widget-card-two .card-bottom-section a.btn:hover,
 .widget-card-two .card-bottom-section a.btn:focus  {
-    border-color: #1b55e2;
+    border-color: #1e8feb;
 }
 
 /*
@@ -848,7 +848,7 @@
 .widget-five .w-content div .task-left {
     margin-bottom: 0;
     font-size: 30px;
-    color: #1b55e2;
+    color: #1e8feb;
     background: #c2d5ff;
     font-weight: 600;
     border-radius: 50%;
@@ -1008,7 +1008,7 @@
 
 .widget-one {
     position: relative;
-    background: #1b55e2;
+    background: #1e8feb;
     padding: 0;
     border-radius: 8px;
     height: 100%;
@@ -1038,7 +1038,7 @@
 }
 .widget-one .w-numeric-value svg {
     display: block;
-    color: #1b55e2;
+    color: #1e8feb;
     width: 20px;
     height: 20px;
 }
@@ -1186,7 +1186,7 @@
     font-weight: 600;
     padding: 5px 7px;
     background: #c2d5ff;
-    color: #1b55e2;
+    color: #1e8feb;
     border-radius: 4px;
 }
 
@@ -1382,7 +1382,7 @@
     border-radius: 0;
 }
 .widget-activity-four .timeline-line .item-timeline.timeline-primary .t-dot:before {
-    background-color: #1b55e2;
+    background-color: #1e8feb;
     border-color: rgb(164, 189, 247);
 }
 .widget-activity-four .timeline-line .item-timeline.timeline-success .t-dot:before {
@@ -1399,7 +1399,7 @@
     border-color: rgb(159, 163, 187);
 }
 .widget-activity-four .timeline-line .item-timeline.timeline-secondary .t-dot:before {
-    background: #1b55e2;
+    background: #1e8feb;
     border-color: #c2d5ff;
 }
 .widget-activity-four .timeline-line .item-timeline.timeline-warning .t-dot:before {
@@ -1467,7 +1467,7 @@
     background: transparent;
     box-shadow: none;
     padding: 0;
-    color: #1b55e2;
+    color: #1e8feb;
     font-weight: 600;
     letter-spacing: 0.5px;
     border: none;
@@ -1543,7 +1543,7 @@
     border-radius: 0;
 }
 .widget-activity-one  .timeline-line .item-timeline.timeline-new .t-dot:before {
-    background: #1b55e2;
+    background: #1e8feb;
     border-color: #c2d5ff;
 }
 .widget-activity-one  .timeline-line .item-timeline:last-child .t-dot:after { display: none; }
@@ -1593,7 +1593,7 @@
     background: transparent;
     box-shadow: none;
     padding: 0;
-    color: #1b55e2;
+    color: #1e8feb;
     font-weight: 700;
     letter-spacing: 1px;
     border: none;
@@ -1623,7 +1623,7 @@
     font-size: 20px;
     letter-spacing: 1px;
     margin-bottom: 10px;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .widget-account-invoice-one .invoice-box .acc-amount {
     text-align: center;
@@ -1721,7 +1721,7 @@
     border-top-right-radius: 6px;
 }
 .widget-table-two .table > thead > tr > th .th-content {
-    color: #1b55e2;
+    color: #1e8feb;
     font-weight: 600;
     font-size: 14px;
     letter-spacing: 1px;
@@ -1866,7 +1866,7 @@
     border-top-right-radius: 6px;
 }
 .widget-table-three .table > thead > tr > th .th-content {
-    color: #1b55e2;
+    color: #1e8feb;
     font-weight: 600;
     font-size: 14px;
     letter-spacing: 1px;
@@ -1941,8 +1941,8 @@
     border-radius: 6px;
 }
 .widget-table-three .table .td-content .tag-primary {
-    color: #1b55e2;
-    border: 1px dashed #1b55e2;
+    color: #1e8feb;
+    border: 1px dashed #1e8feb;
     background: #c2d5ff;
 }
 .widget-table-three .table .td-content .tag-success {

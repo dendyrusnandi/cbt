@@ -25,8 +25,8 @@
 
 .alert-primary {
     color: #fff;
-    background-color: #1b55e2;
-    border-color: #1b55e2;
+    background-color: #1e8feb;
+    border-color: #1e8feb;
 }
 .alert-warning {
     color: #fff;
@@ -57,7 +57,7 @@
 /*Outline Alerts*/
 
 .alert-outline-primary {
-    border-color: #1b55e2;
+    border-color: #1e8feb;
     border-radius: 5px
 }
 .alert-outline-warning {
@@ -89,11 +89,11 @@
 /*      Light Alert         */
 
 .alert-light-primary {
-    color: #1b55e2;
+    color: #1e8feb;
     background-color: #c2d5ff;
-    border-color: #1b55e2;
+    border-color: #1e8feb;
 }
-.alert-light-primary svg.close { color: #1b55e2; }
+.alert-light-primary svg.close { color: #1e8feb; }
 .alert-light-warning {
     color: #e2a03f;
     background-color: #ffeccb;

@@ -28,13 +28,13 @@ body.maintanence > .maintanence-content {
     font-size: 24px;
     font-weight: 600;
     margin-bottom: 0;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .maintanence a.btn {
     width: 134px;
     padding: 6px;
     font-size: 17px;
-    background-image: linear-gradient(135deg, #1b55e2 0%, #5c1ac3 100%);
+    background-image: linear-gradient(135deg, #1e8feb 0%, #5c1ac3 100%);
     border: none;
     letter-spacing: 2px;
 }

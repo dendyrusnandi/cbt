@@ -17,7 +17,7 @@
     text-align: center;
 }
 .faq .faq-layouting .fq-tab-section h2 span {
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .faq .faq-layouting .fq-tab-section .accordion {  }
 .faq .faq-layouting .fq-tab-section .accordion .card {
@@ -34,7 +34,7 @@
     padding: 19px 30px;
     font-weight: 600;
     font-size: 16px;
-    color: #1b55e2;
+    color: #1e8feb;
     cursor: pointer;
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header > div[aria-expanded="true"] {
@@ -48,7 +48,7 @@
     letter-spacing: 1px;
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div[aria-expanded="true"] .faq-q-title {
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div .icons {
     display: inline-block;
@@ -58,7 +58,7 @@
     color: #888ea8;
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div[aria-expanded="true"] .icons svg {
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div svg.feather-thumbs-up {
     cursor: pointer;
@@ -70,7 +70,7 @@
 }
 .faq .faq-layouting .fq-tab-section .accordion .card:hover .card-header div svg.feather-thumbs-up,
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div[aria-expanded="true"] svg.feather-thumbs-up {
-    color: #1b55e2;
+    color: #1e8feb;
     fill: rgba(27, 85, 226, 0.23921568627450981);
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div span.faq-like-count {
@@ -81,7 +81,7 @@
 }
 .faq .faq-layouting .fq-tab-section .accordion .card:hover .card-header div span.faq-like-count,
 .faq .faq-layouting .fq-tab-section .accordion .card .card-header div[aria-expanded="true"] span.faq-like-count {
-    color: #1b55e2;
+    color: #1e8feb;
     fill: rgba(27, 85, 226, 0.23921568627450981);
 }
 .faq .faq-layouting .fq-tab-section .accordion .card .collapse {}

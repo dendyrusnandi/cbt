@@ -37,7 +37,7 @@
 .popover-primary .popover-header {
 	background-color: #c2d5ff;
     border: none;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .popover-success .popover-header {
 	background-color: #e6ffbf;
@@ -74,7 +74,7 @@
 
 .popover-primary .popover-body {
 	background-color: #c2d5ff;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .popover-success .popover-body {
 	background-color: #e6ffbf;

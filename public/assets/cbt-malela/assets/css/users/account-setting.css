@@ -43,11 +43,11 @@
 .general-info .info .upload p {
     font-size: 14px;
     font-weight: 600;
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .general-info .info .upload p i {
     font-size: 22px;
-    color: #1b55e2;
+    color: #1e8feb;
     vertical-align: middle;
 }
 
@@ -169,7 +169,7 @@
     border: none;
 }
 .input-group .input-group-prepend .input-group-text svg {
-    color: #1b55e2;
+    color: #1e8feb;
 }
 .social .info input { border-radius: .25rem!important; }
 
@@ -223,7 +223,7 @@
     background: #ffffff;
     padding: 3px 8px;
     border-radius: 5px;
-    color: #1b55e2;
+    color: #1e8feb;
     border: 1px solid #e0e6ed; 
 }
 .skill .custom-progress.top-right .range-count  {
@@ -235,7 +235,7 @@
 .skill .progress-range-counter::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  background: #1b55e2;
+  background: #1e8feb;
   cursor: pointer;
   height: 16px;
   width: 16px;
@@ -249,7 +249,7 @@
 
 }
 .skill .progress-range-counter:focus::-webkit-slider-thumb {
-  background: #1b55e2;
+  background: #1e8feb;
   cursor: pointer;
   height: 16px;
   width: 16px;
@@ -257,7 +257,7 @@
   box-shadow: none;
 }
 .skill .progress-range-counter::-moz-range-thumb {
-  background: #1b55e2;
+  background: #1e8feb;
   cursor: pointer;
   height: 16px;
   width: 16px;
