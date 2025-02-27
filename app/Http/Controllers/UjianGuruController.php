@@ -29,7 +29,7 @@ use App\Imports\PgMultipleChoiceImport;
 use App\Imports\BenarSalahImport;
 use App\Imports\CampuranImport;
 use App\Exports\CampuranExport;
-use App\Imports\Essayimport;
+use App\Imports\EssayImport;
 
 class UjianGuruController extends Controller
 {
@@ -2363,7 +2363,7 @@ class UjianGuruController extends Controller
         }
 
         Ujian::insert($ujian);
-        Excel::import(new Essayimport($kode), $request->excel);
+        Excel::import(new EssayImport($kode), $request->excel);
         WaktuUjian::insert($waktu_ujian);
 
         return redirect('/guru/ujian')->with('pesan', "
