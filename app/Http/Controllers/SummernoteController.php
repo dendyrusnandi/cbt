@@ -11,12 +11,12 @@ class SummernoteController extends Controller
 {
     public function upload(Request $request)
     {
-        $public_path = public_path('assets/files/'); // Mendapatkan path ke direktori public/assets/files
+        $public_path = public_path('assets/files/');
         $file = $request->file('image');
-        $fileName = uniqid() . '.' . $file->getClientOriginalExtension(); // Generate unique filename
+        $fileName = uniqid() . '.' . $file->getClientOriginalExtension();
         $filePath = $public_path . $fileName;
         
-        if ($file->move($public_path, $fileName)) { // Menggunakan move()
+        if ($file->move($public_path, $fileName)) {
             $nama_file = $fileName;
             echo asset('assets/files/' . $nama_file);
         } else {
@@ -58,7 +58,7 @@ class SummernoteController extends Controller
         
         if (file_exists($filePath)) {
             if (unlink($filePath)) {
-                FileModel::where('nama', $fileName)->delete(); // Menghapus record dari database
+                FileModel::where('nama', $fileName)->delete();
                 echo "berhasil di hapus";
             } else {
                 echo "gagal menghapus file";
