@@ -13,7 +13,7 @@
         </div>
         <small style="color: #000;">cbt</small>
         <p style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; color: #000;">
-            Halo {{ $details['nama'] }}, kamu telah mendaftar kedalam aplikasi CBT MALELA. berikut merupakan informasi akunmu :
+            Halo {{ $details['nama'] }}, kamu telah mendaftar kedalam aplikasi CBT Project. berikut merupakan informasi akunmu :
         </p>
         <table style="font-family: `Segoe UI`, Tahoma, Geneva, Verdana, sans-serif; color: #000;">
             <tr>

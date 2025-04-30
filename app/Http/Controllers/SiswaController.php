@@ -11,11 +11,26 @@ use App\Models\WaktuUjian;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class SiswaController extends Controller
 {
+    
+    public function hasOngoingUjian($siswaId)
+    {
+        return DB::table('waktu_ujian')
+            ->where('siswa_id', $siswaId)
+            ->whereNotNull('waktu_berakhir')
+            ->whereNull('selesai')
+            ->exists();
+    }
+
+    
     public function index()
     {
+
+
+
         $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
             ->where('date_send', null)
             ->get();
@@ -33,7 +48,8 @@ class SiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'dashboard',
-                'expanded' => 'dashboard'
+                'expanded' => 'dashboard',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => $siswa,
             'materi' => Materi::where('kelas_id', $siswa->kelas_id)->get(),
@@ -45,6 +61,16 @@ class SiswaController extends Controller
     }
     public function profile()
     {
+
+
+        $siswaId = session()->get('id');
+
+        $hasOngoingUjian = DB::table('waktu_ujian')
+        ->where('siswa_id', $siswaId)
+        ->whereNotNull('waktu_berakhir')
+        ->whereNull('selesai')
+        ->exists();
+
         $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
             ->where('date_send', null)
             ->get();
@@ -59,7 +85,8 @@ class SiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'profile',
-                'expanded' => 'profile'
+                'expanded' => 'profile',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,

@@ -344,5 +344,23 @@
     {!! session('pesan') !!}
     <script>
         $(".btn-kerjakan").click(function(e){e.preventDefault();var t=$(this).attr("href");swal({title:"yakin mulai ujian?",text:"waktu ujian akan dimulai & tidak bisa berhenti!",type:"warning",showCancelButton:!0,cancelButtonText:"tidak",confirmButtonText:"ya, mulai",padding:"2em"}).then(function(e){e.value&&(document.location.href=t)})})
+
+         // Deteksi ketika tab jadi tidak aktif (user pindah ke tab lain)
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            console.log("Kamu berpindah dari tab ini");
+        } else {
+            console.log("Kamu kembali ke tab ini");
+        }
+    });
+
+    // (Opsional) Deteksi jika tab lain dibuka (dalam domain yang sama)
+    localStorage.setItem("tabActive", Date.now());
+    window.addEventListener("storage", function (e) {
+        if (e.key === "tabActive") {
+            console.log("Ada tab lain yang sedang dibuka");
+        }
+    });
+    
     </script>
 @endsection

@@ -26,14 +26,27 @@
                     <span>siswa MENU</span>
                 </div>
             </li>
-            <li class="menu {{ ($menu['menu'] == 'materi') ? 'active' : ''; }}">
+            <!-- <li class="menu {{ ($menu['menu'] == 'materi') ? 'active' : ''; }}">
                 <a href="{{ url("/siswa/materi") }}" aria-expanded="{{ ($menu['expanded'] == 'materi') ? 'true' : 'false'; }}" class="dropdown-toggle">
                     <div class="">
                         <span data-feather="book-open"></span>
                         <span>Materi</span>
                     </div>
                 </a>
-            </li>
+            </li> -->
+
+            @if(empty($menu['hide_materi']))
+    <li class="menu {{ ($menu['menu'] == 'materi') ? 'active' : '' }}">
+        <a href="{{ url('/siswa/materi') }}" aria-expanded="{{ ($menu['expanded'] == 'materi') ? 'true' : 'false' }}" class="dropdown-toggle">
+            <div>
+                <span data-feather="book-open"></span>
+                <span>Materi</span>
+            </div>
+        </a>
+    </li>
+@endif
+
+
             <li class="menu {{ ($menu['menu'] == 'tugas') ? 'active' : ''; }}">
                 <a href="{{ url("/siswa/tugas") }}" aria-expanded="{{ ($menu['expanded'] == 'tugas') ? 'true' : 'false'; }}" class="dropdown-toggle">
                     <div class="">

@@ -11,6 +11,7 @@ use App\Models\WaktuUjian;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class TugasSiswaController extends Controller
 {
@@ -19,6 +20,18 @@ class TugasSiswaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+     public function hasOngoingUjian($siswaId)
+     {
+         return DB::table('waktu_ujian')
+             ->where('siswa_id', $siswaId)
+             ->whereNotNull('waktu_berakhir')
+             ->whereNull('selesai')
+             ->exists();
+     }
+ 
+
+     
     public function index()
     {
         $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
@@ -28,6 +41,8 @@ class TugasSiswaController extends Controller
             ->where('selesai', null)
             ->get();
         $siswa = Siswa::firstWhere('id', session()->get('id'));
+        
+                
         return view('siswa.tugas.index', [
             'title' => 'Data Tugas',
             'plugin' => '
@@ -38,7 +53,8 @@ class TugasSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'tugas',
-                'expanded' => 'tugas'
+                'expanded' => 'tugas',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => $siswa,
             'tugas' => Tugas::where('kelas_id', $siswa->kelas_id)->get(),
@@ -104,7 +120,8 @@ class TugasSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'tugas',
-                'expanded' => 'tugas'
+                'expanded' => 'tugas',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'tugas' => $tuga,
@@ -147,7 +164,8 @@ class TugasSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'tugas',
-                'expanded' => 'tugas'
+                'expanded' => 'tugas',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'tugas_siswa' => $tugas_siswa,
@@ -258,7 +276,8 @@ class TugasSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'tugas',
-                'expanded' => 'tugas'
+                'expanded' => 'tugas',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'tugas_siswa' => $tugas_siswa,

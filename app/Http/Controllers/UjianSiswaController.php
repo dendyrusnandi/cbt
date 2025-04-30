@@ -13,7 +13,7 @@ use App\Models\Ujian;
 use App\Models\WaktuUjian;
 use Exception;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 class UjianSiswaController extends Controller
 {
     /**
@@ -21,9 +21,22 @@ class UjianSiswaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    public function hasOngoingUjian($siswaId)
+    {
+        return DB::table('waktu_ujian')
+            ->where('siswa_id', $siswaId)
+            ->whereNotNull('waktu_berakhir')
+            ->whereNull('selesai')
+            ->exists();
+    }
+
+
+
     public function index()
     {
-
+        
+        
         $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
             ->where('date_send', null)
             ->get();
@@ -45,7 +58,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -171,7 +185,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -234,7 +249,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -396,7 +412,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -531,7 +548,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -665,7 +683,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
@@ -814,7 +833,8 @@ class UjianSiswaController extends Controller
             ',
             'menu' => [
                 'menu' => 'ujian',
-                'expanded' => 'ujian'
+                'expanded' => 'ujian',
+                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
             ],
             'siswa' => Siswa::firstWhere('id', session()->get('id')),
             'notif_tugas' => $notif_tugas,
