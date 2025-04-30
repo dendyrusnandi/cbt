@@ -26,6 +26,10 @@ class SiswaController extends Controller
     }
 
     
+    public function waktu_ujian_berakhir()
+    {
+        DB::table('waktu_ujian')->where('waktu_berakhir', '<=', now())->where('siswa_id', session()->get('id'))->update(['selesai' => 1]);
+    }
     public function index()
     {
 

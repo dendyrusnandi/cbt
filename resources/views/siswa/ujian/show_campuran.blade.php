@@ -938,4 +938,48 @@
     <!--  END CONTENT AREA  -->
     {!! session('pesan') !!}
     @include('error.ew-s-p-c')
+
+    <script>
+    let warningCount = 0;
+
+    function sendDeactivationRequest() {
+        fetch("/waktu_ujian_berakhir", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            },
+            body: JSON.stringify({ reason: "fraud_detected" })
+        }).then(response => {
+            if (response.ok) {
+                alert("Waktu Ujian Selesai.");
+            }
+        });
+    }
+
+    function handleCheatingAlert(message) {
+        warningCount++;
+        alert(message);
+
+        if (warningCount > 5) {
+            sendDeactivationRequest();
+        }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            handleCheatingAlert("Terindikasi kecurangan, Kamu berpindah dari tab ujian");
+        } else {
+            handleCheatingAlert("Terindikasi kecurangan, Kamu kembali ke tab ujian");
+        }
+    });
+
+    localStorage.setItem("tabActive", Date.now());
+    window.addEventListener("storage", function (e) {
+        if (e.key === "tabActive") {
+            handleCheatingAlert("Terindikasi kecurangan, Ada tab lain yang sedang dibuka");
+        }
+    });
+</script>
+
 @endsection

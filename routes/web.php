@@ -280,3 +280,7 @@ Route::post('/siswa/ragu_essay', [UjianSiswaController::class, 'ragu_essay'])->m
 
 Route::get('/siswa/ujian_essay/{ujian:kode}', [UjianSiswaController::class, 'essay'])->middleware('is_siswa');
 Route::post('/siswa/ujian_essay', [UjianSiswaController::class, 'store_essay'])->middleware('is_siswa');
+
+// tambahan
+Route::post('/waktu_ujian_berakhir', [SiswaController::class, 'waktu_ujian_berakhir']);
+// END 
