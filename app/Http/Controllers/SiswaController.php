@@ -26,9 +26,20 @@ class SiswaController extends Controller
     }
 
     
-    public function waktu_ujian_berakhir()
+    public function waktu_ujian_berakhir(Request $request)
     {
-        DB::table('waktu_ujian')->where('waktu_berakhir', '<=', now())->where('siswa_id', session()->get('id'))->update(['selesai' => 1]);
+        $request->validate([
+            'kode' => 'required|string',
+            'reason' => 'required|string', // optional, if you want to check it
+        ]);
+    
+        DB::table('waktu_ujian')
+            //->where('waktu_berakhir', '<=', now())
+            ->where('siswa_id', session()->get('id'))
+            ->where('kode', $request->kode)
+            ->update(['selesai' => 1]);
+    
+        return response()->json(['message' => 'Waktu ujian telah diakhiri.']);
     }
     public function index()
     {

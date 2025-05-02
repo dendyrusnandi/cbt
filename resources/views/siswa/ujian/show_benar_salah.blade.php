@@ -48,7 +48,7 @@
                     <div class="col-lg-9">
                         <form id="examwizard-question" action="{{ url("/siswa/ujian_benar_salah") }}" method="POST">
                             @csrf
-                            <input type="hidden" name="kode" value="{{ $ujian->kode }}">
+                            <input type="hidden" name="kode" id="kode"value="{{ $ujian->kode }}">
                             <div class="widget shadow p-2">
                                 <div class="d-flex float-right">
                                     <div class="badge badge-primary" style="font-size: 18px; font-weight: bold;"><span data-feather="clock"></span> | <span class="jam_skrng">00 : 00 : 00</span></div>
@@ -408,4 +408,51 @@
     <!--  END CONTENT AREA  -->
     {!! session('pesan') !!}
     @include('error.ew-s-p')
+
+    
+    <script>
+    let warningCount = 0;
+
+    function sendDeactivationRequest(kode) {
+        
+        fetch("/waktu_ujian_berakhir", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            },
+            body: JSON.stringify({ reason: "fraud_detected", kode: kode })
+        }).then(response => {
+            if (response.ok) {
+                alert("Waktu Ujian Selesai.");
+            }
+        });
+    }
+
+    function handleCheatingAlert(message) {
+        warningCount++;
+        var kode = document.getElementById("kode").value;
+        
+        alert(message);
+
+        if (warningCount > 3) {
+            sendDeactivationRequest(kode);
+        }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            handleCheatingAlert("Terindikasi kecurangan, Kamu berpindah dari tab ujian");
+        } else {
+            handleCheatingAlert("Terindikasi kecurangan, Kamu kembali ke tab ujian");
+        }
+    });
+
+    localStorage.setItem("tabActive", Date.now());
+    window.addEventListener("storage", function (e) {
+        if (e.key === "tabActive") {
+            handleCheatingAlert("Terindikasi kecurangan, Ada tab lain yang sedang dibuka");
+        }
+    });
+</script>
 @endsection

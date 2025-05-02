@@ -195,7 +195,7 @@
                     <div class="col-lg-9">
                         <form id="examwizard-question" action="javascript:void(0);" method="POST">
                             @csrf
-                            <input type="hidden" name="kode" value="{{ $ujian->kode }}">
+                            <input type="hidden" name="kode" id="kode" value="{{ $ujian->kode }}">
                             <div class="widget shadow p-2">
                                 <div class="d-flex float-right">
                                     <div class="badge badge-success" style="font-size: 14px; font-weight: bold;">ujian selesai</div>
@@ -323,31 +323,34 @@
     {!! session('pesan') !!}
     @include('error.ew-s-e')
 
+    
     <script>
     let warningCount = 0;
 
-function sendDeactivationRequest() {
-    fetch("/waktu_ujian_berakhir", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "X-CSRF-TOKEN": "{{ csrf_token() }}"
-        },
-        body: JSON.stringify({ reason: "fraud_detected" })
-    }).then(response => {
-        if (response.ok) {
-            alert("Waktu Ujian Selesai.");
-        }
-    });
-}
-
+    function sendDeactivationRequest(kode) {
+        
+        fetch("/waktu_ujian_berakhir", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            },
+            body: JSON.stringify({ reason: "fraud_detected", kode: kode })
+        }).then(response => {
+            if (response.ok) {
+                alert("Waktu Ujian Selesai.");
+            }
+        });
+    }
 
     function handleCheatingAlert(message) {
         warningCount++;
+        var kode = document.getElementById("kode").value;
+        
         alert(message);
 
-        if (warningCount > 5) {
-            sendDeactivationRequest();
+        if (warningCount > 3) {
+            sendDeactivationRequest(kode);
         }
     }
 
