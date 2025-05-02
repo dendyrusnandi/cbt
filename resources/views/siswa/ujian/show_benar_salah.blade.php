@@ -425,6 +425,7 @@
         }).then(response => {
             if (response.ok) {
                 alert("Waktu Ujian Selesai.");
+                location.reload();
             }
         });
     }
