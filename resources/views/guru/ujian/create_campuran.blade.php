@@ -336,7 +336,7 @@
         ["color", ["color"]],
         ["para", ["ul", "ol", "paragraph"]],
         ["table", ["table"]],
-        ["insert", ["link", "picture", "video", "mathjax", "insertlatex", "uploadAudio", "insertAudio"]],
+        ["insert", ["link", "picture", "video", "mathjax", "insertlatex", "uploadAudio", "insertAudio","imageForChoiceAnswer"]],
         ["view", ["codeview", "fullscreen", "help"]]
     ],
     buttons: {
@@ -375,10 +375,23 @@
                 tooltip: 'Open Upload Audio',
                 click: function () {
                     alert("Upload audio and paste link to insert audio menu");
-                    window.open("https://smpitinsansejahtera.sch.id/audio/upload.php", "_blank", "width=1000,height=700");
+                    window.open("https://ujian.smpitinsansejahtera.sch.id/uploads/audio.php", "_blank", "width=1000,height=700");
                 }
             }).render();
         },
+
+        imageForChoiceAnswer: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-external-link-alt"/>Gambar Untuk Pilihan Jawaban',
+                tooltip: 'Open Upload Image link',
+                click: function () {
+                    alert("Upload Image and paste link to Choice Answer A,B,C,D or E");
+                    window.open("https://ujian.smpitinsansejahtera.sch.id/uploads/image.php", "_blank", "width=1000,height=700");
+                }
+            }).render();
+        },
+
         insertAudio: function(context) {
             var ui = $.summernote.ui;
             return ui.button({

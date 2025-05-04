@@ -86,7 +86,7 @@
                                                         </div>
                                                         <div class="green-radio color-green">
                                                             <ol type="A" style="color: #000; margin-left: -20px;">
-                                                                <li class="answer-number">
+                                                            <!-- <li class="answer-number">
                                                                     <input type="radio" class="soal-pg" data-alternatetype="radio" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->pg_1, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->pg_1, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if($soal->jawaban == substr($soal->detailujian->pg_1, 0 ,1)) checked @endif/>
                                                                     <label for="soal{{ $no }}-{{ substr($soal->detailujian->pg_1, 0, 1) }}" class="answer-text" style="color: #000;">
                                                                         <span>{{ substr($soal->detailujian->pg_1, 3, strlen($soal->detailujian->pg_1)) }}</span>
@@ -116,6 +116,25 @@
                                                                         <span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}</span>
                                                                     </label>
                                                                 </li>
+                                                                 -->
+                                                                @foreach(range(1, 5) as $i)
+                                                                    @php
+                                                                        $pg_value = "pg_{$i}";
+                                                                        $pg_substr = substr($soal->detailujian->$pg_value, 3);
+                                                                    @endphp
+                                                                    <li class="answer-number">
+                                                                        <input type="radio" class="soal-pg" data-alternatetype="radio" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->$pg_value, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if($soal->jawaban == substr($soal->detailujian->$pg_value, 0 ,1)) checked @endif/>
+                                                                        <label for="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0, 1) }}" class="answer-text" style="color: #000;">
+                                                                            <span>
+                                                                                @if (str_contains($pg_substr, 'https') && (str_contains($pg_substr, '.jpg') || str_contains($pg_substr, '.png')))
+                                                                                    <img src="{{ $pg_substr }}" alt="image" height="200px">
+                                                                                @else
+                                                                                    {{ $pg_substr }}
+                                                                                @endif
+                                                                            </span>
+                                                                        </label>
+                                                                    </li>
+                                                                @endforeach
                                                             </ol>
                                                         </div>
 
@@ -151,7 +170,8 @@
                                                         </div>
                                                         <div class="green-radio color-green">
                                                             <ol type="A" style="color: #000; margin-left: -20px;">
-                                                                <li class="answer-number">
+
+                                                            <!-- <li class="answer-number">
                                                                     <input class="soal-checkbox soal-checkbox{{ $soal->detailujian->id }}" type="checkbox" data-alternatetype="checkbox" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->pg_1, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->pg_1, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if(str_contains($soal->jawaban, substr($soal->detailujian->pg_1, 0 ,1))) checked @endif/>
                                                                     <label for="soal{{ $no }}-{{ substr($soal->detailujian->pg_1, 0, 1) }}" class="answer-text" style="color: #000;">
                                                                         <span>{{ substr($soal->detailujian->pg_1, 3, strlen($soal->detailujian->pg_1)) }}</span>
@@ -181,6 +201,25 @@
                                                                         <span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}</span>
                                                                     </label>
                                                                 </li>
+                                                                 -->
+                                                                @foreach(range(1, 5) as $i)
+                                                                    @php
+                                                                        $pg_value = "pg_{$i}";
+                                                                        $pg_substr = substr($soal->detailujian->$pg_value, 3);
+                                                                    @endphp
+                                                                    <li class="answer-number">
+                                                                        <input class="soal-checkbox soal-checkbox{{ $soal->detailujian->id }}" type="checkbox" data-alternatetype="checkbox" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->$pg_value, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if(str_contains($soal->jawaban, substr($soal->detailujian->$pg_value, 0 ,1))) checked @endif/>
+                                                                        <label for="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0, 1) }}" class="answer-text" style="color: #000;">
+                                                                            <span>
+                                                                                @if (str_contains($pg_substr, 'https') && (str_contains($pg_substr, '.jpg') || str_contains($pg_substr, '.png')))
+                                                                                    <img src="{{ $pg_substr }}" alt="image" height="200px">
+                                                                                @else
+                                                                                    {{ $pg_substr }}
+                                                                                @endif
+                                                                            </span>
+                                                                        </label>
+                                                                    </li>
+                                                                @endforeach
                                                             </ol>
                                                         </div>
                                                     </div>
@@ -483,7 +522,7 @@
                                                         <div class="alert alert-danger hidden"></div>
                                                         <div class="green-radio color-green">
                                                             <ol type="A" style="color: #000; margin-left: -20px;">
-                                                                <li class="answer-number">
+                                                            <!-- <li class="answer-number">
                                                                     <label
                                                                         for="answer-{{ $soal->detailujian->id }}-{{ substr($soal->detailujian->pg_1, 0, 1) }}"
                                                                         class="answer-text" style="color: #000;">
@@ -517,7 +556,24 @@
                                                                         class="answer-text" style="color: #000;">
                                                                         <span></span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}
                                                                     </label>
-                                                                </li>
+                                                                </li> -->
+                                                                @foreach (range(1, 5) as $i)
+                                                                    @php
+                                                                        $pg = 'pg_' . $i;
+                                                                        $text = substr($soal->detailujian->$pg, 3, strlen($soal->detailujian->$pg));
+                                                                    @endphp
+                                                                    <li class="answer-number">
+                                                                        <label
+                                                                            for="answer-{{ $soal->detailujian->id }}-{{ substr($soal->detailujian->$pg, 0, 1) }}"
+                                                                            class="answer-text" style="color: #000;">
+                                                                            @if (str_contains($text, 'https') || str_contains($text, '.jpg') || str_contains($text, '.png'))
+                                                                                <img src="{{ $text }}" height="200px" alt="Image">
+                                                                            @else
+                                                                                <span></span>{{ $text }}
+                                                                            @endif
+                                                                        </label>
+                                                                    </li>
+                                                                @endforeach
                                                             </ol>
                                                         </div>
                                                         <div class="mt-2" style="font-weight: bold;">
@@ -556,7 +612,7 @@
                                                         <div class="alert alert-danger hidden"></div>
                                                         <div class="green-radio color-green">
                                                             <ol type="A" style="color: #000; margin-left: -20px;">
-                                                                <li class="answer-number">
+                                                            <!-- <li class="answer-number">
                                                                     <label
                                                                         for="answer-{{ $soal->detailujian->id }}-{{ substr($soal->detailujian->pg_1, 0, 1) }}"
                                                                         class="answer-text" style="color: #000;">
@@ -590,7 +646,24 @@
                                                                         class="answer-text" style="color: #000;">
                                                                         <span></span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}
                                                                     </label>
-                                                                </li>
+                                                                </li> -->
+                                                                @foreach (range(1, 5) as $i)
+                                                                    @php
+                                                                        $pg = 'pg_' . $i;
+                                                                        $text = substr($soal->detailujian->$pg, 3, strlen($soal->detailujian->$pg));
+                                                                    @endphp
+                                                                    <li class="answer-number">
+                                                                        <label
+                                                                            for="answer-{{ $soal->detailujian->id }}-{{ substr($soal->detailujian->$pg, 0, 1) }}"
+                                                                            class="answer-text" style="color: #000;">
+                                                                            @if (str_contains($text, 'https') || str_contains($text, '.jpg') || str_contains($text, '.png'))
+                                                                                <img src="{{ $text }}" height="200px" alt="Image">
+                                                                            @else
+                                                                                <span></span>{{ $text }}
+                                                                            @endif
+                                                                        </label>
+                                                                    </li>
+                                                                @endforeach
                                                             </ol>
                                                         </div>
                                                         <div class="mt-2" style="font-weight: bold;">
