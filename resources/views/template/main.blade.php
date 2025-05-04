@@ -74,7 +74,7 @@
                     </a>
                 </li> -->
                 <li class="nav-item theme-text">
-                    <a href="" class="nav-link"> CBT  </a>
+                    <a href="" class="nav-link">Exam  </a>
                 </li>
                 <li class="nav-item toggle-sidebar">
                     <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom">
@@ -251,5 +251,5 @@
     </script>
 </body>
 
-
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 </html>
