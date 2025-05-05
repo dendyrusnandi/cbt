@@ -70,7 +70,106 @@
     <!--  END CONTENT AREA  -->
     <script>
         $(document).ready(function() {
-            function uploadImage(e,o){var a=new FormData;a.append("image",e),$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},url:"{{ route('summernote_upload') }}",cache:!1,contentType:!1,processData:!1,data:a,type:"post",success:function(e){$(o).summernote("insertImage",e)},error:function(e){console.log(e)}})}function deleteImage(e){$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},data:{src:e},type:"post",url:"{{ route('summernote_delete') }}",cache:!1,success:function(e){console.log(e)}})}setInterval(()=>{$(".summernote").summernote({placeholder:"Hello stand alone ui",tabsize:2,height:120,toolbar:[["style",["style"]],["font",["bold","underline","clear"]],["color",["color"]],["para",["ul","ol","paragraph"]],["table",["table"]],["insert",["link","picture","video"]],["view",["fullscreen","help"]]],callbacks:{onImageUpload:function(e,o=this){uploadImage(e[0],o)},onMediaDelete:function(e){deleteImage(e[0].src)}}})},1e3);
+            function uploadImage(e,o){var a=new FormData;a.append("image",e),$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},url:"{{ route('summernote_upload') }}",cache:!1,contentType:!1,processData:!1,data:a,type:"post",success:function(e){$(o).summernote("insertImage",e)},error:function(e){console.log(e)}})}function deleteImage(e){$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},data:{src:e},type:"post",url:"{{ route('summernote_delete') }}",cache:!1,success:function(e){console.log(e)}})}
+            //setInterval(()=>{$(".summernote").summernote({placeholder:"Hello stand alone ui",tabsize:2,height:120,toolbar:[["style",["style"]],["font",["bold","underline","clear"]],["color",["color"]],["para",["ul","ol","paragraph"]],["table",["table"]],["insert",["link","picture","video"]],["view",["fullscreen","help"]]],callbacks:{onImageUpload:function(e,o=this){uploadImage(e[0],o)},onMediaDelete:function(e){deleteImage(e[0].src)}}})},1e3);
+            setInterval(() => {
+    $(".summernote").summernote({
+    placeholder: "Hello stand alone ui",
+    tabsize: 2,
+    height: 120,
+    toolbar: [
+        ["style", ["style"]],
+        ["font", ["bold", "underline", "clear"]],
+        ["color", ["color"]],
+        ["para", ["ul", "ol", "paragraph"]],
+        ["table", ["table"]],
+        ["insert", ["link", "picture", "video", "mathjax", "insertlatex", "uploadAudio", "insertAudio","imageForChoiceAnswer"]],
+        ["view", ["codeview", "fullscreen", "help"]]
+    ],
+    buttons: {
+        mathjax: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-external-link-alt"/> Math Editor',
+                tooltip: 'Open LaGrida LaTeX Editor',
+                click: function () {
+                    alert("Copy the LaTeX code (e.g. \\frac{a}{b}) and paste it in your note using \\( ... \\)");
+                    window.open("https://latexeditor.lagrida.com/", "_blank", "width=1000,height=700");
+                }
+            }).render();
+        },
+        insertlatex: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-superscript"/> Insert Math',
+                tooltip: 'Insert LaTeX Formula',
+                click: function () {
+                    var latex = prompt("Enter LaTeX code (e.g. \\frac{a}{b}):", "\\frac{a}{b}");
+                    if (latex) {
+                        const formula = `\\(${latex}\\)`;
+                        context.invoke('editor.pasteHTML', formula);
+                        if (window.MathJax) {
+                            MathJax.typesetPromise();
+                        }
+                    }
+                }
+            }).render();
+        },
+        uploadAudio: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-external-link-alt"/> Upload Audio',
+                tooltip: 'Open Upload Audio',
+                click: function () {
+                    alert("Upload audio and paste link to insert audio menu");
+                    window.open("https://ujian.smpitinsansejahtera.sch.id/uploads/audio.php", "_blank", "width=1000,height=700");
+                }
+            }).render();
+        },
+
+        imageForChoiceAnswer: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-external-link-alt"/>Gambar Untuk Pilihan Jawaban',
+                tooltip: 'Open Upload Image link',
+                click: function () {
+                    alert("Upload Image and paste link to Choice Answer A,B,C,D or E");
+                    window.open("https://ujian.smpitinsansejahtera.sch.id/uploads/image.php", "_blank", "width=1000,height=700");
+                }
+            }).render();
+        },
+
+        insertAudio: function(context) {
+            var ui = $.summernote.ui;
+            return ui.button({
+                contents: '<i class="fa fa-music"/> Insert Audio',
+                tooltip: 'Insert Audio File or URL',
+                click: function () {
+                    var url = prompt("Enter audio URL (MP3):");
+                    if (url) {
+                        const audioTag = `<audio controls style="margin-top:10px;"><source src="${url}" type="audio/mpeg">Your browser does not support the audio element.</audio><br/>`;
+                        context.invoke('editor.pasteHTML', audioTag);
+                    }
+                }
+            }).render();
+        }
+    },
+    callbacks: {
+        onImageUpload: function(files, editor) {
+            uploadImage(files[0], this);
+        },
+        onMediaDelete: function(target) {
+            deleteImage(target[0].src);
+        },
+        onChange: function(contents, $editable) {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+    }
+});
+
+}, 1000);
             var no_soal = "{{ $no_soal }}";
             $('.tambah-essay').click(function() {
                 const essay = `
