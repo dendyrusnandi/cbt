@@ -125,14 +125,14 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-4 d-none">
                                                     <div class="form-group">
                                                         <label for="">Pilihan E</label>
                                                         <div class="input-group">
                                                             <div class="input-group-prepend">
                                                                 <span class="input-group-text" id="basic-addon5">E</span>
                                                             </div>
-                                                            <input type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required value="{{ str_replace('E. ', '', $soal->pg_5) }}">
+                                                            <input value="null" type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -574,14 +574,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                           <div class="col-lg-4 d-none">
                                 <div class="form-group">
                                     <label for="">Pilihan E</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon5">E</span>
                                         </div>
-                                        <input type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
+                                        <input value="null" type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
                                     </div>
                                 </div>
                             </div>
@@ -669,14 +669,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-4 d-none">
                                 <div class="form-group">
                                     <label for="">Pilihan E</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon5">E</span>
                                         </div>
-                                        <input type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
+                                        <input value="null" type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
                                     </div>
                                 </div>
                             </div>

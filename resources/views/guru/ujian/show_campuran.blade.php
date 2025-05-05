@@ -113,7 +113,7 @@
                                                                                     <span></span>{{ substr($soal->pg_5, 3, strlen($soal->pg_5)) }}
                                                                                 </label>
                                                                             </li> -->
-                                                                            @foreach (range(1, 5) as $i)
+                                                                            @foreach (range(1, 4) as $i)
                                                                                 @php
                                                                                     $pg_var = 'pg_' . $i;
                                                                                     $pg_val = $soal->$pg_var;
@@ -195,17 +195,22 @@
                                                                                 </label>
                                                                             </li> -->
 
-                                                                            @foreach(range(1, 5) as $i)
-                                                                                <?php 
-                                                                                    $pg_val = substr($soal->{'pg_' . $i}, 0, 1);
-                                                                                    $pg_text = substr($soal->{'pg_' . $i}, 3, strlen($soal->{'pg_' . $i}));
-
-                                                                                    if (str_contains($pg_text, ['https', '.jpg', '.png'])) {
-                                                                                        echo '<li class="answer-number"><img src="' . $pg_text . '" alt="image" class="answer-image" style="max-height: 200px;"></li>';
-                                                                                    } else {
-                                                                                        echo '<li class="answer-number"><label for="answer-' . $soal->id . '-' . $pg_val . '" class="answer-text" style="color: #000;"><span></span>' . $pg_text . '</label></li>';
-                                                                                    }
-                                                                                ?>
+                                                                            @foreach (range(1, 4) as $i)
+                                                                                @php
+                                                                                    $pg_var = 'pg_' . $i;
+                                                                                    $pg_val = $soal->$pg_var;
+                                                                                @endphp
+                                                                                <li class="answer-number">
+                                                                                    <label
+                                                                                        for="answer-{{ $soal->id }}-{{ substr($pg_val, 0, 1) }}"
+                                                                                        class="answer-text" style="color: #000;">
+                                                                                        @if (str_contains($pg_val, '.jpg') || str_contains($pg_val, '.png') || str_contains($pg_val, 'https'))
+                                                                                            <img src="{{ substr($pg_val, 3) }}" alt="Image Option" style="height: 200px" />
+                                                                                        @else
+                                                                                            <span></span>{{ substr($pg_val, 3, strlen($pg_val)) }}
+                                                                                        @endif
+                                                                                    </label>
+                                                                                </li>
                                                                             @endforeach
 
                                                                         </ol>

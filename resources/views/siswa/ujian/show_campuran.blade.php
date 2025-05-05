@@ -117,7 +117,7 @@
                                                                     </label>
                                                                 </li>
                                                                  -->
-                                                                @foreach(range(1, 5) as $i)
+                                                                @foreach(range(1, 4) as $i)
                                                                     @php
                                                                         $pg_value = "pg_{$i}";
                                                                         $pg_substr = substr($soal->detailujian->$pg_value, 3);
@@ -202,7 +202,7 @@
                                                                     </label>
                                                                 </li>
                                                                  -->
-                                                                @foreach(range(1, 5) as $i)
+                                                                @foreach(range(1,4) as $i)
                                                                     @php
                                                                         $pg_value = "pg_{$i}";
                                                                         $pg_substr = substr($soal->detailujian->$pg_value, 3);
@@ -557,7 +557,7 @@
                                                                         <span></span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}
                                                                     </label>
                                                                 </li> -->
-                                                                @foreach (range(1, 5) as $i)
+                                                                @foreach (range(1, 4) as $i)
                                                                     @php
                                                                         $pg = 'pg_' . $i;
                                                                         $text = substr($soal->detailujian->$pg, 3, strlen($soal->detailujian->$pg));
@@ -647,7 +647,7 @@
                                                                         <span></span>{{ substr($soal->detailujian->pg_5, 3, strlen($soal->detailujian->pg_5)) }}
                                                                     </label>
                                                                 </li> -->
-                                                                @foreach (range(1, 5) as $i)
+                                                                @foreach (range(1, 4) as $i)
                                                                     @php
                                                                         $pg = 'pg_' . $i;
                                                                         $text = substr($soal->detailujian->$pg, 3, strlen($soal->detailujian->$pg));
