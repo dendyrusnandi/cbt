@@ -192,7 +192,7 @@ span.red {
     font-size: 15px;
     padding: 8px 10px;
     letter-spacing: 1px;
-    height: calc(1.4em + 1.4rem + 2px);
+    /* height: calc(1.4em + 1.4rem + 2px); */
     padding: .75rem 1.25rem;
     border-radius: 6px;
 }
