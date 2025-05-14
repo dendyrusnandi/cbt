@@ -372,4 +372,33 @@
     });
 </script>
 
+<script>
+
+   // var kode = document.getElementById("kode").value;
+
+    function detectViewport() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        console.log("Lebar layar: " + width + "px");
+        console.log("Tinggi layar: " + height + "px");
+
+        // Deteksi kemungkinan split screen (layar dibelah)
+        if (width < 300 || height < 400) {
+            console.log("⚠️ Kemungkinan mode split screen aktif.");
+            alert("⚠️ Kemungkinan mode split screen aktif.Terindikasi kecurangan");
+            document.body.classList.add('split-screen');
+           // sendDeactivationRequest(kode);
+        } else {
+            document.body.classList.remove('split-screen');
+        }
+    }
+
+    // Deteksi saat pertama dimuat
+    document.addEventListener('DOMContentLoaded', detectViewport);
+
+    // Deteksi saat layar diubah
+    window.addEventListener('resize', detectViewport);
+</script>
+
 @endsection
