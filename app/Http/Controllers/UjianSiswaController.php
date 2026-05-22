@@ -13,6 +13,7 @@ use App\Models\Ujian;
 use App\Models\WaktuUjian;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 class UjianSiswaController extends Controller
 {
@@ -44,6 +45,7 @@ class UjianSiswaController extends Controller
             ->where('selesai', null)
             ->get();
         $ujian = WaktuUjian::where('siswa_id', session()->get('id'))
+            ->with('ujian.mapel', 'ujian.kelas')
             ->orderBy('id', 'desc')
             ->get();
 
@@ -138,7 +140,7 @@ class UjianSiswaController extends Controller
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->get();
-        if ($pg_siswa->count() == 0) {
+        if ($pg_siswa->isEmpty()) {
             $data_pg_siswa = [];
             foreach ($ujian->detailujian as $soal) {
                 array_push($data_pg_siswa, [
@@ -155,26 +157,22 @@ class UjianSiswaController extends Controller
                 $soal_pg_siswa = $data_pg_siswa;
             }
 
-
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             PgSiswa::insert($soal_pg_siswa);
+            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show', [
             'title' => 'Ujian Pilihan Ganda',
@@ -210,7 +208,7 @@ class UjianSiswaController extends Controller
             ->where('siswa_id', session()->get('id'))
             ->get();
 
-        if ($essay_siswa->count() == 0) {
+        if ($essay_siswa->isEmpty()) {
             $data_essay_siswa = [];
             foreach ($ujian->detailessay as $soal) {
                 array_push($data_essay_siswa, [
@@ -221,24 +219,21 @@ class UjianSiswaController extends Controller
             }
 
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             EssaySiswa::insert($data_essay_siswa);
+            $essay_siswa = EssaySiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $essay_siswa = EssaySiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show-essay', [
             'title' => 'Ujian Subjektif',
@@ -302,7 +297,7 @@ class UjianSiswaController extends Controller
         $id_pg = $request->id_pg;
         $jawaban = $request->jawaban;
 
-        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+        $detail_ujian = Cache::remember("du_{$id_detail_ujian}", 86400, fn() => DetailUjian::find($id_detail_ujian));
 
         if ($jawaban == $detail_ujian->jawaban) {
             $benar = 1;
@@ -365,7 +360,7 @@ class UjianSiswaController extends Controller
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->get();
-        if ($pg_siswa->count() == 0) {
+        if ($pg_siswa->isEmpty()) {
             $data_pg_siswa = [];
             foreach ($ujian->detailujian as $soal) {
                 array_push($data_pg_siswa, [
@@ -382,26 +377,22 @@ class UjianSiswaController extends Controller
                 $soal_pg_siswa = $data_pg_siswa;
             }
 
-
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             PgSiswa::insert($soal_pg_siswa);
+            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show_pg_multiple_choice', [
             'title' => 'Ujian Pilihan Ganda Multiple Choice',
@@ -449,7 +440,7 @@ class UjianSiswaController extends Controller
         $id_pg = $request->id_pg;
         $jawaban = $request->jawaban;
 
-        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+        $detail_ujian = Cache::remember("du_{$id_detail_ujian}", 86400, fn() => DetailUjian::find($id_detail_ujian));
 
         $detail_ujian_jawaban = str_split($detail_ujian->jawaban);
         $jawaban_siswa = str_split($jawaban);
@@ -501,7 +492,7 @@ class UjianSiswaController extends Controller
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->get();
-        if ($pg_siswa->count() == 0) {
+        if ($pg_siswa->isEmpty()) {
             $data_pg_siswa = [];
             foreach ($ujian->detailujian as $soal) {
                 array_push($data_pg_siswa, [
@@ -518,26 +509,22 @@ class UjianSiswaController extends Controller
                 $soal_pg_siswa = $data_pg_siswa;
             }
 
-
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             PgSiswa::insert($soal_pg_siswa);
+            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show_benar_salah', [
             'title' => 'Ujian Benar Salah',
@@ -585,7 +572,7 @@ class UjianSiswaController extends Controller
         $id_pg = $request->id_pg;
         $jawaban = $request->jawaban;
 
-        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+        $detail_ujian = Cache::remember("du_{$id_detail_ujian}", 86400, fn() => DetailUjian::find($id_detail_ujian));
 
         $detail_ujian_jawaban = str_split($detail_ujian->jawaban);
         $jawaban_siswa = str_split($jawaban);
@@ -595,7 +582,7 @@ class UjianSiswaController extends Controller
 
         if (implode("", $detail_ujian_jawaban) == implode("", $jawaban_siswa)) {
             $benar = 1;
-        } else {    
+        } else {
             $benar = 0;
         }
 
@@ -636,7 +623,7 @@ class UjianSiswaController extends Controller
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->get();
-        if ($pg_siswa->count() == 0) {
+        if ($pg_siswa->isEmpty()) {
             $data_pg_siswa = [];
             foreach ($ujian->detailujian as $soal) {
                 array_push($data_pg_siswa, [
@@ -653,26 +640,22 @@ class UjianSiswaController extends Controller
                 $soal_pg_siswa = $data_pg_siswa;
             }
 
-
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             PgSiswa::insert($soal_pg_siswa);
+            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show_mencocokan_pernyataan', [
             'title' => 'Ujian Mencocokan Pernyataan',
@@ -720,7 +703,7 @@ class UjianSiswaController extends Controller
         $id_pg = $request->id_pg;
         $jawaban = $request->jawaban;
 
-        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+        $detail_ujian = Cache::remember("du_{$id_detail_ujian}", 86400, fn() => DetailUjian::find($id_detail_ujian));
 
         $detail_ujian_jawaban = str_split($detail_ujian->jawaban);
         // $jawaban_siswa = str_split($jawaban);
@@ -786,7 +769,7 @@ class UjianSiswaController extends Controller
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->get();
-        if ($pg_siswa->count() == 0) {
+        if ($pg_siswa->isEmpty()) {
             $data_pg_siswa = [];
             foreach ($ujian->detailujian as $soal) {
                 array_push($data_pg_siswa, [
@@ -803,26 +786,22 @@ class UjianSiswaController extends Controller
                 $soal_pg_siswa = $data_pg_siswa;
             }
 
-
             $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir =  date('Y-m-d H:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
 
-            $data_waktu_ujian = [
-                'waktu_berakhir' => $waktu_berakhir
-            ];
             WaktuUjian::where('kode', $ujian->kode)
                 ->where('siswa_id', session()->get('id'))
-                ->update($data_waktu_ujian);
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             PgSiswa::insert($soal_pg_siswa);
+            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', session()->get('id'))
+                ->get();
         }
 
         $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
             ->where('siswa_id', session()->get('id'))
             ->first();
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
 
         return view('siswa.ujian.show_campuran', [
             'title' => 'Ujian Soal Objektif',
@@ -870,7 +849,7 @@ class UjianSiswaController extends Controller
         $id_pg = $request->id_pg;
         $jawaban = $request->jawaban;
 
-        $detail_ujian = DetailUjian::firstWhere('id', $id_detail_ujian);
+        $detail_ujian = Cache::remember("du_{$id_detail_ujian}", 86400, fn() => DetailUjian::find($id_detail_ujian));
 
         $detail_ujian_jawaban = str_split($detail_ujian->jawaban);
         $jawaban_siswa = str_split($jawaban);

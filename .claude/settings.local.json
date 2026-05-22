@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan *)",
+      "Bash(php -r ' *)",
+      "Bash(Get-ChildItem -Path \"d:\\\\laragon\\\\www\\\\cbt10\\\\resources\\\\views\" -Recurse -Filter \"*.blade.php\")",
+      "Bash(Select-Object FullName)",
+      "Bash(Sort-Object FullName)",
+      "Bash(php -r \"echo 'read ok';\")",
+      "Bash(Get-Content \"d:\\\\laragon\\\\www\\\\cbt10\\\\storage\\\\logs\\\\laravel.log\" -Tail 50)"
+    ]
+  }
+}

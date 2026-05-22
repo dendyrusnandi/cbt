@@ -14,7 +14,7 @@ class WaktuUjian extends Model
 
     protected $guarded = ['id'];
 
-    protected $with = ['siswa', 'ujian', 'pgsiswa'];
+    protected $with = [];
 
     // Relasi Ke siswa
     public function siswa()
