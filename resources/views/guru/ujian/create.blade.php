@@ -85,7 +85,7 @@
                                 <div class="isi_soal">
                                     <div class="form-group">
                                         <label for="">Soal No. 1</label>
-                                        <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required></textarea>
+                                        <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard"></textarea>
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-lg-4">
@@ -386,7 +386,7 @@
                     <hr>
                         <div class="form-group">
                             <label for="">Soal No . ` + no_soal + `</label>
-                            <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required></textarea>
+                            <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard"></textarea>
                         </div>
                         <div class="row mt-2">
                             <div class="col-lg-4">

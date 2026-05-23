@@ -10,7 +10,6 @@ class Ujian extends Model
     public $table = 'ujian';
     use HasFactory;
     protected $guarded = ['id'];
-    protected $with = ['detailujian'];
 
     // Relasi Ke Guru
     public function guru()
@@ -46,9 +45,15 @@ class Ujian extends Model
         return $this->hasMany(DetailEssay::class, 'kode', 'kode');
     }
 
-    // DEFAULT KEY DI UBAH JADI KODE BUKAN ID LAGI
     public function getRouteKeyName()
     {
         return 'kode';
+    }
+
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? $this->getRouteKeyName(), $value)
+            ->with('detailujian', 'detailessay')
+            ->firstOrFail();
     }
 }

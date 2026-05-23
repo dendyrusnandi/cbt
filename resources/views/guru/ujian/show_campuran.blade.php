@@ -59,13 +59,17 @@
                                                     @if($soal->tipe_soal == '1')
                                                         <div class="question <?= $soal_hidden ?> question-{{ $no }}"
                                                             data-question="{{ $no }}">
-                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
-                                                                <div class="">
-                                                                    <h6 class="" style="font-weight: bold">Soal No. <span
-                                                                            class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Ganda</span>
-                                                                    </h6>
-                                                                </div>
+                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom:1px solid #e0e6ed; display:flex; justify-content:space-between; align-items:center;">
+                                                                <h6 style="font-weight:bold; margin:0;">Soal No. <span class="badge badge-primary no-soal">{{ $no }}</span> <span class="badge badge-primary ml-2">Pilihan Ganda</span></h6>
+                                                                <button type="button" class="btn btn-warning btn-sm btn-edit-pg"
+                                                                    data-id="{{ $soal->id }}"
+                                                                    data-soal="{{ htmlspecialchars(strip_tags($soal->soal)) }}"
+                                                                    data-pg1="{{ substr($soal->pg_1, 3) }}"
+                                                                    data-pg2="{{ substr($soal->pg_2, 3) }}"
+                                                                    data-pg3="{{ substr($soal->pg_3, 3) }}"
+                                                                    data-pg4="{{ substr($soal->pg_4, 3) }}"
+                                                                    data-pg5="{{ substr($soal->pg_5, 3) }}"
+                                                                    data-jawaban="{{ $soal->jawaban }}">✏️ Edit</button>
                                                             </div>
 
                                                             <div class="widget p-3 mt-3">
@@ -140,13 +144,17 @@
                                                     @elseif($soal->tipe_soal == '11')
                                                         <div class="question <?= $soal_hidden ?> question-{{ $no }}"
                                                             data-question="{{ $no }}">
-                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
-                                                                <div class="">
-                                                                    <h6 class="" style="font-weight: bold">Soal No. <span
-                                                                            class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Ganda Multiple Choice</span>
-                                                                    </h6>
-                                                                </div>
+                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom:1px solid #e0e6ed; display:flex; justify-content:space-between; align-items:center;">
+                                                                <h6 style="font-weight:bold; margin:0;">Soal No. <span class="badge badge-primary no-soal">{{ $no }}</span> <span class="badge badge-primary ml-2">Multiple Choice</span></h6>
+                                                                <button type="button" class="btn btn-warning btn-sm btn-edit-pg"
+                                                                    data-id="{{ $soal->id }}"
+                                                                    data-soal="{{ htmlspecialchars(strip_tags($soal->soal)) }}"
+                                                                    data-pg1="{{ substr($soal->pg_1, 3) }}"
+                                                                    data-pg2="{{ substr($soal->pg_2, 3) }}"
+                                                                    data-pg3="{{ substr($soal->pg_3, 3) }}"
+                                                                    data-pg4="{{ substr($soal->pg_4, 3) }}"
+                                                                    data-pg5="{{ substr($soal->pg_5, 3) }}"
+                                                                    data-jawaban="{{ $soal->jawaban }}">✏️ Edit</button>
                                                             </div>
 
                                                             <div class="widget p-3 mt-3">
@@ -223,13 +231,17 @@
                                                     @elseif($soal->tipe_soal == '12')
                                                         <div class="question <?= $soal_hidden ?> question-{{ $no }}"
                                                             data-question="{{ $no }}">
-                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
-                                                                <div class="">
-                                                                    <h6 class="" style="font-weight: bold">Soal No. <span
-                                                                            class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                        <span class="badge badge-primary ml-2">Soal Pilihan Benar Salah</span>
-                                                                    </h6>
-                                                                </div>
+                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom:1px solid #e0e6ed; display:flex; justify-content:space-between; align-items:center;">
+                                                                <h6 style="font-weight:bold; margin:0;">Soal No. <span class="badge badge-primary no-soal">{{ $no }}</span> <span class="badge badge-primary ml-2">Benar/Salah</span></h6>
+                                                                <button type="button" class="btn btn-warning btn-sm btn-edit-pg"
+                                                                    data-id="{{ $soal->id }}"
+                                                                    data-soal="{{ htmlspecialchars(strip_tags($soal->soal)) }}"
+                                                                    data-pg1="{{ substr($soal->pg_1, 3) }}"
+                                                                    data-pg2="{{ substr($soal->pg_2, 3) }}"
+                                                                    data-pg3="{{ substr($soal->pg_3, 3) }}"
+                                                                    data-pg4="{{ substr($soal->pg_4, 3) }}"
+                                                                    data-pg5="{{ substr($soal->pg_5, 3) }}"
+                                                                    data-jawaban="{{ $soal->jawaban }}">✏️ Edit</button>
                                                             </div>
 
                                                             <div class="widget p-3 mt-3">
@@ -291,14 +303,17 @@
                                                         ?>
                                                         <div class="question <?= $soal_hidden ?> question-{{ $no }}"
                                                             data-question="{{ $no }}">
-                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
-                                                                <div class="">
-                                                                    <h6 class="" style="font-weight: bold">Soal No.<span
-                                                                            class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                        <span class="badge badge-primary ml-2">Soal Mencocokan Pernyataan</span>
-                                                                        <span class="badge badge-primary ml-2">{{$soal->bobot}} soal</span>
-                                                                    </h6>
-                                                                </div>
+                                                            <div class="widget-heading pl-2 pt-2" style="border-bottom:1px solid #e0e6ed; display:flex; justify-content:space-between; align-items:center;">
+                                                                <h6 style="font-weight:bold; margin:0;">Soal No. <span class="badge badge-primary no-soal">{{ $no }}</span> <span class="badge badge-primary ml-2">Mencocokan</span> <span class="badge badge-secondary ml-1">{{ $soal->bobot }} soal</span></h6>
+                                                                <button type="button" class="btn btn-warning btn-sm btn-edit-pg"
+                                                                    data-id="{{ $soal->id }}"
+                                                                    data-soal="{{ htmlspecialchars(strip_tags($soal->soal)) }}"
+                                                                    data-pg1="{{ substr($soal->pg_1, 3) }}"
+                                                                    data-pg2="{{ substr($soal->pg_2, 3) }}"
+                                                                    data-pg3="{{ substr($soal->pg_3, 3) }}"
+                                                                    data-pg4="{{ substr($soal->pg_4, 3) }}"
+                                                                    data-pg5="{{ substr($soal->pg_5, 3) }}"
+                                                                    data-jawaban="{{ $soal->jawaban }}">✏️ Edit</button>
                                                             </div>
 
                                                             <div class="widget p-3 mt-3">
@@ -591,6 +606,93 @@
             }).then(function(result) {
                 if (result.value) {
                     document.location.href = href;
+                }
+            });
+        });
+    </script>
+
+    {{-- MODAL EDIT SOAL CAMPURAN --}}
+    <div class="modal fade" id="modalEditPg" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Soal</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-pg-id">
+                    <div class="form-group">
+                        <label>Soal</label>
+                        <textarea id="edit-pg-soal" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group"><label>Pilihan A</label><input type="text" id="edit-pg-1" class="form-control"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group"><label>Pilihan B</label><input type="text" id="edit-pg-2" class="form-control"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group"><label>Pilihan C</label><input type="text" id="edit-pg-3" class="form-control"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group"><label>Pilihan D</label><input type="text" id="edit-pg-4" class="form-control"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group"><label>Pilihan E</label><input type="text" id="edit-pg-5" class="form-control"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Kunci Jawaban <small class="text-muted">(A/B/C/D/E)</small></label>
+                                <input type="text" id="edit-pg-jawaban" class="form-control" maxlength="5" style="text-transform:uppercase;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="btn-simpan-pg">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).on('click', '.btn-edit-pg', function () {
+            var btn = $(this);
+            $('#edit-pg-id').val(btn.data('id'));
+            $('#edit-pg-soal').val(btn.data('soal'));
+            $('#edit-pg-1').val(btn.data('pg1'));
+            $('#edit-pg-2').val(btn.data('pg2'));
+            $('#edit-pg-3').val(btn.data('pg3'));
+            $('#edit-pg-4').val(btn.data('pg4'));
+            $('#edit-pg-5').val(btn.data('pg5'));
+            $('#edit-pg-jawaban').val(btn.data('jawaban'));
+            $('#modalEditPg').modal('show');
+        });
+
+        $('#btn-simpan-pg').on('click', function () {
+            var id = $('#edit-pg-id').val();
+            $.ajax({
+                url: '{{ url("/guru/edit_soal_pg") }}/' + id,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    soal: $('#edit-pg-soal').val(),
+                    pg_1: $('#edit-pg-1').val(),
+                    pg_2: $('#edit-pg-2').val(),
+                    pg_3: $('#edit-pg-3').val(),
+                    pg_4: $('#edit-pg-4').val(),
+                    pg_5: $('#edit-pg-5').val(),
+                    jawaban: $('#edit-pg-jawaban').val().toUpperCase(),
+                },
+                success: function () {
+                    $('#modalEditPg').modal('hide');
+                    swal({ title: 'Berhasil!', text: 'Soal berhasil diperbarui.', type: 'success', padding: '2em' })
+                        .then(function () { location.reload(); });
+                },
+                error: function () {
+                    swal({ title: 'Gagal!', text: 'Terjadi kesalahan.', type: 'error', padding: '2em' });
                 }
             });
         });

@@ -13,7 +13,6 @@ class EssaySiswa extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
-    protected $with = ['detailessay'];
 
     // Relasi ke Detail Ujian
     public function detailessay()

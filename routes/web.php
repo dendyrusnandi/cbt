@@ -142,6 +142,8 @@ Route::get('/guru/ujian_reset/{kode}/{siswa_id}', [UjianGuruController::class, '
 Route::get('/guru/ujian_reset/{kode}', [UjianGuruController::class, 'ujian_reset_all'])->middleware('is_guru');
 Route::post('/guru/pg_bank_soal', [UjianGuruController::class, 'store_bank_pg'])->middleware('is_guru');
 Route::post('/guru/essay_bank_soal', [UjianGuruController::class, 'store_bank_essay'])->middleware('is_guru');
+Route::post('/guru/edit_soal_pg/{id}', [UjianGuruController::class, 'edit_soal_pg'])->middleware('is_guru');
+Route::post('/guru/edit_soal_essay/{id}', [UjianGuruController::class, 'edit_soal_essay'])->middleware('is_guru');
 
 // pg_multiple_choice
 Route::get('/guru/ujian_pg_multiple_choice', [UjianGuruController::class, 'create_pg_multiple_choice'])->middleware('is_guru');

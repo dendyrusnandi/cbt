@@ -58,20 +58,30 @@
                                                 @foreach ($ujian->detailessay as $soal)
                                                     <div class="question {{ $soal_hidden }} question-{{ $no }}"
                                                         data-question="{{ $no }}">
-                                                        <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed;">
-                                                            <div class="">
-                                                                <h6 class="" style="font-weight: bold">Soal No. <span
-                                                                        class="badge badge-primary no-soal">{{ $no }}</span>
-                                                                </h6>
-                                                            </div>
+                                                        <div class="widget-heading pl-2 pt-2" style="border-bottom: 1px solid #e0e6ed; display:flex; justify-content:space-between; align-items:center;">
+                                                            <h6 style="font-weight:bold; margin:0;">Soal No. <span class="badge badge-primary no-soal">{{ $no }}</span></h6>
+                                                            <button type="button" class="btn btn-warning btn-sm btn-edit-essay"
+                                                                data-id="{{ $soal->id }}"
+                                                                data-soal="{{ htmlspecialchars(strip_tags($soal->soal)) }}"
+                                                                data-kunci="{{ htmlspecialchars($soal->kunci_jawaban ?? '') }}"
+                                                                data-bobot="{{ $soal->bobot ?? 10 }}">
+                                                                ✏️ Edit
+                                                            </button>
                                                         </div>
 
                                                         <div class="widget p-3 mt-3">
-                                                            <div class="widget-heading" style="min-height: 150px;">
+                                                            <div class="widget-heading" style="min-height: 100px;">
                                                                 <h6 class="question-title color-green" style="word-wrap: break-word">
                                                                     {!! $soal->soal !!}
                                                                 </h6>
                                                             </div>
+                                                            @if($soal->kunci_jawaban)
+                                                            <div class="mt-2 p-2" style="background:#f8f9fa; border-radius:4px;">
+                                                                <small class="text-muted">Kunci Jawaban:</small>
+                                                                <p class="mb-0 text-success" style="font-size:13px;">{{ $soal->kunci_jawaban }}</p>
+                                                                <small class="text-muted">Bobot: <strong>{{ $soal->bobot }}</strong></small>
+                                                            </div>
+                                                            @endif
                                                         </div>
 
                                                     </div>
@@ -289,6 +299,70 @@
             }).then(function(result) {
                 if (result.value) {
                     document.location.href = href;
+                }
+            });
+        });
+    </script>
+
+    {{-- MODAL EDIT SOAL ESSAY --}}
+    <div class="modal fade" id="modalEditEssay" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Soal Essay</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-essay-id">
+                    <div class="form-group">
+                        <label>Soal</label>
+                        <textarea id="edit-essay-soal" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kunci Jawaban <small class="text-muted">(untuk penilaian otomatis)</small></label>
+                        <textarea id="edit-essay-kunci" class="form-control" rows="3" placeholder="Tulis kunci jawaban..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bobot Nilai</label>
+                        <input type="number" id="edit-essay-bobot" class="form-control" min="1" max="100">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="btn-simpan-essay">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).on('click', '.btn-edit-essay', function () {
+            var btn = $(this);
+            $('#edit-essay-id').val(btn.data('id'));
+            $('#edit-essay-soal').val(btn.data('soal'));
+            $('#edit-essay-kunci').val(btn.data('kunci'));
+            $('#edit-essay-bobot').val(btn.data('bobot'));
+            $('#modalEditEssay').modal('show');
+        });
+
+        $('#btn-simpan-essay').on('click', function () {
+            var id = $('#edit-essay-id').val();
+            $.ajax({
+                url: '{{ url("/guru/edit_soal_essay") }}/' + id,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    soal: $('#edit-essay-soal').val(),
+                    kunci_jawaban: $('#edit-essay-kunci').val(),
+                    bobot: $('#edit-essay-bobot').val(),
+                },
+                success: function () {
+                    $('#modalEditEssay').modal('hide');
+                    swal({ title: 'Berhasil!', text: 'Soal berhasil diperbarui.', type: 'success', padding: '2em' })
+                        .then(function () { location.reload(); });
+                },
+                error: function () {
+                    swal({ title: 'Gagal!', text: 'Terjadi kesalahan.', type: 'error', padding: '2em' });
                 }
             });
         });

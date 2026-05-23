@@ -185,7 +185,7 @@
             <div class="form-form-wrap">
                 <div class="form-container">
                     <div class="form-content">
-                    <h1 class="">Login to <br /><span class="brand-name">CBT SMPIT Insan Sejahtera</span></h1>
+                    <h1 class="">Login to <br /><span class="brand-name">{{ config('app.name') }}</span></h1>
                         @if (count($admin) == 0)
                             <p class="signup-link">Admin belum ada. <a href="{{ url('/install') }}">Buat akun Admin
                                     dulu</a></p>

@@ -152,6 +152,7 @@ code { color: #e7515a; }
 .navbar {
     padding: 0;
     min-height: 80px;
+    position: relative;
     background: #ffffff;
     -webkit-transition: .3s ease all;
     transition: .3s ease all;
@@ -203,11 +204,12 @@ code { color: #e7515a; }
 .header-container .navbar-nav .theme-text {
     align-self: center;
     opacity: 1;
-    width: 68px;
+    width: auto;
+    white-space: nowrap;
 }
 .header-container .navbar-nav .theme-text a {
     padding: 0;
-    font-size: 25px;
+    font-size: 14px;
     font-weight: 700;
     color: #c9cacf;
     letter-spacing: 0px;

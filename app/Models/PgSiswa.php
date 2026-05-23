@@ -13,7 +13,6 @@ class PgSiswa extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
-    protected $with = ['detailujian'];
 
     // Relasi ke Detail Ujian
     public function detailujian()

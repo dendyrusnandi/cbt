@@ -23,6 +23,7 @@ use App\Models\EssaySiswa;
 use App\Models\PgSiswa;
 use App\Models\Siswa;
 use App\Models\WaktuUjian;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\PgMultipleChoiceImport;
@@ -402,15 +403,13 @@ class UjianGuruController extends Controller
         ];
 
         $detail_ujian = [];
-        $index = 0;
-        $nama_soal =  $request->soal;
-        foreach ($nama_soal as $soal) {
+        foreach ($request->soal as $index => $soal) {
             array_push($detail_ujian, [
-                'kode' => $kode,
-                'soal' => $soal
+                'kode'           => $kode,
+                'soal'           => $soal,
+                'kunci_jawaban'  => $request->kunci_jawaban[$index] ?? null,
+                'bobot'          => $request->bobot[$index] ?? 10,
             ]);
-
-            $index++;
         }
 
         $email_siswa = '';
@@ -485,14 +484,13 @@ class UjianGuruController extends Controller
         ];
 
         $detail_ujian = [];
-        $index = 0;
         foreach ($detail_bank_soal as $soal) {
             array_push($detail_ujian, [
-                'kode' => $kode,
-                'soal' => $soal->soal
+                'kode'          => $kode,
+                'soal'          => $soal->soal,
+                'kunci_jawaban' => $soal->kunci_jawaban ?? null,
+                'bobot'         => $soal->bobot ?? 10,
             ]);
-
-            $index++;
         }
 
         $email_siswa = '';
@@ -2376,6 +2374,36 @@ class UjianGuruController extends Controller
                 })
             </script>
         ");
+    }
+
+    public function edit_soal_pg(Request $request, $id)
+    {
+        DetailUjian::where('id', $id)->update([
+            'soal'    => $request->soal,
+            'pg_1'    => 'A. ' . $request->pg_1,
+            'pg_2'    => 'B. ' . $request->pg_2,
+            'pg_3'    => 'C. ' . $request->pg_3,
+            'pg_4'    => 'D. ' . $request->pg_4,
+            'pg_5'    => 'E. ' . $request->pg_5,
+            'jawaban' => strtoupper(trim($request->jawaban)),
+        ]);
+
+        Cache::forget("du_{$id}");
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    public function edit_soal_essay(Request $request, $id)
+    {
+        DetailEssay::where('id', $id)->update([
+            'soal'           => $request->soal,
+            'kunci_jawaban'  => $request->kunci_jawaban,
+            'bobot'          => $request->bobot ?? 10,
+        ]);
+
+        Cache::forget("de_{$id}");
+
+        return response()->json(['status' => 'ok']);
     }
 
 }

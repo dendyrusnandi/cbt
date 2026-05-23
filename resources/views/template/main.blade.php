@@ -74,7 +74,7 @@
                     </a>
                 </li> -->
                 <li class="nav-item theme-text">
-                    <a href="" class="nav-link">Exam  </a>
+                    <a href="" class="nav-link">{{ env('APP_NAV_TITLE') ?: config('app.name') }}</a>
                 </li>
                 <li class="nav-item toggle-sidebar">
                     <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom">
@@ -93,6 +93,10 @@
             </ul>
             <ul class="navbar-item flex-row search-ul">
             </ul>
+            <div id="realtime-clock" style="position:absolute; left:50%; transform:translateX(-50%); text-align:center; line-height:1.3; color:#515365; pointer-events:none;">
+                <span id="clock-time" style="font-size:18px; font-weight:700; display:block;"></span>
+                <span id="clock-date" style="font-size:11px; font-weight:400; opacity:0.75;"></span>
+            </div>
             <ul class="navbar-item flex-row navbar-dropdown">
 
                 @if (session()->get('role') === 3)
@@ -248,6 +252,23 @@
     <!-- END MAIN CONTAINER -->
     <script>
         $(".logout").on("click",function(t){t.preventDefault();var n=$(this).attr("href");swal({title:"yakin logout?",text:"anda harus login ulang untuk masuk ke aplikasi!",type:"warning",showCancelButton:!0,cancelButtonText:"tidak",confirmButtonText:"ya, logout",padding:"2em"}).then(function(t){t.value&&(document.location.href=n)}),$("#swal2-container").css("z-index","9999")}),feather.replace();
+    </script>
+    <script>
+        (function() {
+            var days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+            var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+            function updateClock() {
+                var now = new Date();
+                var h = String(now.getHours()).padStart(2,'0');
+                var m = String(now.getMinutes()).padStart(2,'0');
+                var s = String(now.getSeconds()).padStart(2,'0');
+                document.getElementById('clock-time').textContent = h + ':' + m + ':' + s;
+                document.getElementById('clock-date').textContent =
+                    days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
     </script>
 </body>
 

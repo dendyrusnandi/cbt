@@ -7,7 +7,7 @@
             <div class="user-info">
                 <img src="{{ asset('assets/user-profile/' . $siswa->avatar) }}" alt="avatar" class="bg-white">
                 <h6 class="">{{ $siswa->nama_siswa }}</h6>
-                <p class="">Siswa SMPIT Insan Sejahtera</p>
+                <p class="">Siswa {{ config('app.name') }}</p>
             </div>
         </div>
         <div class="shadow-bottom"></div>

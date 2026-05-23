@@ -74,10 +74,24 @@
                                 <h5 class="">Soal Ujian</h5>
                             </div>
                             <div id="soal_essay">
-                                <div class="isi_soal">
+                                <div class="isi_soal border rounded p-3 mb-3">
                                     <div class="form-group">
                                         <label for="">Soal No. 1</label>
-                                        <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required></textarea>
+                                        <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard"></textarea>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-10">
+                                            <div class="form-group">
+                                                <label>Kunci Jawaban <small class="text-muted">(opsional — untuk penilaian otomatis)</small></label>
+                                                <textarea name="kunci_jawaban[]" cols="30" rows="2" class="form-control" placeholder="Tulis kunci jawaban..."></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <label>Bobot Nilai</label>
+                                                <input type="number" name="bobot[]" class="form-control" value="10" min="1" max="100">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -375,10 +389,24 @@
            var no_soal = 2
             $('.tambah-essay').click(function() {
                 const essay = `
-                    <div class="isi_soal mt-2">
+                    <div class="isi_soal border rounded p-3 mb-3">
                         <div class="form-group">
-                            <label for="">Soal No. ` + no_soal + `</label><br>
+                            <label>Soal No. ` + no_soal + `</label>
                             <textarea class="summernote" name="soal[]" cols="30" rows="5" wrap="hard"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-10">
+                                <div class="form-group">
+                                    <label>Kunci Jawaban <small class="text-muted">(opsional — untuk penilaian otomatis)</small></label>
+                                    <textarea name="kunci_jawaban[]" cols="30" rows="2" class="form-control" placeholder="Tulis kunci jawaban..."></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-group">
+                                    <label>Bobot Nilai</label>
+                                    <input type="number" name="bobot[]" class="form-control" value="10" min="1" max="100">
+                                </div>
+                            </div>
                         </div>
                         <a href="javascript:void(0);" class="btn btn-danger hapus-pg">Hapus</a>
                     </div>

@@ -32,23 +32,61 @@ class UjianSiswaController extends Controller
             ->exists();
     }
 
+    private function getNotif($siswaId)
+    {
+        return Cache::remember("notif_{$siswaId}", 60, function () use ($siswaId) {
+            return [
+                'notif_tugas'  => TugasSiswa::where('siswa_id', $siswaId)->where('date_send', null)->get(),
+                'notif_ujian'  => WaktuUjian::where('siswa_id', $siswaId)->where('selesai', null)->get(),
+                'notif_materi' => Notifikasi::where('siswa_id', $siswaId)->get(),
+            ];
+        });
+    }
+
+    private function getSiswa($siswaId)
+    {
+        return Cache::remember("siswa_{$siswaId}", 300, fn() => Siswa::firstWhere('id', $siswaId));
+    }
+
+    private function initPgSiswa(Ujian $ujian, $siswaId)
+    {
+        return DB::transaction(function () use ($ujian, $siswaId) {
+            $existing = PgSiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', $siswaId)
+                ->with('detailujian')
+                ->get();
+            if ($existing->isNotEmpty()) return $existing;
+
+            $data = $ujian->detailujian->map(fn($soal) => [
+                'detail_ujian_id' => $soal->id,
+                'kode'            => $soal->kode,
+                'siswa_id'        => $siswaId,
+            ])->toArray();
+
+            if ($ujian->acak == 1) {
+                $data = collect($data)->shuffle()->toArray();
+            }
+
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+{$ujian->jam} hour +{$ujian->menit} minute"));
+            WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)
+                ->update(['waktu_berakhir' => $waktu_berakhir]);
+
+            PgSiswa::insert($data);
+
+            return PgSiswa::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->with('detailujian')->get();
+        });
+    }
+
 
 
     public function index()
     {
-        
-        
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
-        $ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->with('ujian.mapel', 'ujian.kelas')
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
+        $ujian = WaktuUjian::where('siswa_id', $siswaId)
+            ->with(['ujian' => fn($q) => $q->with('mapel', 'kelas')])
             ->orderBy('id', 'desc')
             ->get();
-
 
         return view('siswa.ujian.index', [
             'title' => 'Data Ujian',
@@ -61,12 +99,12 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
+            'siswa' => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
             'ujian' => $ujian
         ]);
     }
@@ -130,49 +168,11 @@ class UjianSiswaController extends Controller
      */
     public function show(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
-        if ($pg_siswa->isEmpty()) {
-            $data_pg_siswa = [];
-            foreach ($ujian->detailujian as $soal) {
-                array_push($data_pg_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
-
-            if ($ujian->acak == 1) {
-                $randomize = collect($data_pg_siswa)->shuffle();
-                $soal_pg_siswa = $randomize->toArray();
-            } else {
-                $soal_pg_siswa = $data_pg_siswa;
-            }
-
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->update(['waktu_berakhir' => $waktu_berakhir]);
-
-            PgSiswa::insert($soal_pg_siswa);
-            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
-
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+        $pg_siswa = $this->initPgSiswa($ujian, $siswaId);
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show', [
             'title' => 'Ujian Pilihan Ganda',
@@ -184,56 +184,45 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'pg_siswa' => $pg_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'pg_siswa'     => $pg_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
     public function essay(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $essay_siswa = EssaySiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
+        $essay_siswa = DB::transaction(function () use ($ujian, $siswaId) {
+            $existing = EssaySiswa::where('kode', $ujian->kode)
+                ->where('siswa_id', $siswaId)
+                ->with('detailessay')
+                ->get();
+            if ($existing->isNotEmpty()) return $existing;
 
-        if ($essay_siswa->isEmpty()) {
-            $data_essay_siswa = [];
-            foreach ($ujian->detailessay as $soal) {
-                array_push($data_essay_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
+            $data_essay_siswa = $ujian->detailessay->map(fn($soal) => [
+                'detail_ujian_id' => $soal->id,
+                'kode'            => $soal->kode,
+                'siswa_id'        => $siswaId,
+            ])->toArray();
 
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
+            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+{$ujian->jam} hour +{$ujian->menit} minute"));
+            WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)
                 ->update(['waktu_berakhir' => $waktu_berakhir]);
 
             EssaySiswa::insert($data_essay_siswa);
-            $essay_siswa = EssaySiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
 
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+            return EssaySiswa::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->with('detailessay')->get();
+        });
+
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show-essay', [
             'title' => 'Ujian Subjektif',
@@ -245,15 +234,15 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'essay_siswa' => $essay_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'essay_siswa'  => $essay_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
 
@@ -327,15 +316,47 @@ class UjianSiswaController extends Controller
     public function simpan_essay(Request $request)
     {
         $id_detail_ujian = $request->idDetail;
-        $id_essay = $request->id_essay;
-        $jawaban = $request->jawaban;
+        $id_essay        = $request->id_essay;
+        $jawaban         = $request->jawaban;
+
+        $update = ['jawaban' => $jawaban];
+
+        $kunci = Cache::remember("de_{$id_detail_ujian}", 86400, fn() => DetailEssay::find($id_detail_ujian));
+        if ($kunci && !empty($kunci->kunci_jawaban) && !empty(trim($jawaban))) {
+            $update['nilai'] = $this->autoNilaiEssay($jawaban, $kunci->kunci_jawaban, $kunci->bobot);
+        }
+
         try {
-            EssaySiswa::where('id', $id_essay)
-                ->update(['jawaban' => $jawaban]);
+            EssaySiswa::where('id', $id_essay)->update($update);
             echo 'jawaban dikirim';
         } catch (\Exception $exeption) {
             echo $exeption->getMessage();
         }
+    }
+
+    private function autoNilaiEssay(string $jawaban, string $kunci, int $bobot): float
+    {
+        $jawaban = strtolower(strip_tags(trim($jawaban)));
+        $kunci   = strtolower(strip_tags(trim($kunci)));
+
+        // Similarity berbasis karakter
+        similar_text($jawaban, $kunci, $pctChar);
+
+        // Similarity berbasis kata kunci
+        $stopWords = ['yang', 'dan', 'di', 'ke', 'dari', 'adalah', 'ini', 'itu', 'dengan', 'untuk', 'pada', 'atau', 'juga', 'tidak', 'bisa', 'ada', 'karena', 'jika', 'maka', 'oleh', 'dalam', 'sudah', 'akan', 'dapat', 'sebagai'];
+        $kataKunci = array_diff(array_unique(preg_split('/\s+/', $kunci)), $stopWords);
+        $kataKunci = array_filter($kataKunci, fn($k) => strlen($k) > 2);
+
+        $cocok = 0;
+        foreach ($kataKunci as $kata) {
+            if (str_contains($jawaban, $kata)) $cocok++;
+        }
+        $pctKata = count($kataKunci) > 0 ? ($cocok / count($kataKunci)) * 100 : 0;
+
+        // Gabung bobot: 40% karakter + 60% kata kunci
+        $skor = ($pctChar * 0.4) + ($pctKata * 0.6);
+
+        return round(($skor / 100) * $bobot, 1);
     }
     public function ragu_essay(Request $request)
     {
@@ -350,49 +371,11 @@ class UjianSiswaController extends Controller
     // ---------------------------------------------------------------------------------------------------------------------------------------------------------
     public function pg_multiple_choice(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
-        if ($pg_siswa->isEmpty()) {
-            $data_pg_siswa = [];
-            foreach ($ujian->detailujian as $soal) {
-                array_push($data_pg_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
-
-            if ($ujian->acak == 1) {
-                $randomize = collect($data_pg_siswa)->shuffle();
-                $soal_pg_siswa = $randomize->toArray();
-            } else {
-                $soal_pg_siswa = $data_pg_siswa;
-            }
-
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->update(['waktu_berakhir' => $waktu_berakhir]);
-
-            PgSiswa::insert($soal_pg_siswa);
-            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
-
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+        $pg_siswa = $this->initPgSiswa($ujian, $siswaId);
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show_pg_multiple_choice', [
             'title' => 'Ujian Pilihan Ganda Multiple Choice',
@@ -404,15 +387,15 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'pg_siswa' => $pg_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'pg_siswa'     => $pg_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
 
@@ -482,49 +465,11 @@ class UjianSiswaController extends Controller
     // ---------------------------------------------------------------------------------------------------------------------------------------------------------
     public function benar_salah(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
-        if ($pg_siswa->isEmpty()) {
-            $data_pg_siswa = [];
-            foreach ($ujian->detailujian as $soal) {
-                array_push($data_pg_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
-
-            if ($ujian->acak == 1) {
-                $randomize = collect($data_pg_siswa)->shuffle();
-                $soal_pg_siswa = $randomize->toArray();
-            } else {
-                $soal_pg_siswa = $data_pg_siswa;
-            }
-
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->update(['waktu_berakhir' => $waktu_berakhir]);
-
-            PgSiswa::insert($soal_pg_siswa);
-            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
-
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+        $pg_siswa = $this->initPgSiswa($ujian, $siswaId);
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show_benar_salah', [
             'title' => 'Ujian Benar Salah',
@@ -536,15 +481,15 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'pg_siswa' => $pg_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'pg_siswa'     => $pg_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
 
@@ -613,49 +558,11 @@ class UjianSiswaController extends Controller
     // ---------------------------------------------------------------------------------------------------------------------------------------------------------
     public function mencocokan_pernyataan(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
-        if ($pg_siswa->isEmpty()) {
-            $data_pg_siswa = [];
-            foreach ($ujian->detailujian as $soal) {
-                array_push($data_pg_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
-
-            if ($ujian->acak == 1) {
-                $randomize = collect($data_pg_siswa)->shuffle();
-                $soal_pg_siswa = $randomize->toArray();
-            } else {
-                $soal_pg_siswa = $data_pg_siswa;
-            }
-
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->update(['waktu_berakhir' => $waktu_berakhir]);
-
-            PgSiswa::insert($soal_pg_siswa);
-            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
-
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+        $pg_siswa = $this->initPgSiswa($ujian, $siswaId);
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show_mencocokan_pernyataan', [
             'title' => 'Ujian Mencocokan Pernyataan',
@@ -667,15 +574,15 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'pg_siswa' => $pg_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'pg_siswa'     => $pg_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
 
@@ -759,49 +666,11 @@ class UjianSiswaController extends Controller
     // ---------------------------------------------------------------------------------------------------------------------------------------------------------
     public function campuran(Ujian $ujian)
     {
-        $notif_tugas = TugasSiswa::where('siswa_id', session()->get('id'))
-            ->where('date_send', null)
-            ->get();
-        $notif_ujian = WaktuUjian::where('siswa_id', session()->get('id'))
-            ->where('selesai', null)
-            ->get();
+        $siswaId = session()->get('id');
+        $notif = $this->getNotif($siswaId);
 
-        $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->get();
-        if ($pg_siswa->isEmpty()) {
-            $data_pg_siswa = [];
-            foreach ($ujian->detailujian as $soal) {
-                array_push($data_pg_siswa, [
-                    'detail_ujian_id' => $soal->id,
-                    'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
-                ]);
-            }
-
-            if ($ujian->acak == 1) {
-                $randomize = collect($data_pg_siswa)->shuffle();
-                $soal_pg_siswa = $randomize->toArray();
-            } else {
-                $soal_pg_siswa = $data_pg_siswa;
-            }
-
-            $timestamp = strtotime(date('Y-m-d H:i', time()));
-            $waktu_berakhir = date('Y-m-d\TH:i', strtotime("+$ujian->jam hour +$ujian->menit minute", $timestamp));
-
-            WaktuUjian::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->update(['waktu_berakhir' => $waktu_berakhir]);
-
-            PgSiswa::insert($soal_pg_siswa);
-            $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
-                ->get();
-        }
-
-        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
-            ->first();
+        $pg_siswa = $this->initPgSiswa($ujian, $siswaId);
+        $waktu_ujian = WaktuUjian::where('kode', $ujian->kode)->where('siswa_id', $siswaId)->first();
 
         return view('siswa.ujian.show_campuran', [
             'title' => 'Ujian Soal Objektif',
@@ -813,15 +682,15 @@ class UjianSiswaController extends Controller
             'menu' => [
                 'menu' => 'ujian',
                 'expanded' => 'ujian',
-                'hide_materi' => $this->hasOngoingUjian(session()->get('id')),
+                'hide_materi' => $this->hasOngoingUjian($siswaId),
             ],
-            'siswa' => Siswa::firstWhere('id', session()->get('id')),
-            'notif_tugas' => $notif_tugas,
-            'notif_materi' => Notifikasi::where('siswa_id', session()->get('id'))->get(),
-            'notif_ujian' => $notif_ujian,
-            'ujian' => $ujian,
-            'pg_siswa' => $pg_siswa,
-            'waktu_ujian' => $waktu_ujian
+            'siswa'        => $this->getSiswa($siswaId),
+            'notif_tugas'  => $notif['notif_tugas'],
+            'notif_materi' => $notif['notif_materi'],
+            'notif_ujian'  => $notif['notif_ujian'],
+            'ujian'        => $ujian,
+            'pg_siswa'     => $pg_siswa,
+            'waktu_ujian'  => $waktu_ujian
         ]);
     }
 
