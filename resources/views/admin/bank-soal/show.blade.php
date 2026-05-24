@@ -45,11 +45,11 @@
                                                             </div>
                                                             <div class="widget-content mt-3">
                                                                 <ol type="A" style="color:#000; margin-left:-20px;">
-                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{{ substr($soal->pg_1, 3) }}</label></li>
-                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{{ substr($soal->pg_2, 3) }}</label></li>
-                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{{ substr($soal->pg_3, 3) }}</label></li>
-                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{{ substr($soal->pg_4, 3) }}</label></li>
-                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{{ substr($soal->pg_5, 3) }}</label></li>
+                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{!! substr($soal->pg_1, 3) !!}</label></li>
+                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{!! substr($soal->pg_2, 3) !!}</label></li>
+                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{!! substr($soal->pg_3, 3) !!}</label></li>
+                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{!! substr($soal->pg_4, 3) !!}</label></li>
+                                                                    <li class="answer-number"><label class="answer-text" style="color:#000;">{!! substr($soal->pg_5, 3) !!}</label></li>
                                                                 </ol>
                                                             </div>
                                                         </div>

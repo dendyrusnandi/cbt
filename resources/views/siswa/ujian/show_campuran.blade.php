@@ -125,13 +125,7 @@
                                                                     <li class="answer-number">
                                                                         <input type="radio" class="soal-pg" data-alternatetype="radio" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->$pg_value, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if($soal->jawaban == substr($soal->detailujian->$pg_value, 0 ,1)) checked @endif/>
                                                                         <label for="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0, 1) }}" class="answer-text" style="color: #000;">
-                                                                            <span>
-                                                                                @if (str_contains($pg_substr, 'https') && (str_contains($pg_substr, '.jpg') || str_contains($pg_substr, '.png')))
-                                                                                    <img src="{{ $pg_substr }}" alt="image" height="200px">
-                                                                                @else
-                                                                                    {{ $pg_substr }}
-                                                                                @endif
-                                                                            </span>
+                                                                            {!! $pg_substr !!}
                                                                         </label>
                                                                     </li>
                                                                 @endforeach
@@ -210,13 +204,7 @@
                                                                     <li class="answer-number">
                                                                         <input class="soal-checkbox soal-checkbox{{ $soal->detailujian->id }}" type="checkbox" data-alternatetype="checkbox" name="{{ $soal->detailujian->id }}" value="{{ substr($soal->detailujian->$pg_value, 0, 1) }}" id="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0 ,1) }}" data-pg_siswa="{{ $soal->id }}" data-noSoal="{{ $no }}" @if(str_contains($soal->jawaban, substr($soal->detailujian->$pg_value, 0 ,1))) checked @endif/>
                                                                         <label for="soal{{ $no }}-{{ substr($soal->detailujian->$pg_value, 0, 1) }}" class="answer-text" style="color: #000;">
-                                                                            <span>
-                                                                                @if (str_contains($pg_substr, 'https') && (str_contains($pg_substr, '.jpg') || str_contains($pg_substr, '.png')))
-                                                                                    <img src="{{ $pg_substr }}" alt="image" height="200px">
-                                                                                @else
-                                                                                    {{ $pg_substr }}
-                                                                                @endif
-                                                                            </span>
+                                                                            {!! $pg_substr !!}
                                                                         </label>
                                                                     </li>
                                                                 @endforeach

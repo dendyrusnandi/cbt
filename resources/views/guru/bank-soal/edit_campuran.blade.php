@@ -81,61 +81,31 @@
                                                 <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required>{{ $soal->soal }}</textarea>
                                             </div>
                                             <div class="row mt-2">
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan A</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">A</span>
-                                                            </div>
-                                                            <input type="text" name="pg_1[]" class="form-control" placeholder="Opsi A" autocomplete="off" required value="{{ str_replace('A. ', '', $soal->pg_1) }}">
-                                                        </div>
+                                                        <textarea name="pg_1[]" class="summernote-pilihan">{!! str_replace('A. ', '', $soal->pg_1) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan B</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">B</span>
-                                                            </div>
-                                                            <input type="text" name="pg_2[]" class="form-control" placeholder="Opsi B" autocomplete="off" required value="{{ str_replace('B. ', '', $soal->pg_2) }}">
-                                                        </div>
+                                                        <textarea name="pg_2[]" class="summernote-pilihan">{!! str_replace('B. ', '', $soal->pg_2) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan C</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">C</span>
-                                                            </div>
-                                                            <input type="text" name="pg_3[]" class="form-control" placeholder="Opsi C" autocomplete="off" required value="{{ str_replace('C. ', '', $soal->pg_3) }}">
-                                                        </div>
+                                                        <textarea name="pg_3[]" class="summernote-pilihan">{!! str_replace('C. ', '', $soal->pg_3) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan D</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">D</span>
-                                                            </div>
-                                                            <input type="text" name="pg_4[]" class="form-control" placeholder="Opsi D" autocomplete="off" required value="{{ str_replace('D. ', '', $soal->pg_4) }}">
-                                                        </div>
+                                                        <textarea name="pg_4[]" class="summernote-pilihan">{!! str_replace('D. ', '', $soal->pg_4) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4 d-none">
-                                                    <div class="form-group">
-                                                        <label for="">Pilihan E</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">E</span>
-                                                            </div>
-                                                            <input value="null" type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                                <input type="hidden" name="pg_5[]" value="">
                                                 <div class="col-lg-4">
                                                     <div class="form-group">
                                                         <label for="">Jawaban</label>
@@ -170,59 +140,34 @@
                                                 <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required>{{ $soal->soal }}</textarea>
                                             </div>
                                             <div class="row mt-2">
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan A</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">A</span>
-                                                            </div>
-                                                            <input type="text" name="pg_1[]" class="form-control" placeholder="Opsi A" autocomplete="off" required value="{{ str_replace('A. ', '', $soal->pg_1) }}">
-                                                        </div>
+                                                        <textarea name="pg_1[]" class="summernote-pilihan">{!! str_replace('A. ', '', $soal->pg_1) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan B</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">B</span>
-                                                            </div>
-                                                            <input type="text" name="pg_2[]" class="form-control" placeholder="Opsi B" autocomplete="off" required value="{{ str_replace('B. ', '', $soal->pg_2) }}">
-                                                        </div>
+                                                        <textarea name="pg_2[]" class="summernote-pilihan">{!! str_replace('B. ', '', $soal->pg_2) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan C</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">C</span>
-                                                            </div>
-                                                            <input type="text" name="pg_3[]" class="form-control" placeholder="Opsi C" autocomplete="off" required value="{{ str_replace('C. ', '', $soal->pg_3) }}">
-                                                        </div>
+                                                        <textarea name="pg_3[]" class="summernote-pilihan">{!! str_replace('C. ', '', $soal->pg_3) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan D</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">D</span>
-                                                            </div>
-                                                            <input type="text" name="pg_4[]" class="form-control" placeholder="Opsi D" autocomplete="off" required value="{{ str_replace('D. ', '', $soal->pg_4) }}">
-                                                        </div>
+                                                        <textarea name="pg_4[]" class="summernote-pilihan">{!! str_replace('D. ', '', $soal->pg_4) !!}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4">
+                                                <div class="col-lg-6">
                                                     <div class="form-group">
                                                         <label for="">Pilihan E</label>
-                                                        <div class="input-group">
-                                                            <div class="input-group-prepend">
-                                                                <span class="input-group-text" id="basic-addon5">E</span>
-                                                            </div>
-                                                            <input type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required value="{{ str_replace('E. ', '', $soal->pg_5) }}">
-                                                        </div>
+                                                        <textarea name="pg_5[]" class="summernote-pilihan">{!! str_replace('E. ', '', $soal->pg_5) !!}</textarea>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4">
@@ -508,6 +453,7 @@
 });
 
 }, 1000);
+            setInterval(() => { $(".summernote-pilihan").summernote({tabsize:2,height:80,toolbar:[["font",["bold","underline","clear"]],["color",["color"]],["insert",["link","picture"]]],callbacks:{onImageUpload:function(files){uploadImage(files[0],this)},onMediaDelete:function(target){deleteImage(target[0].src)}}}); }, 1000);
             var no_soal = "{{ $no_soal }}";
             
             $('.tambah-soal').click(function() {
@@ -530,61 +476,31 @@
                             <textarea name="soal[]" cols="30" rows="2" class="summernote" wrap="hard" required></textarea>
                         </div>
                         <div class="row mt-2">
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="form-group">
                                     <label for="">Pilihan A</label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text" id="basic-addon5">A</span>
-                                        </div>
-                                        <input type="text" name="pg_1[]" class="form-control" placeholder="Opsi A" autocomplete="off" required>
-                                    </div>
+                                    <textarea name="pg_1[]" class="summernote-pilihan"></textarea>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="form-group">
                                     <label for="">Pilihan B</label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text" id="basic-addon5">B</span>
-                                        </div>
-                                        <input type="text" name="pg_2[]" class="form-control" placeholder="Opsi B" autocomplete="off" required>
-                                    </div>
+                                    <textarea name="pg_2[]" class="summernote-pilihan"></textarea>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="form-group">
                                     <label for="">Pilihan C</label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text" id="basic-addon5">C</span>
-                                        </div>
-                                        <input type="text" name="pg_3[]" class="form-control" placeholder="Opsi C" autocomplete="off" required>
-                                    </div>
+                                    <textarea name="pg_3[]" class="summernote-pilihan"></textarea>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="form-group">
                                     <label for="">Pilihan D</label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text" id="basic-addon5">D</span>
-                                        </div>
-                                        <input type="text" name="pg_4[]" class="form-control" placeholder="Opsi D" autocomplete="off" required>
-                                    </div>
+                                    <textarea name="pg_4[]" class="summernote-pilihan"></textarea>
                                 </div>
                             </div>
-                           <div class="col-lg-4 d-none">
-                                <div class="form-group">
-                                    <label for="">Pilihan E</label>
-                                    <div class="input-group">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text" id="basic-addon5">E</span>
-                                        </div>
-                                        <input value="null" type="text" name="pg_5[]" class="form-control" placeholder="Opsi E" autocomplete="off" required>
-                                    </div>
-                                </div>
-                            </div>
+                            <input type="hidden" name="pg_5[]" value="">
                             <div class="col-lg-4">
                                 <div class="form-group">
                                     <label for="">Jawaban</label>
