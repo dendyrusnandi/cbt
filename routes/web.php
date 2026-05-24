@@ -5,6 +5,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminBanksoalController;
+use App\Http\Controllers\AdminMateriController;
+use App\Http\Controllers\AdminTugasController;
 use App\Http\Controllers\BanksoalController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\TugasGuruController;
@@ -102,6 +105,44 @@ Route::get('/admin/relasi_guru/{guru:id}', [AdminController::class, 'relasi_guru
 // ==>Function
 Route::get('/admin/guru_kelas', [AdminController::class, 'guru_kelas'])->name('guru_kelas')->middleware('is_admin');
 Route::get('/admin/guru_mapel', [AdminController::class, 'guru_mapel'])->name('guru_mapel')->middleware('is_admin');
+
+// ============UJIAN
+// ==>Create (harus sebelum {ujian:kode} agar tidak clash)
+Route::get('/admin/ujian/create', [AdminBanksoalController::class, 'create_ujian'])->middleware('is_admin');
+Route::post('/admin/ujian/create', [AdminBanksoalController::class, 'store_ujian'])->middleware('is_admin');
+Route::get('/admin/ujian/create_essay', [AdminBanksoalController::class, 'create_ujian_essay'])->middleware('is_admin');
+Route::post('/admin/ujian/create_essay', [AdminBanksoalController::class, 'store_ujian_essay'])->middleware('is_admin');
+// ==>View
+Route::get('/admin/ujian', [AdminController::class, 'ujian'])->middleware('is_admin');
+Route::get('/admin/ujian/{ujian:kode}', [AdminController::class, 'show_ujian'])->middleware('is_admin');
+Route::get('/admin/ujian_essay/{ujian:kode}', [AdminController::class, 'show_ujian_essay'])->middleware('is_admin');
+// ==>Function
+Route::post('/admin/edit_soal_pg/{id}', [AdminController::class, 'edit_soal_pg'])->middleware('is_admin');
+Route::post('/admin/edit_soal_essay/{id}', [AdminController::class, 'edit_soal_essay'])->middleware('is_admin');
+Route::get('/admin/hapus_ujian/{ujian:kode}', [AdminController::class, 'hapus_ujian'])->middleware('is_admin');
+// ============BANK SOAL ADMIN
+Route::get('/admin/bank_soal', [AdminBanksoalController::class, 'index'])->middleware('is_admin');
+Route::get('/admin/bank_soal/create', [AdminBanksoalController::class, 'create'])->middleware('is_admin');
+Route::post('/admin/bank_soal', [AdminBanksoalController::class, 'store'])->middleware('is_admin');
+Route::get('/admin/bank_soal/{bank_soal:kode}', [AdminBanksoalController::class, 'show'])->middleware('is_admin');
+Route::get('/admin/bank_soal/{bank_soal:kode}/edit', [AdminBanksoalController::class, 'edit'])->middleware('is_admin');
+Route::put('/admin/bank_soal/{bank_soal:kode}', [AdminBanksoalController::class, 'update'])->middleware('is_admin');
+Route::delete('/admin/bank_soal/{bank_soal:kode}', [AdminBanksoalController::class, 'destroy'])->middleware('is_admin');
+Route::get('/admin/bank_soal_essay', [AdminBanksoalController::class, 'create_essay'])->middleware('is_admin');
+Route::post('/admin/bank_soal_essay', [AdminBanksoalController::class, 'store_essay'])->middleware('is_admin');
+Route::get('/admin/bank_soal_essay/{bank_soal:kode}', [AdminBanksoalController::class, 'show_essay'])->middleware('is_admin');
+Route::get('/admin/bank_soal_essay/{bank_soal:kode}/edit', [AdminBanksoalController::class, 'edit_essay'])->middleware('is_admin');
+Route::put('/admin/bank_soal_essay/{bank_soal:kode}', [AdminBanksoalController::class, 'update_essay'])->middleware('is_admin');
+// ============MATERI ADMIN
+Route::resource('/admin/materi', AdminMateriController::class)->middleware('is_admin');
+// ============TUGAS ADMIN
+Route::get('/admin/tugas', [AdminTugasController::class, 'index'])->middleware('is_admin');
+Route::get('/admin/tugas/create', [AdminTugasController::class, 'create'])->middleware('is_admin');
+Route::post('/admin/tugas', [AdminTugasController::class, 'store'])->middleware('is_admin');
+Route::get('/admin/tugas/{tuga:kode}', [AdminTugasController::class, 'show'])->middleware('is_admin');
+Route::get('/admin/tugas/{tuga:kode}/edit', [AdminTugasController::class, 'edit'])->middleware('is_admin');
+Route::put('/admin/tugas/{tuga:kode}', [AdminTugasController::class, 'update'])->middleware('is_admin');
+Route::delete('/admin/tugas/{tuga:kode}', [AdminTugasController::class, 'destroy'])->middleware('is_admin');
 // END::ROUTE ADMIN
 
 

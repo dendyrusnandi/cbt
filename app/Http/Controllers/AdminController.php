@@ -29,6 +29,7 @@ use App\Models\Ujian;
 use App\Models\Userchat;
 use App\Models\WaktuUjian;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
@@ -1013,4 +1014,121 @@ class AdminController extends Controller
             Gurumapel::insert($where);
         }
     }
+
+    // START==UJIAN
+    public function ujian()
+    {
+        return view('admin.ujian.index', [
+            'title' => 'Data Ujian',
+            'plugin' => '
+                <link rel="stylesheet" type="text/css" href="' . url("/assets/cbt") . '/plugins/table/datatable/datatables.css">
+                <link rel="stylesheet" type="text/css" href="' . url("/assets/cbt") . '/plugins/table/datatable/dt-global_style.css">
+                <script src="' . url("/assets/cbt") . '/plugins/table/datatable/datatables.js"></script>
+                <script src="https://cdn.datatables.net/fixedcolumns/4.1.0/js/dataTables.fixedColumns.min.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian',
+                'collapse' => '',
+                'sub' => '',
+            ],
+            'admin' => Admin::firstWhere('id', session()->get('id')),
+            'ujian' => Ujian::with(['guru', 'mapel', 'kelas'])->get(),
+        ]);
+    }
+
+    public function show_ujian(Ujian $ujian)
+    {
+        return view('admin.ujian.show', [
+            'title' => 'Detail Ujian',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian',
+                'collapse' => '',
+                'sub' => '',
+            ],
+            'admin' => Admin::firstWhere('id', session()->get('id')),
+            'ujian' => $ujian,
+        ]);
+    }
+
+    public function show_ujian_essay(Ujian $ujian)
+    {
+        return view('admin.ujian.show-essay', [
+            'title' => 'Detail Ujian Subjektif',
+            'plugin' => '
+                <link href="' . url("/assets") . '/ew/css/style.css" rel="stylesheet" type="text/css" />
+                <script src="' . url("/assets") . '/ew/js/examwizard.js"></script>
+            ',
+            'menu' => [
+                'menu' => 'ujian',
+                'expanded' => 'ujian',
+                'collapse' => '',
+                'sub' => '',
+            ],
+            'admin' => Admin::firstWhere('id', session()->get('id')),
+            'ujian' => $ujian,
+        ]);
+    }
+
+    public function edit_soal_pg(Request $request, $id)
+    {
+        DetailUjian::where('id', $id)->update([
+            'soal'    => $request->soal,
+            'pg_1'    => 'A. ' . $request->pg_1,
+            'pg_2'    => 'B. ' . $request->pg_2,
+            'pg_3'    => 'C. ' . $request->pg_3,
+            'pg_4'    => 'D. ' . $request->pg_4,
+            'pg_5'    => 'E. ' . $request->pg_5,
+            'jawaban' => strtoupper(trim($request->jawaban)),
+        ]);
+
+        Cache::forget("du_{$id}");
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    public function edit_soal_essay(Request $request, $id)
+    {
+        DetailEssay::where('id', $id)->update([
+            'soal'          => $request->soal,
+            'kunci_jawaban' => $request->kunci_jawaban,
+            'bobot'         => $request->bobot ?? 10,
+        ]);
+
+        Cache::forget("de_{$id}");
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    public function hapus_ujian(Ujian $ujian)
+    {
+        WaktuUjian::where('kode', $ujian->kode)->delete();
+
+        if (in_array($ujian->jenis, [0, 11, 12, 13, 14])) {
+            DetailUjian::where('kode', $ujian->kode)->delete();
+            PgSiswa::where('kode', $ujian->kode)->delete();
+        } else {
+            DetailEssay::where('kode', $ujian->kode)->delete();
+            EssaySiswa::where('kode', $ujian->kode)->delete();
+        }
+
+        Ujian::destroy($ujian->id);
+
+        return redirect('/admin/ujian')->with('pesan', "
+            <script>
+                swal({
+                    title: 'Berhasil!',
+                    text: 'ujian berhasil di hapus!',
+                    type: 'success',
+                    padding: '2em'
+                })
+            </script>
+        ");
+    }
+    // END==UJIAN
 }

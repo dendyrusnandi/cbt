@@ -7,7 +7,8 @@
       "Bash(Select-Object FullName)",
       "Bash(Sort-Object FullName)",
       "Bash(php -r \"echo 'read ok';\")",
-      "Bash(Get-Content \"d:\\\\laragon\\\\www\\\\cbt10\\\\storage\\\\logs\\\\laravel.log\" -Tail 50)"
+      "Bash(Get-Content \"d:\\\\laragon\\\\www\\\\cbt10\\\\storage\\\\logs\\\\laravel.log\" -Tail 50)",
+      "PowerShell(ls -Recurse \"d:\\\\laragon\\\\www\\\\cbt10\\\\app\" -Directory | % { $_.Name })"
     ]
   }
 }
