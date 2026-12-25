@@ -83,6 +83,7 @@ spl_autoload_register(function (string $class): void {
 
 // Auth
 Router::get('/', [AuthController::class, 'index'])->name('login');
+Router::get('/fitur', [AuthController::class, 'fitur']);
 Router::get('/install', [AuthController::class, 'install']);
 Router::get('/register', [AuthController::class, 'register'])->name('register');
 Router::get('/recovery', [AuthController::class, 'recovery']);

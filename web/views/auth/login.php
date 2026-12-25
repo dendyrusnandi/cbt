@@ -146,6 +146,50 @@
             transform: translateY(-1px);
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
         }
+        .auth-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            height: 42px;
+            margin-top: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #334155;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .auth-btn-outline:hover {
+            background: #f8fafc;
+            border-color: #2563eb;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .auth-showcase-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .auth-showcase-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
         .auth-links {
             display: flex;
             justify-content: space-between;
@@ -332,6 +376,16 @@
 
                     <button type="submit" class="auth-btn">Masuk</button>
 
+                    <a href="<?= e(url('/fitur')) ?>" class="auth-btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span>Lihat Semua Fitur Sistem</span>
+                    </a>
+
                     <div class="auth-links">
                         <?php if (count($admin) > 0): ?>
                             <span>Belum punya akun? <a href="<?= e(url('/register')) ?>">Daftar</a></span>
@@ -385,6 +439,10 @@
                         </div>
                     </div>
                 </div>
+                <a href="<?= e(url('/fitur')) ?>" class="auth-showcase-btn">
+                    <span>Jelajahi Semua Fitur Lengkap</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
             </div>
         </div>
     </div>

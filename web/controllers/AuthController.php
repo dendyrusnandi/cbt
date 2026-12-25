@@ -20,6 +20,13 @@ class AuthController
         ]);
     }
 
+    public function fitur()
+    {
+        return view('auth.fitur', [
+            'title' => 'Fitur Lengkap — Computer Based Test',
+        ]);
+    }
+
     public function login(Request $request)
     {
         $email = $request->input('email');
