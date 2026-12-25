@@ -1,0 +1,40 @@
+/*
+    @auther: Anees Hikmat
+    @email: aneeshikmat@gmail.com
+*/
+
+/* Hidden class most be use for hide element is examwizerd, usally it's exsists by defualt in bootstrap' */
+.hidden {
+    display: none!important;
+}
+
+/* Disabled class used for disable element is examwizerd, usally it's exsists by defualt in bootstrap' */
+.disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    filter: alpha(opacity=65);
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    opacity: .65;
+}
+
+.pernyataan1 { background-color: #ffe0b2 !important; }
+.pernyataan2 { background-color: #ffb347 !important; }
+.pernyataan3 { background-color: #ffd700 !important; }
+.pernyataan4 { background-color: #ccff00 !important; }
+.pernyataan5 { background-color: #00ffff !important; }
+.pernyataan6 { background-color: #ffffcc !important; }
+.pernyataan7 { background-color: #90ee90 !important; }
+.pernyataan8 { background-color: #add8e6 !important; }
+.pernyataan9 { background-color: #ffc0cb !important; }
+.pernyataan10 { background-color: #e6e6fa !important; }
+.pernyataan11 { background-color: #ffb347 !important; }
+.pernyataan12 { background-color: #ff69b4 !important; }
+.pernyataan13 { background-color: #00ced1 !important; }
+.pernyataan14 { background-color: #d3d3d3 !important; }
+.pernyataan15 { background-color: #f5f5dc !important; }
+.pernyataan16 { background-color: #e6e6fa !important; }
+.pernyataan17 { background-color: #98ff98 !important; }
+.pernyataan18 { background-color: #ffdab9 !important; }
+.pernyataan19 { background-color: #fff8dc !important; }
+.pernyataan20 { background-color: #ffe4e1 !important; }
