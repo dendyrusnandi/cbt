@@ -305,7 +305,14 @@
                 </div>
             </div>
 
-            <!-- Row 3: Monitoring Pelaksanaan Ujian -->
+            <!-- Row 3: Monitoring Pelaksanaan Ujian (DataTables + Filter) -->
+            <?php
+                $optKelasGuru = [];
+                foreach ($ujian_list as $ux) {
+                    if (!empty($ux['nama_kelas'])) $optKelasGuru[$ux['nama_kelas']] = $ux['nama_kelas'];
+                }
+                ksort($optKelasGuru);
+            ?>
             <div class="row">
                 <div class="col-lg-12 mb-4">
                     <div class="cbt-panel">
@@ -313,14 +320,39 @@
                             <h5 class="cbt-panel-title">Monitoring Pelaksanaan Ujian</h5>
                             <a href="<?= e(url('/guru/ujian')) ?>" class="btn btn-sm cbt-quick-btn">Lihat Semua Ujian</a>
                         </div>
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover text-nowrap mb-0">
+                        <?php if (!empty($ujian_list)): ?>
+                            <div class="d-flex flex-wrap align-items-center mb-3" style="gap:8px;">
+                                <select id="flt-guru-jenis" class="form-control form-control-sm" style="width:auto; min-width:140px;">
+                                    <option value="">Semua Jenis</option>
+                                    <?php foreach ($jenisMap as $jmObj): ?>
+                                        <option value="<?= e($jmObj['label']) ?>"><?= e($jmObj['label']) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <select id="flt-guru-kelas" class="form-control form-control-sm" style="width:auto; min-width:145px;">
+                                    <option value="">Semua Kelas</option>
+                                    <?php foreach ($optKelasGuru as $kName): ?>
+                                        <option value="<?= e($kName) ?>"><?= e($kName) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <select id="flt-guru-status" class="form-control form-control-sm" style="width:auto; min-width:155px;">
+                                    <option value="">Semua Status</option>
+                                    <option value="berjalan">Ada Sedang Berjalan</option>
+                                    <option value="expired">Ada Waktu Habis</option>
+                                    <option value="selesai">Ada Sudah Selesai</option>
+                                    <option value="belum">Belum Ada yg Selesai</option>
+                                </select>
+                                <button type="button" id="btn-guru-reset-flt" class="btn btn-sm cbt-quick-btn">Reset Filter</button>
+                            </div>
+                        <?php endif; ?>
+                        <div class="table-responsive" style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
+                            <table id="tbl-guru-monitoring-ujian" class="table table-bordered table-hover text-nowrap mb-0" style="width:100%;">
                                 <thead style="background:#f8fafc;">
                                     <tr class="text-center" style="color:#475569;">
                                         <th>No</th>
                                         <th class="text-left">Nama Ujian</th>
                                         <th>Jenis</th>
                                         <th>Kelas / Mapel</th>
+                                        <th>Tanggal &amp; Jam</th>
                                         <th>Soal</th>
                                         <th>Durasi</th>
                                         <th>Selesai</th>
@@ -334,7 +366,7 @@
                                 <tbody>
                                     <?php if (empty($ujian_list)): ?>
                                         <tr>
-                                            <td colspan="12" class="text-center text-muted py-4">Belum ada ujian yang dibuat.</td>
+                                            <td colspan="13" class="text-center text-muted py-4">Belum ada ujian yang dibuat.</td>
                                         </tr>
                                     <?php else: ?>
                                         <?php $no = 1; foreach ($ujian_list as $u): ?>
@@ -347,11 +379,21 @@
                                                 $blmP = (int) $u['total_belum'];
                                                 $pct = $totP > 0 ? round(($selP / $totP) * 100) : 0;
                                             ?>
-                                            <tr class="text-center">
+                                            <tr class="text-center"
+                                                data-jenis="<?= e($jInfo['label']) ?>"
+                                                data-kelas="<?= e($u['nama_kelas'] ?? '') ?>"
+                                                data-berjalan="<?= $berP ?>"
+                                                data-expired="<?= $expP ?>"
+                                                data-selesai="<?= $selP ?>">
                                                 <td><?= $no++ ?></td>
                                                 <td class="text-left" style="font-weight:600; color:#1e293b;"><?= e($u['nama']) ?></td>
                                                 <td><span class="cbt-pill"><?= e($jInfo['label']) ?></span></td>
                                                 <td><?= e($u['nama_kelas'] ?? '-') ?><br><small class="text-muted"><?= e($u['nama_mapel'] ?? '-') ?></small></td>
+                                                <td>
+                                                    <?php $jdw = format_jadwal_ujian($u['waktu_mulai'] ?? null, $u['waktu_selesai'] ?? null, $u['created_at'] ?? null); ?>
+                                                    <div style="font-weight:600; color:#0f172a; font-size:12.5px;"><?= e($jdw['tanggal']) ?></div>
+                                                    <small class="text-muted" style="font-variant-numeric:tabular-nums;"><?= e($jdw['jam']) ?></small>
+                                                </td>
                                                 <td><strong><?= e($u['jumlah_soal']) ?></strong></td>
                                                 <td><?= e($u['jam']) ?>j <?= e($u['menit']) ?>m</td>
                                                 <td><span class="cbt-pill cbt-pill-primary"><?= $selP ?></span></td>
@@ -473,5 +515,63 @@
     <!--  END CONTENT AREA  -->
 
     <?= session('pesan') ?>
+
+    <?php if (!empty($ujian_list)): ?>
+    <script>
+        $(document).ready(function () {
+            if (!$.fn.DataTable) return;
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tbl-guru-monitoring-ujian') return true;
+                var tr = settings.aoData[dataIndex].nTr;
+                if (!tr) return true;
+
+                var fJenis = $('#flt-guru-jenis').val();
+                var fKelas = $('#flt-guru-kelas').val();
+                var fStatus = $('#flt-guru-status').val();
+
+                if (fJenis && tr.getAttribute('data-jenis') !== fJenis) return false;
+                if (fKelas && tr.getAttribute('data-kelas') !== fKelas) return false;
+                if (fStatus === 'berjalan' && parseInt(tr.getAttribute('data-berjalan'), 10) <= 0) return false;
+                if (fStatus === 'expired' && parseInt(tr.getAttribute('data-expired'), 10) <= 0) return false;
+                if (fStatus === 'selesai' && parseInt(tr.getAttribute('data-selesai'), 10) <= 0) return false;
+                if (fStatus === 'belum' && parseInt(tr.getAttribute('data-selesai'), 10) > 0) return false;
+                return true;
+            });
+
+            var dtGuru = $('#tbl-guru-monitoring-ujian').DataTable({
+                scrollX: true,
+                autoWidth: false,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'Semua']],
+                ordering: true,
+                order: [],
+                columnDefs: [{ orderable: false, targets: [12] }],
+                oLanguage: {
+                    oPaginate: {
+                        sPrevious: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
+                        sNext: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>'
+                    },
+                    sInfo: 'Menampilkan _START_–_END_ dari _TOTAL_ ujian',
+                    sInfoEmpty: 'Tidak ada data ujian',
+                    sInfoFiltered: '(difilter dari _MAX_ total ujian)',
+                    sZeroRecords: 'Tidak ada ujian yang cocok dengan filter/pencarian',
+                    sSearch: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+                    sSearchPlaceholder: 'Cari nama ujian, kelas, mapel...',
+                    sLengthMenu: 'Tampilkan _MENU_'
+                },
+                stripeClasses: []
+            });
+
+            $('#flt-guru-jenis, #flt-guru-kelas, #flt-guru-status').on('change', function () {
+                dtGuru.draw();
+            });
+            $('#btn-guru-reset-flt').on('click', function () {
+                $('#flt-guru-jenis, #flt-guru-kelas, #flt-guru-status').val('');
+                dtGuru.search('').draw();
+            });
+        });
+    </script>
+    <?php endif; ?>
 
 <?php $this->endSection(); ?>

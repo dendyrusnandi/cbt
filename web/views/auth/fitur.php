@@ -26,6 +26,7 @@
             --primary-border: #bfdbfe;
         }
         * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -73,6 +74,19 @@
             justify-content: center;
             color: var(--primary);
         }
+        .ft-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .ft-nav-links a {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .ft-nav-links a:hover { color: var(--ink); }
+        @media (max-width: 767px) { .ft-nav-links { display: none; } }
+
         .ft-btn {
             display: inline-flex;
             align-items: center;
@@ -114,7 +128,7 @@
         .ft-hero {
             background: #ffffff;
             border-bottom: 1px solid var(--border);
-            padding: 46px 0 40px;
+            padding: 44px 0 38px;
             text-align: center;
         }
         .ft-pill {
@@ -126,7 +140,7 @@
             color: var(--primary-hover);
             font-size: 12px;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .ft-hero h1 {
             font-size: 32px;
@@ -139,15 +153,11 @@
             font-size: 14.5px;
             color: var(--muted);
             margin: 0 auto;
-            max-width: 560px;
+            max-width: 580px;
         }
-        @media (max-width: 767px) {
-            .ft-hero h1 { font-size: 24px; }
-        }
+        @media (max-width: 767px) { .ft-hero h1 { font-size: 24px; } }
 
-        .ft-grid-sec {
-            padding: 36px 0 48px;
-        }
+        .ft-grid-sec { padding: 36px 0 20px; }
         .ft-card {
             background: #ffffff;
             border: 1px solid var(--border);
@@ -210,9 +220,254 @@
             flex-shrink: 0;
         }
 
+        /* ==================== DEMO 10 SOAL MATEMATIKA ==================== */
+        .demo-sec {
+            padding: 40px 0 48px;
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+        }
+        .demo-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .demo-head h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+            margin: 4px 0 4px;
+        }
+        .demo-head p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin: 0;
+        }
+        .demo-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+        .demo-tab {
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--body);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .demo-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .demo-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .q-no {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--ink);
+        }
+        .q-no-badge {
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary-border);
+            border-radius: 6px;
+            padding: 2px 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .q-type-pill {
+            background: #f1f5f9;
+            color: var(--body);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 14.5px;
+            color: var(--ink);
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+        .q-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px 0;
+        }
+
+        /* PG / Multi / BS Options */
+        .opt-list {
+            display: grid;
+            gap: 8px;
+        }
+        .opt-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 13.5px;
+            color: var(--body);
+            background: #ffffff;
+        }
+        .opt-item.correct {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #065f46;
+            font-weight: 600;
+        }
+        .opt-key {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .opt-item.correct .opt-key {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
+        }
+        .q-ans-foot {
+            margin-top: 12px;
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--body);
+        }
+
+        /* Matching Preview with Colors & SVG Lines */
+        .dm-match-host {
+            position: relative;
+        }
+        .dm-match-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: visible;
+        }
+        .dm-match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+        @media (max-width: 640px) {
+            .dm-match-grid { grid-template-columns: 1fr; gap: 14px; }
+        }
+        .dm-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .dm-box {
+            position: relative;
+            z-index: 3;
+            padding: 10px 14px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-strong);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        .dm-left { text-align: right; }
+        .dm-p1 { background: #dbeafe; border-color: #2563eb; }
+        .dm-p2 { background: #dcfce7; border-color: #16a34a; }
+        .dm-p3 { background: #fef3c7; border-color: #d97706; }
+        .dm-p4 { background: #f3e8ff; border-color: #9333ea; }
+        .dm-decoy { background: #f8fafc; border-style: dashed; color: #64748b; font-weight: 500; }
+
+        /* Essay Sample Boxes */
+        .essay-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 767px) { .essay-grid { grid-template-columns: 1fr; } }
+        .essay-box {
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .essay-box.ai-box {
+            background: #eff6ff;
+            border-color: var(--primary-border);
+        }
+        .essay-box-lbl {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ai-score-pill {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
         .ft-bottom {
             text-align: center;
-            padding-bottom: 44px;
+            padding: 36px 0 44px;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
         }
         .ft-footer {
             border-top: 1px solid var(--border);
@@ -227,6 +482,7 @@
 
 <body>
     <?php
+        $imgBase = url('/assets/img/soal_mtk');
         $checkSvg = '<span class="ft-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>';
 
         $categories = [
@@ -237,7 +493,7 @@
                     'Pilihan Ganda (PG)',
                     'PG Multiple Choice (Multi Jawaban)',
                     'Benar / Salah',
-                    'Mencocokan Pernyataan + Pengecoh',
+                    'Mencocokan Pernyataan + Garis Penghubung',
                     'Essai Subjektif',
                     'Ujian Campuran 5-in-1 (Objektif + Essai dalam 1 Lembar)',
                     'Acak Urutan Soal',
@@ -338,6 +594,11 @@
                 <span>Computer Based Test</span>
             </a>
 
+            <div class="ft-nav-links">
+                <a href="#daftar-fitur">Daftar Fitur</a>
+                <a href="#contoh-soal">Contoh 10 Soal Matematika</a>
+            </div>
+
             <a href="<?= e(url('/')) ?>" class="ft-btn ft-btn-primary">
                 <span>Masuk ke Login</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -347,13 +608,14 @@
 
     <header class="ft-hero">
         <div class="ft-wrap">
-            <div class="ft-pill">Daftar Fitur Sistem</div>
+            <div class="ft-pill">Daftar Fitur &amp; Contoh Soal</div>
             <h1>Fitur Lengkap Computer Based Test</h1>
-            <p>Ringkasan seluruh fungsi utama yang tersedia untuk Admin, Guru, dan Siswa.</p>
+            <p>Ringkasan seluruh fungsi sistem beserta contoh tampilan 10 soal Matematika (PG, Multi PG, Benar/Salah, Mencocokan bergaris, &amp; Essai AI bergambar).</p>
         </div>
     </header>
 
-    <main class="ft-grid-sec">
+    <!-- Daftar Fitur Ringkas -->
+    <section id="daftar-fitur" class="ft-grid-sec">
         <div class="ft-wrap">
             <div class="row">
                 <?php foreach ($categories as $cat): ?>
@@ -373,7 +635,245 @@
                 <?php endforeach; ?>
             </div>
         </div>
-    </main>
+    </section>
+
+    <!-- Contoh 10 Soal Matematika (Semua 5 Format + Gambar + Garis Mencocokan + Essai AI) -->
+    <section id="contoh-soal" class="demo-sec">
+        <div class="ft-wrap">
+            <div class="demo-head">
+                <div>
+                    <div class="ft-pill" style="margin-bottom:6px;">Contoh Tampilan Ujian 5-in-1</div>
+                    <h2>Contoh 10 Soal Matematika (Semua Format)</h2>
+                    <p>Dilengkapi gambar diagram, kunci jawaban, garis penghubung soal mencocokan, serta contoh jawaban &amp; penilaian essai otomatis AI.</p>
+                </div>
+            </div>
+
+            <div class="demo-tabs" id="demoTabs">
+                <button type="button" class="demo-tab active" data-filter="all">Semua (10)</button>
+                <button type="button" class="demo-tab" data-filter="pg">Pilihan Ganda (2)</button>
+                <button type="button" class="demo-tab" data-filter="multi">Multi PG (2)</button>
+                <button type="button" class="demo-tab" data-filter="bs">Benar / Salah (1)</button>
+                <button type="button" class="demo-tab" data-filter="match">Mencocokan + Garis (2)</button>
+                <button type="button" class="demo-tab" data-filter="essay">Essai + Gambar + AI (3)</button>
+            </div>
+
+            <!-- SOAL 1: PG Bergambar -->
+            <div class="q-card" data-cat="pg">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 1</span> Segitiga Pythagoras</div>
+                    <span class="q-type-pill">Pilihan Ganda</span>
+                </div>
+                <div class="q-text">
+                    Perhatikan segitiga siku-siku ABC berikut! Jika panjang sisi alas <strong>a = 6 cm</strong> dan tinggi <strong>b = 8 cm</strong>, maka panjang sisi miring <strong>c</strong> adalah ...
+                    <img src="<?= e($imgBase . '/segitiga_pythagoras.svg') ?>" alt="Segitiga Pythagoras" class="q-img" style="max-width:340px;">
+                </div>
+                <div class="opt-list">
+                    <div class="opt-item"><span class="opt-key">A</span> 9 cm</div>
+                    <div class="opt-item correct"><span class="opt-key">B</span> 10 cm &nbsp; &#10003; Jawaban Benar</div>
+                    <div class="opt-item"><span class="opt-key">C</span> 12 cm</div>
+                    <div class="opt-item"><span class="opt-key">D</span> 14 cm</div>
+                </div>
+                <div class="q-ans-foot"><strong>Kunci:</strong> B &middot; <strong>Pembahasan singkat:</strong> c = &radic;(6&sup2; + 8&sup2;) = &radic;(36 + 64) = &radic;100 = 10 cm.</div>
+            </div>
+
+            <!-- SOAL 2: PG -->
+            <div class="q-card" data-cat="pg">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 2</span> Operasi Hitung Campuran</div>
+                    <span class="q-type-pill">Pilihan Ganda</span>
+                </div>
+                <div class="q-text">Hasil dari <strong>3&sup2; + 4 &times; 5 &minus; &radic;49</strong> adalah ...</div>
+                <div class="opt-list">
+                    <div class="opt-item"><span class="opt-key">A</span> 20</div>
+                    <div class="opt-item"><span class="opt-key">B</span> 21</div>
+                    <div class="opt-item correct"><span class="opt-key">C</span> 22 &nbsp; &#10003; Jawaban Benar</div>
+                    <div class="opt-item"><span class="opt-key">D</span> 24</div>
+                </div>
+                <div class="q-ans-foot"><strong>Kunci:</strong> C &middot; 9 + 20 &minus; 7 = 22.</div>
+            </div>
+
+            <!-- SOAL 3: Multi PG -->
+            <div class="q-card" data-cat="multi">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 3</span> Bilangan Prima</div>
+                    <span class="q-type-pill">PG Multiple Choice (Multi Jawaban)</span>
+                </div>
+                <div class="q-text">Pilihlah <strong>semua bilangan prima</strong> dari pilihan berikut ini!</div>
+                <div class="opt-list">
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> A. 2</div>
+                    <div class="opt-item"><span class="opt-key">B</span> B. 9</div>
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> C. 11</div>
+                    <div class="opt-item"><span class="opt-key">D</span> D. 15</div>
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> E. 17</div>
+                </div>
+                <div class="q-ans-foot"><strong>Kunci Jawaban:</strong> A, C, E (lebih dari satu pilihan benar).</div>
+            </div>
+
+            <!-- SOAL 4: Multi PG -->
+            <div class="q-card" data-cat="multi">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 4</span> Sifat Bangun Persegi</div>
+                    <span class="q-type-pill">PG Multiple Choice (Multi Jawaban)</span>
+                </div>
+                <div class="q-text">Manakah pernyataan yang merupakan <strong>sifat bangun persegi</strong>?</div>
+                <div class="opt-list">
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> A. Keempat sisinya sama panjang</div>
+                    <div class="opt-item"><span class="opt-key">B</span> B. Memiliki 3 buah sudut</div>
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> C. Semua sudutnya siku-siku (90&deg;)</div>
+                    <div class="opt-item correct"><span class="opt-key">&#10003;</span> D. Diagonalnya saling berpotongan tegak lurus</div>
+                </div>
+                <div class="q-ans-foot"><strong>Kunci Jawaban:</strong> A, C, D.</div>
+            </div>
+
+            <!-- SOAL 5: Benar / Salah -->
+            <div class="q-card" data-cat="bs">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 5</span> Sudut Dalam Segitiga</div>
+                    <span class="q-type-pill">Benar / Salah</span>
+                </div>
+                <div class="q-text">Jumlah ketiga sudut dalam pada setiap segitiga selalu sama dengan <strong>180&deg;</strong>.</div>
+                <div class="opt-list" style="grid-template-columns: 1fr 1fr;">
+                    <div class="opt-item correct"><span class="opt-key">B</span> Benar &nbsp; &#10003;</div>
+                    <div class="opt-item"><span class="opt-key">S</span> Salah</div>
+                </div>
+                <div class="q-ans-foot"><strong>Kunci Jawaban:</strong> Benar (B).</div>
+            </div>
+
+            <!-- SOAL 6: Mencocokan Pernyataan 1 (dengan Garis SVG Berwarna!) -->
+            <div class="q-card" data-cat="match">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 6</span> Bangun Datar &amp; Rumus Luas</div>
+                    <span class="q-type-pill">Mencocokan Pernyataan &middot; 4 Pasangan + Pengecoh</span>
+                </div>
+                <div class="q-text">Pasangkan <strong>nama bangun datar</strong> di kolom kiri dengan <strong>rumus luasnya</strong> di kolom kanan!</div>
+                <div class="dm-match-host" data-match-demo="1">
+                    <div class="dm-match-grid">
+                        <div class="dm-col">
+                            <div class="dm-box dm-left dm-p1" data-pair="1" data-side="L">Persegi</div>
+                            <div class="dm-box dm-left dm-p2" data-pair="2" data-side="L">Persegi Panjang</div>
+                            <div class="dm-box dm-left dm-p3" data-pair="3" data-side="L">Segitiga</div>
+                            <div class="dm-box dm-left dm-p4" data-pair="4" data-side="L">Lingkaran</div>
+                        </div>
+                        <div class="dm-col">
+                            <div class="dm-box dm-p3" data-pair="3" data-side="R">&frac12; &times; a &times; t</div>
+                            <div class="dm-box dm-p1" data-pair="1" data-side="R">s &times; s</div>
+                            <div class="dm-box dm-p4" data-pair="4" data-side="R">&pi; &times; r&sup2;</div>
+                            <div class="dm-box dm-p2" data-pair="2" data-side="R">p &times; l</div>
+                            <div class="dm-box dm-decoy">4 &times; s &nbsp; <em>(Pengecoh)</em></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="q-ans-foot"><strong>Pasangan Benar:</strong> Persegi &rarr; s &times; s &middot; Persegi Panjang &rarr; p &times; l &middot; Segitiga &rarr; &frac12; &times; a &times; t &middot; Lingkaran &rarr; &pi; &times; r&sup2;.</div>
+            </div>
+
+            <!-- SOAL 7: Mencocokan Pernyataan 2 (dengan Garis SVG Berwarna!) -->
+            <div class="q-card" data-cat="match">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 7</span> Akar &amp; Perpangkatan</div>
+                    <span class="q-type-pill">Mencocokan Pernyataan &middot; 4 Pasangan + Pengecoh</span>
+                </div>
+                <div class="q-text">Pasangkan <strong>operasi hitung akar &amp; pangkat</strong> di kolom kiri dengan <strong>hasil yang tepat</strong> di kolom kanan!</div>
+                <div class="dm-match-host" data-match-demo="2">
+                    <div class="dm-match-grid">
+                        <div class="dm-col">
+                            <div class="dm-box dm-left dm-p1" data-pair="1" data-side="L">&radic;144</div>
+                            <div class="dm-box dm-left dm-p2" data-pair="2" data-side="L">5&sup3;</div>
+                            <div class="dm-box dm-left dm-p3" data-pair="3" data-side="L">&radic;225</div>
+                            <div class="dm-box dm-left dm-p4" data-pair="4" data-side="L">2&#8310;</div>
+                        </div>
+                        <div class="dm-col">
+                            <div class="dm-box dm-p2" data-pair="2" data-side="R">125</div>
+                            <div class="dm-box dm-p4" data-pair="4" data-side="R">64</div>
+                            <div class="dm-box dm-p1" data-pair="1" data-side="R">12</div>
+                            <div class="dm-box dm-p3" data-pair="3" data-side="R">15</div>
+                            <div class="dm-box dm-decoy">36 &nbsp; <em>(Pengecoh)</em></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="q-ans-foot"><strong>Pasangan Benar:</strong> &radic;144 &rarr; 12 &middot; 5&sup3; &rarr; 125 &middot; &radic;225 &rarr; 15 &middot; 2&#8310; &rarr; 64.</div>
+            </div>
+
+            <!-- SOAL 8: Essai 1 Bergambar + Contoh Jawaban & Nilai AI -->
+            <div class="q-card" data-cat="essay">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 8</span> Lingkaran &amp; Juring 90&deg;</div>
+                    <span class="q-type-pill">Essai Subjektif &middot; Bobot 10 &middot; Penilaian AI</span>
+                </div>
+                <div class="q-text">
+                    Perhatikan gambar lingkaran di bawah ini! Hitunglah <strong>luas lingkaran penuh</strong> dan <strong>luas juring yang diarsir (90&deg;)</strong> dengan &pi; = 22/7, tuliskan langkah pengerjaannya!
+                    <img src="<?= e($imgBase . '/esai1_lingkaran.svg') ?>" alt="Lingkaran Juring 90 Derajat" class="q-img" style="max-width:350px;">
+                </div>
+                <div class="essay-grid">
+                    <div class="essay-box">
+                        <div class="essay-box-lbl"><span>Contoh Jawaban Siswa</span></div>
+                        Luas lingkaran = 22/7 &times; 14 &times; 14 = 616 cm&sup2;.<br>
+                        Luas juring 90&deg; = (90/360) &times; 616 = &frac14; &times; 616 = 154 cm&sup2;.
+                    </div>
+                    <div class="essay-box ai-box">
+                        <div class="essay-box-lbl">
+                            <span>Hasil Penilaian Otomatis AI</span>
+                            <span class="ai-score-pill">10 / 10</span>
+                        </div>
+                        <strong>Catatan AI:</strong> Rumus, langkah substitusi r = 14 cm, luas lingkaran (616 cm&sup2;), dan luas juring 90&deg; (154 cm&sup2;) semuanya tepat dan lengkap.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 9: Essai 2 Bergambar + Contoh Jawaban & Nilai AI -->
+            <div class="q-card" data-cat="essay">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 9</span> Volume &amp; Luas Permukaan Balok</div>
+                    <span class="q-type-pill">Essai Subjektif &middot; Bobot 10 &middot; Penilaian AI</span>
+                </div>
+                <div class="q-text">
+                    Perhatikan gambar balok dengan panjang <strong>12 cm</strong>, lebar <strong>8 cm</strong>, dan tinggi <strong>5 cm</strong>. Hitunglah <strong>volume balok</strong> dan <strong>luas permukaan balok</strong> tersebut!
+                    <img src="<?= e($imgBase . '/esai2_balok.svg') ?>" alt="Balok 12x8x5" class="q-img" style="max-width:360px;">
+                </div>
+                <div class="essay-grid">
+                    <div class="essay-box">
+                        <div class="essay-box-lbl"><span>Contoh Jawaban Siswa</span></div>
+                        Volume = 12 &times; 8 &times; 5 = 480 cm&sup3;.<br>
+                        Luas permukaan = 2 &times; (12&times;8 + 12&times;5 + 8&times;5) = 2 &times; 196 = 392 cm&sup2;.
+                    </div>
+                    <div class="essay-box ai-box">
+                        <div class="essay-box-lbl">
+                            <span>Hasil Penilaian Otomatis AI</span>
+                            <span class="ai-score-pill">10 / 10</span>
+                        </div>
+                        <strong>Catatan AI:</strong> Perhitungan volume (480 cm&sup3;) dan luas permukaan (392 cm&sup2;) benar sesuai kunci referensi.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 10: Essai 3 Bergambar + Contoh Jawaban & Nilai AI -->
+            <div class="q-card" data-cat="essay">
+                <div class="q-top">
+                    <div class="q-no"><span class="q-no-badge">Soal 10</span> Diagram Batang (Modus &amp; Mean)</div>
+                    <span class="q-type-pill">Essai Subjektif &middot; Bobot 10 &middot; Penilaian AI</span>
+                </div>
+                <div class="q-text">
+                    Perhatikan diagram batang nilai ulangan Matematika berikut! Tentukan <strong>jumlah seluruh siswa</strong>, <strong>modus</strong>, dan <strong>nilai rata-rata (mean)</strong> kelas tersebut!
+                    <img src="<?= e($imgBase . '/esai4_diagram_batang.svg') ?>" alt="Diagram Batang Nilai" class="q-img" style="max-width:390px;">
+                </div>
+                <div class="essay-grid">
+                    <div class="essay-box">
+                        <div class="essay-box-lbl"><span>Contoh Jawaban Siswa</span></div>
+                        Jumlah siswa = 4 + 8 + 5 + 3 = 20 siswa.<br>
+                        Modus = 80 (paling banyak, 8 siswa).<br>
+                        Rata-rata = (280 + 640 + 450 + 300) / 20 = 1670 / 20 = 83,5.
+                    </div>
+                    <div class="essay-box ai-box">
+                        <div class="essay-box-lbl">
+                            <span>Hasil Penilaian Otomatis AI</span>
+                            <span class="ai-score-pill">10 / 10</span>
+                        </div>
+                        <strong>Catatan AI:</strong> Ketiga komponen (jumlah 20 siswa, modus 80, dan mean 83,5) dijawab benar beserta cara hitung yang jelas.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
 
     <div class="ft-bottom">
         <div class="ft-wrap d-inline-flex flex-wrap justify-content-center" style="gap:10px;">
@@ -387,6 +887,81 @@
             &copy; <?= date('Y') ?> Computer Based Test &middot; All Rights Reserved.
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var COLORS = ['#2563eb', '#16a34a', '#d97706', '#9333ea'];
+
+            function drawDemoMatchLines() {
+                document.querySelectorAll('.dm-match-host').forEach(function (host) {
+                    if (host.offsetParent === null) return;
+                    var svg = host.querySelector('svg.dm-match-svg');
+                    if (!svg) {
+                        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'dm-match-svg');
+                        host.insertBefore(svg, host.firstChild);
+                    }
+                    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+                    var hRect = host.getBoundingClientRect();
+                    if (hRect.width <= 0) return;
+
+                    for (var k = 1; k <= 4; k++) {
+                        var leftEl = host.querySelector('[data-pair="' + k + '"][data-side="L"]');
+                        var rightEl = host.querySelector('[data-pair="' + k + '"][data-side="R"]');
+                        if (!leftEl || !rightEl) continue;
+
+                        var rL = leftEl.getBoundingClientRect();
+                        var rR = rightEl.getBoundingClientRect();
+                        if (rR.left < rL.right - 10) continue; // stacked on mobile
+
+                        var x1 = rL.right - hRect.left;
+                        var y1 = (rL.top + rL.height / 2) - hRect.top;
+                        var x2 = rR.left - hRect.left;
+                        var y2 = (rR.top + rR.height / 2) - hRect.top;
+                        var dx = Math.max(24, (x2 - x1) * 0.5);
+                        var col = COLORS[k - 1];
+
+                        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' C ' + (x1 + dx) + ' ' + y1 + ', ' + (x2 - dx) + ' ' + y2 + ', ' + x2 + ' ' + y2);
+                        path.setAttribute('fill', 'none');
+                        path.setAttribute('stroke', col);
+                        path.setAttribute('stroke-width', '2.5');
+                        path.setAttribute('stroke-linecap', 'round');
+                        svg.appendChild(path);
+
+                        [ [x1, y1], [x2, y2] ].forEach(function (pt) {
+                            var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                            c.setAttribute('cx', pt[0]);
+                            c.setAttribute('cy', pt[1]);
+                            c.setAttribute('r', '4.5');
+                            c.setAttribute('fill', col);
+                            c.setAttribute('stroke', '#ffffff');
+                            c.setAttribute('stroke-width', '1.5');
+                            svg.appendChild(c);
+                        });
+                    }
+                });
+            }
+
+            // Category filter tabs
+            document.querySelectorAll('.demo-tab').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.demo-tab').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    var f = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.q-card').forEach(function (card) {
+                        card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+                    });
+                    setTimeout(drawDemoMatchLines, 30);
+                });
+            });
+
+            window.addEventListener('load', drawDemoMatchLines);
+            window.addEventListener('resize', drawDemoMatchLines);
+            setTimeout(drawDemoMatchLines, 120);
+        })();
+    </script>
 </body>
 
 </html>

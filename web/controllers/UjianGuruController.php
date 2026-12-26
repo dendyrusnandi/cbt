@@ -127,6 +127,10 @@ class UjianGuruController
 
         $waktu = $this->notifyAndPrepareWaktu($siswa, $kode, (string) $request->nama, $request->jam, $request->menit);
 
+        $waktuMulai = !empty($request->waktu_mulai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_mulai)) : null;
+        $waktuSelesai = !empty($request->waktu_selesai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_selesai)) : null;
+        $nowSql = date('Y-m-d H:i:s');
+
         Ujian::insert([
             'kode' => $kode,
             'nama' => $request->nama,
@@ -137,6 +141,10 @@ class UjianGuruController
             'jam' => $request->jam,
             'menit' => $request->menit,
             'acak' => $request->acak,
+            'waktu_mulai' => $waktuMulai,
+            'waktu_selesai' => $waktuSelesai,
+            'created_at' => $nowSql,
+            'updated_at' => $nowSql,
         ]);
         if (!empty($detail)) DetailUjian::insert($detail);
         if (!empty($waktu)) WaktuUjian::insert($waktu);
@@ -314,6 +322,10 @@ class UjianGuruController
 
         $waktu = $this->notifyAndPrepareWaktu($siswa, $kode, (string) $request->nama, $request->jam, $request->menit);
 
+        $waktuMulai = !empty($request->waktu_mulai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_mulai)) : null;
+        $waktuSelesai = !empty($request->waktu_selesai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_selesai)) : null;
+        $nowSql = date('Y-m-d H:i:s');
+
         Ujian::insert([
             'kode' => $kode,
             'nama' => $request->nama,
@@ -323,6 +335,10 @@ class UjianGuruController
             'mapel_id' => $request->mapel,
             'jam' => $request->jam,
             'menit' => $request->menit,
+            'waktu_mulai' => $waktuMulai,
+            'waktu_selesai' => $waktuSelesai,
+            'created_at' => $nowSql,
+            'updated_at' => $nowSql,
         ]);
         if (!empty($detail)) DetailEssay::insert($detail);
         if (!empty($waktu)) WaktuUjian::insert($waktu);
@@ -1042,6 +1058,10 @@ class UjianGuruController
         $detail = BanksoalController::buildCampuranRows($request, $kode);
         $waktu = $this->notifyAndPrepareWaktu($siswa, $kode, (string) $request->nama, $request->jam, $request->menit);
 
+        $waktuMulai = !empty($request->waktu_mulai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_mulai)) : null;
+        $waktuSelesai = !empty($request->waktu_selesai) ? date('Y-m-d H:i:s', strtotime((string) $request->waktu_selesai)) : null;
+        $nowSql = date('Y-m-d H:i:s');
+
         Ujian::insert([
             'kode' => $kode,
             'nama' => $request->nama,
@@ -1052,6 +1072,10 @@ class UjianGuruController
             'jam' => $request->jam,
             'menit' => $request->menit,
             'acak' => $request->acak,
+            'waktu_mulai' => $waktuMulai,
+            'waktu_selesai' => $waktuSelesai,
+            'created_at' => $nowSql,
+            'updated_at' => $nowSql,
         ]);
         if (!empty($detail)) DetailUjian::insert($detail);
         if (!empty($waktu)) WaktuUjian::insert($waktu);

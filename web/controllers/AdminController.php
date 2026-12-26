@@ -86,7 +86,10 @@ class AdminController
                 <link href="' . url('/assets/cbt') . '/assets/css/dashboard/dash_1.css" rel="stylesheet" type="text/css" />
                 <link href="' . url('/assets/cbt') . '/assets/css/dashboard/dash_2.css" rel="stylesheet" type="text/css" />
                 <link href="' . url('/assets/cbt') . '/assets/css/elements/infobox.css" rel="stylesheet" type="text/css" />
+                <link rel="stylesheet" type="text/css" href="' . url('/assets/cbt') . '/plugins/table/datatable/datatables.css">
+                <link rel="stylesheet" type="text/css" href="' . url('/assets/cbt') . '/plugins/table/datatable/dt-global_style.css">
                 <script src="' . url('/assets/cbt') . '/assets/js/dashboard/dash_1.js"></script>
+                <script src="' . url('/assets/cbt') . '/plugins/table/datatable/datatables.js"></script>
             ',
             'menu' => [
                 'menu' => 'dashboard',

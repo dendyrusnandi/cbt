@@ -45,18 +45,9 @@
                                                         <small class="text-muted"><?= e($exam->kelas ? $exam->kelas->nama_kelas : '-') ?></small>
                                                     </td>
                                                     <td>
-                                                        <?php if (!empty($exam->waktu_mulai) || !empty($exam->waktu_selesai)): ?>
-                                                            <small>
-                                                                <?php if (!empty($exam->waktu_mulai)): ?>
-                                                                    Buka: <?= e(date('d/m/Y H:i', strtotime((string) $exam->waktu_mulai))) ?><br>
-                                                                <?php endif; ?>
-                                                                <?php if (!empty($exam->waktu_selesai)): ?>
-                                                                    Tutup: <?= e(date('d/m/Y H:i', strtotime((string) $exam->waktu_selesai))) ?>
-                                                                <?php endif; ?>
-                                                            </small>
-                                                        <?php else: ?>
-                                                            <small class="text-muted">Bebas / Aktif</small>
-                                                        <?php endif; ?>
+                                                        <?php $jdw = format_jadwal_ujian($exam->waktu_mulai ?? null, $exam->waktu_selesai ?? null, $exam->created_at ?? null); ?>
+                                                        <div style="font-weight:600; color:#0f172a; font-size:12.5px;"><?= e($jdw['tanggal']) ?></div>
+                                                        <small class="text-muted" style="font-variant-numeric:tabular-nums;"><?= e($jdw['jam']) ?></small>
                                                     </td>
                                                     <td>
                                                         <?php if (!$sched['allowed']): ?>

@@ -48,18 +48,30 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-3">
                                         <div class="form-group">
                                             <label for="">Waktu Jam</label>
                                             <input type="number" name="jam" class="form-control" value="0"
                                                 required>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-3">
                                         <div class="form-group">
                                             <label for="">Waktu Menit</label>
                                             <input type="number" name="menit" class="form-control" value="0"
                                                 required>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            <label for="">Tanggal &amp; Jam Mulai <small class="text-muted">(opsional)</small></label>
+                                            <input type="datetime-local" name="waktu_mulai" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            <label for="">Tanggal &amp; Jam Selesai <small class="text-muted">(opsional)</small></label>
+                                            <input type="datetime-local" name="waktu_selesai" class="form-control">
                                         </div>
                                     </div>
                                 </div>

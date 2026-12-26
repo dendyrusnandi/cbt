@@ -95,7 +95,7 @@
 </div>
 <?php endif; ?>
 
-<script src="<?= e(url('/assets/ew/js/cbt-exam-guard.js')) ?>"></script>
+<script src="<?= e(url('/assets/ew/js/cbt-exam-guard.js?v=2')) ?>"></script>
 <script>
     $(document).ready(function () {
         CbtExamGuard.init({

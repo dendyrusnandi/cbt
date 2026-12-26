@@ -262,6 +262,68 @@ function ujian_has_campuran_essay(Ujian $ujian): bool
 }
 
 /**
+ * Format exam schedule (date & time) clearly in Indonesian for Siswa, Guru, and Admin dashboards.
+ * Returns ['tanggal' => string, 'jam' => string, 'is_scheduled' => bool]
+ */
+function format_jadwal_ujian($waktuMulai, $waktuSelesai, $createdAt = null): array
+{
+    $bulan = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $fmtDate = function (int $ts) use ($bulan): string {
+        return date('d', $ts) . ' ' . $bulan[(int) date('n', $ts)] . ' ' . date('Y', $ts);
+    };
+
+    $mulaiTs = !empty($waktuMulai) ? strtotime((string) $waktuMulai) : false;
+    $selesaiTs = !empty($waktuSelesai) ? strtotime((string) $waktuSelesai) : false;
+
+    if ($mulaiTs && $selesaiTs) {
+        if (date('Y-m-d', $mulaiTs) === date('Y-m-d', $selesaiTs)) {
+            return [
+                'tanggal' => $fmtDate($mulaiTs),
+                'jam' => date('H:i', $mulaiTs) . ' – ' . date('H:i', $selesaiTs) . ' WIB',
+                'is_scheduled' => true,
+            ];
+        }
+        return [
+            'tanggal' => $fmtDate($mulaiTs) . ' – ' . $fmtDate($selesaiTs),
+            'jam' => date('H:i', $mulaiTs) . ' – ' . date('H:i', $selesaiTs) . ' WIB',
+            'is_scheduled' => true,
+        ];
+    }
+
+    if ($mulaiTs) {
+        return [
+            'tanggal' => 'Mulai ' . $fmtDate($mulaiTs),
+            'jam' => date('H:i', $mulaiTs) . ' WIB',
+            'is_scheduled' => true,
+        ];
+    }
+
+    if ($selesaiTs) {
+        return [
+            'tanggal' => 'Sampai ' . $fmtDate($selesaiTs),
+            'jam' => date('H:i', $selesaiTs) . ' WIB',
+            'is_scheduled' => true,
+        ];
+    }
+
+    $createdStr = ($createdAt instanceof DateTimeHelper) ? (string) $createdAt : (string) ($createdAt ?? '');
+    $createdTs = trim($createdStr) !== '' ? strtotime($createdStr) : false;
+    if ($createdTs) {
+        return [
+            'tanggal' => $fmtDate($createdTs),
+            'jam' => date('H:i', $createdTs) . ' WIB (Bebas)',
+            'is_scheduled' => false,
+        ];
+    }
+
+    return [
+        'tanggal' => 'Jadwal Bebas',
+        'jam' => 'Aktif',
+        'is_scheduled' => false,
+    ];
+}
+
+/**
  * Eager-load all relations on an Ujian (detailujian/detailessay, waktuujian, siswa, pgsiswa/essaysiswa)
  * in 4 SQL queries instead of 15,000+ N+1 queries at 300 students.
  */

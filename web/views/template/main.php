@@ -46,7 +46,7 @@
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
     <script src="<?= e(url('/assets/cbt')) ?>/assets/js/scrollspyNav.js"></script>
     <!-- UI/UX PRO MAX THEME -->
-    <link href="<?= e(url('/assets/cbt')) ?>/assets/css/cbt-pro-max.css?v=4" rel="stylesheet" type="text/css" />
+    <link href="<?= e(url('/assets/cbt')) ?>/assets/css/cbt-pro-max.css?v=5" rel="stylesheet" type="text/css" />
 
 </head>
 
@@ -266,6 +266,7 @@
             setInterval(updateClock, 1000);
         })();
     </script>
+    <script src="<?= e(url('/assets/ew/js/cbt-matching-lines.js?v=1')) ?>"></script>
 </body>
 
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>

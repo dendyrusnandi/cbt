@@ -398,16 +398,31 @@
 
         setupCountdownAutoSubmit: function () {
             var self = this;
+            var lastRendered = '';
+
+            // Stop any legacy ew-*.php countdown interval (global var `x`) so it never fights this timer and causes flicker
+            function killLegacyTimer() {
+                try {
+                    if (typeof window.x !== 'undefined' && window.x !== null) {
+                        clearInterval(window.x);
+                        window.x = null;
+                    }
+                } catch (e) {}
+            }
 
             function formatTwo(n) {
                 return n < 10 ? '0' + n : '' + n;
             }
 
             function tick() {
+                killLegacyTimer();
                 var diff = self.endTimestamp - Date.now();
                 var el = document.querySelector('.jam_skrng');
                 if (diff <= 0) {
-                    if (el) el.innerHTML = '00 : 00 : 00';
+                    if (el && lastRendered !== '00 : 00 : 00') {
+                        el.textContent = '00 : 00 : 00';
+                        lastRendered = '00 : 00 : 00';
+                    }
                     $('.timer-check').removeClass('hidden');
                     $('.ragu-container').addClass('hidden');
                     if (!self.autoSubmitted) {
@@ -418,13 +433,16 @@
                 var h = Math.floor(diff / 3600000);
                 var m = Math.floor((diff % 3600000) / 60000);
                 var s = Math.floor((diff % 60000) / 1000);
-                if (el) {
-                    el.innerHTML = formatTwo(h) + ' : ' + formatTwo(m) + ' : ' + formatTwo(s);
+                var txt = formatTwo(h) + ' : ' + formatTwo(m) + ' : ' + formatTwo(s);
+                if (el && txt !== lastRendered) {
+                    el.textContent = txt;
+                    lastRendered = txt;
                 }
             }
 
+            killLegacyTimer();
             tick();
-            this.countdownTimer = setInterval(tick, 500);
+            this.countdownTimer = setInterval(tick, 1000);
         },
 
         triggerAutoSubmit: function (reasonText) {

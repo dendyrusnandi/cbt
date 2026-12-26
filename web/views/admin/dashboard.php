@@ -386,7 +386,17 @@
                 </div>
             </div>
 
-            <!-- Row 4: Monitoring Semua Ujian (Full Width) -->
+            <!-- Row 4: Monitoring Semua Ujian (Full Width + DataTables + Filter) -->
+            <?php
+                $optKelasAdmin = [];
+                $optGuruAdmin = [];
+                foreach ($ujian_list as $ux) {
+                    if (!empty($ux['nama_kelas'])) $optKelasAdmin[$ux['nama_kelas']] = $ux['nama_kelas'];
+                    if (!empty($ux['nama_guru'])) $optGuruAdmin[$ux['nama_guru']] = $ux['nama_guru'];
+                }
+                ksort($optKelasAdmin);
+                ksort($optGuruAdmin);
+            ?>
             <div class="row">
                 <div class="col-12 mb-4">
                     <div class="cbt-panel">
@@ -394,13 +404,44 @@
                             <h6 class="cbt-panel-title">Monitoring Semua Ujian</h6>
                             <a href="<?= e(url('/admin/ujian')) ?>" class="btn btn-sm cbt-quick-btn">Kelola Ujian</a>
                         </div>
+                        <?php if (!empty($ujian_list)): ?>
+                            <div class="d-flex flex-wrap align-items-center mb-3" style="gap:8px;">
+                                <select id="flt-admin-jenis" class="form-control form-control-sm" style="width:auto; min-width:140px;">
+                                    <option value="">Semua Jenis</option>
+                                    <?php foreach ($jenisMap as $jmLbl): ?>
+                                        <option value="<?= e($jmLbl) ?>"><?= e($jmLbl) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <select id="flt-admin-kelas" class="form-control form-control-sm" style="width:auto; min-width:145px;">
+                                    <option value="">Semua Kelas</option>
+                                    <?php foreach ($optKelasAdmin as $kName): ?>
+                                        <option value="<?= e($kName) ?>"><?= e($kName) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <select id="flt-admin-guru" class="form-control form-control-sm" style="width:auto; min-width:155px;">
+                                    <option value="">Semua Guru</option>
+                                    <?php foreach ($optGuruAdmin as $gName): ?>
+                                        <option value="<?= e($gName) ?>"><?= e($gName) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <select id="flt-admin-status" class="form-control form-control-sm" style="width:auto; min-width:155px;">
+                                    <option value="">Semua Status</option>
+                                    <option value="berjalan">Ada Sedang Berjalan</option>
+                                    <option value="expired">Ada Waktu Habis</option>
+                                    <option value="selesai">Ada Sudah Selesai</option>
+                                    <option value="belum">Belum Ada yg Selesai</option>
+                                </select>
+                                <button type="button" id="btn-admin-reset-flt" class="btn btn-sm cbt-quick-btn">Reset Filter</button>
+                            </div>
+                        <?php endif; ?>
                         <div class="table-responsive" style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
-                            <table class="table table-sm table-bordered table-hover text-nowrap mb-0">
+                            <table id="tbl-admin-monitoring-ujian" class="table table-sm table-bordered table-hover text-nowrap mb-0" style="width:100%;">
                                 <thead style="background:#f8fafc;">
                                     <tr class="text-center" style="color:#475569;">
                                         <th class="text-left">Nama Ujian</th>
                                         <th>Jenis</th>
                                         <th>Guru / Kelas</th>
+                                        <th>Tanggal &amp; Jam</th>
                                         <th>Soal</th>
                                         <th>Selesai</th>
                                         <th>Berjalan</th>
@@ -411,7 +452,7 @@
                                 </thead>
                                 <tbody>
                                     <?php if (empty($ujian_list)): ?>
-                                        <tr><td colspan="9" class="text-center text-muted py-4">Belum ada ujian.</td></tr>
+                                        <tr><td colspan="10" class="text-center text-muted py-4">Belum ada ujian.</td></tr>
                                     <?php else: ?>
                                         <?php foreach ($ujian_list as $u): ?>
                                             <?php
@@ -419,12 +460,23 @@
                                                 $jLabel = $jenisMap[$j] ?? 'Ujian';
                                                 $detailUrl = $j === 1 ? url('/admin/ujian_essay/' . $u['kode']) : url('/admin/ujian/' . $u['kode']);
                                             ?>
-                                            <tr class="text-center">
+                                            <tr class="text-center"
+                                                data-jenis="<?= e($jLabel) ?>"
+                                                data-kelas="<?= e($u['nama_kelas'] ?? '') ?>"
+                                                data-guru="<?= e($u['nama_guru'] ?? '') ?>"
+                                                data-berjalan="<?= (int) $u['total_berjalan'] ?>"
+                                                data-expired="<?= (int) $u['total_expired'] ?>"
+                                                data-selesai="<?= (int) $u['total_selesai'] ?>">
                                                 <td class="text-left" style="font-weight:600; color:#1e293b;"><?= e($u['nama']) ?></td>
                                                 <td><span class="cbt-pill"><?= e($jLabel) ?></span></td>
                                                 <td>
                                                     <?= e($u['nama_guru'] ?? '-') ?><br>
                                                     <small class="text-muted"><?= e($u['nama_kelas'] ?? '-') ?> &middot; <?= e($u['nama_mapel'] ?? '-') ?></small>
+                                                </td>
+                                                <td>
+                                                    <?php $jdw = format_jadwal_ujian($u['waktu_mulai'] ?? null, $u['waktu_selesai'] ?? null, $u['created_at'] ?? null); ?>
+                                                    <div style="font-weight:600; color:#0f172a; font-size:12.5px;"><?= e($jdw['tanggal']) ?></div>
+                                                    <small class="text-muted" style="font-variant-numeric:tabular-nums;"><?= e($jdw['jam']) ?></small>
                                                 </td>
                                                 <td><strong><?= e($u['jumlah_soal']) ?></strong></td>
                                                 <td><span class="cbt-pill cbt-pill-primary"><?= (int) $u['total_selesai'] ?></span></td>
@@ -497,4 +549,64 @@
         </div>
         <?php $this->includeView('template.footer'); ?>
     </div>
+
+    <?php if (!empty($ujian_list)): ?>
+    <script>
+        $(document).ready(function () {
+            if (!$.fn.DataTable) return;
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'tbl-admin-monitoring-ujian') return true;
+                var tr = settings.aoData[dataIndex].nTr;
+                if (!tr) return true;
+
+                var fJenis = $('#flt-admin-jenis').val();
+                var fKelas = $('#flt-admin-kelas').val();
+                var fGuru = $('#flt-admin-guru').val();
+                var fStatus = $('#flt-admin-status').val();
+
+                if (fJenis && tr.getAttribute('data-jenis') !== fJenis) return false;
+                if (fKelas && tr.getAttribute('data-kelas') !== fKelas) return false;
+                if (fGuru && tr.getAttribute('data-guru') !== fGuru) return false;
+                if (fStatus === 'berjalan' && parseInt(tr.getAttribute('data-berjalan'), 10) <= 0) return false;
+                if (fStatus === 'expired' && parseInt(tr.getAttribute('data-expired'), 10) <= 0) return false;
+                if (fStatus === 'selesai' && parseInt(tr.getAttribute('data-selesai'), 10) <= 0) return false;
+                if (fStatus === 'belum' && parseInt(tr.getAttribute('data-selesai'), 10) > 0) return false;
+                return true;
+            });
+
+            var dtAdmin = $('#tbl-admin-monitoring-ujian').DataTable({
+                scrollX: true,
+                autoWidth: false,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'Semua']],
+                ordering: true,
+                order: [],
+                columnDefs: [{ orderable: false, targets: [9] }],
+                oLanguage: {
+                    oPaginate: {
+                        sPrevious: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
+                        sNext: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>'
+                    },
+                    sInfo: 'Menampilkan _START_–_END_ dari _TOTAL_ ujian',
+                    sInfoEmpty: 'Tidak ada data ujian',
+                    sInfoFiltered: '(difilter dari _MAX_ total ujian)',
+                    sZeroRecords: 'Tidak ada ujian yang cocok dengan filter/pencarian',
+                    sSearch: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+                    sSearchPlaceholder: 'Cari nama ujian, guru, kelas...',
+                    sLengthMenu: 'Tampilkan _MENU_'
+                },
+                stripeClasses: []
+            });
+
+            $('#flt-admin-jenis, #flt-admin-kelas, #flt-admin-guru, #flt-admin-status').on('change', function () {
+                dtAdmin.draw();
+            });
+            $('#btn-admin-reset-flt').on('click', function () {
+                $('#flt-admin-jenis, #flt-admin-kelas, #flt-admin-guru, #flt-admin-status').val('');
+                dtAdmin.search('').draw();
+            });
+        });
+    </script>
+    <?php endif; ?>
 <?php $this->endSection(); ?>

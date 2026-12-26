@@ -175,13 +175,24 @@
                                         default => '/siswa/ujian/' . $nu->kode,
                                     };
                                     $sched = ProctorController::checkSchedule($exam, $nu);
+                                    $jdw = format_jadwal_ujian($exam->waktu_mulai ?? null, $exam->waktu_selesai ?? null, $exam->created_at ?? null);
                                 ?>
                                 <div class="sd-item">
                                     <div>
                                         <div style="font-weight:700; color:#0f172a; font-size:14px;"><?= e($exam->nama) ?></div>
                                         <div style="font-size:12.5px; color:#64748b;">
                                             <?= e($exam->mapel ? $exam->mapel->nama_mapel : '-') ?>
-                                            &middot; <?= e($exam->jam) ?>j <?= e($exam->menit) ?>m
+                                            &middot; Durasi <?= e($exam->jam) ?>j <?= e($exam->menit) ?>m
+                                        </div>
+                                        <div style="font-size:12px; color:#334155; margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                                            <span style="display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; padding:2px 8px; border-radius:5px; font-weight:600;">
+                                                <span data-feather="calendar" style="width:12px;height:12px;"></span>
+                                                <?= e($jdw['tanggal']) ?>
+                                            </span>
+                                            <span style="display:inline-flex; align-items:center; gap:4px; background:#eff6ff; color:#1d4ed8; padding:2px 8px; border-radius:5px; font-weight:600; font-variant-numeric:tabular-nums;">
+                                                <span data-feather="clock" style="width:12px;height:12px;"></span>
+                                                <?= e($jdw['jam']) ?>
+                                            </span>
                                         </div>
                                     </div>
                                     <div>
